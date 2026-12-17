@@ -11,14 +11,14 @@ Usage:
 
   # 2. Scaffold or append a new milestone to any province in data/events/*.yaml:
   python3 scripts/refresh.py --add \\
-    --country generative-ai-continent-transformers-foundation-models \\
-    --id gemini-4-5-ultra \\
-    --name "Gemini 4.5 Ultra" \\
-    --year 2026.9 \\
+    --country closed-frontier-labs \\
+    --id example-model-2027 \\
+    --name "Example Model 2027" \\
+    --year 2027.1 \\
     --lod 3 \\
-    --one-line "Native multi-hour autonomous verification and world-model synthesis" \\
-    --source-url "https://blog.google/technology/ai/" \\
-    --source-title "Google DeepMind 2026 — Gemini 4.5 Technical Report"
+    --one-line "Example frontier release summary in fifteen words or fewer" \\
+    --source-url "https://example.org/model-2027" \\
+    --source-title "Example Lab, Example Model 2027, Feb 2027"
 
   # 3. Rebuild entities, validate schema, render multi-scale tiles (z=0..4), and run all gates:
   python3 scripts/refresh.py --build
@@ -67,13 +67,20 @@ def cmd_status():
     print(f"Provinces:          {len(countries)} ({len(spatial_countries)} spatial)")
     print(f"Province Events:    {len(all_events)} (LOD 3 Syllabus: {by_lod.get(3, 0)} | LOD 4 Archive: {by_lod.get(4, 0)})")
     print(f"Thread Summits:     {thread_ms} across {len(threads)} cross-cutting range(s)")
-    print(f"Outlying Islands:   10 (27 historical cul-de-sac / fringe milestones)")
-    print(f"Total Milestones:   {len(all_events) + thread_ms + 27}")
+    labels_path = SITE_DIR / "labels.json"
+    if labels_path.exists():
+        lb = json.loads(labels_path.read_text(encoding="utf-8"))
+        n_islands = len(lb.get("islands", []))
+        island_ms = sum(len(i.get("events", [])) for i in lb.get("islands", []))
+    else:
+        n_islands, island_ms = 10, 29
+    print(f"Outlying Islands:   {n_islands} ({island_ms} historical cul-de-sac / fringe milestones)")
+    print(f"Total Milestones:   {len(all_events) + thread_ms + island_ms}")
     print("-" * 72)
     print("EASTERN FRONTIER (2025.0 – Present) — Latest 25 Milestones:")
     recent = sorted([e for e in all_events if e["year"] >= 2025.0], key=lambda x: (x["year"], x["id"]), reverse=True)[:25]
     for e in recent:
-        print(f"  {e['year']:6.1f}  [LOD {e['lod']}]  {e['name']:<28} ({e['country_id']})")
+        print(f"  {e['year']:7.2f}  [LOD {e['lod']}]  {e['name']:<28} ({e['country_id']})")
     print("=" * 72)
 
 
@@ -122,17 +129,24 @@ def cmd_add(args):
 
 
 def cmd_build(skip_tiles: bool = False):
-    print("1/4 Compiling data/*.yaml -> site/entities.json & site/entities.js...")
+    print("1/6 Compiling data/*.yaml -> site/entities.json & site/entities.js...")
     subprocess.run([sys.executable, str(SITE_DIR / "build_entities_json.py"), str(DATA_DIR), str(SITE_DIR / "entities.json")], check=True)
 
-    print("2/4 Running schema & citation validation (scripts/validate.py --offline --summary)...")
+    print("2/6 Running schema & citation validation (scripts/validate.py --offline --summary)...")
     subprocess.run([sys.executable, str(ROOT / "scripts" / "validate.py"), "--offline", "--summary"], check=True)
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "check_registry.py")], check=True)
+
+    print("3/6 Compiling OKF v0.2 wiki & lineage roads into site/atlas.html (bootstrap pass)...")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "compile_okf_roads.py")], check=True)
 
     if not skip_tiles:
-        print("3/4 Rendering multi-scale tile pyramid (z=0..4), site/labels.json, and site/atlas_data.js...")
+        print("4/6 Rendering multi-scale tile pyramid (z=0..4), site/labels.json, and site/atlas_data.js...")
         subprocess.run([sys.executable, str(SITE_DIR / "build_tiles.py")], check=True)
 
-    print("4/4 Running cartographic layout & 100-frame mobile density gates...")
+    print("5/6 Verifying OKF v0.2 lineage roads with --strict-coords against fresh site/labels.json...")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "compile_okf_roads.py"), "--strict-coords"], check=True)
+
+    print("6/6 Running cartographic layout & 100-frame mobile density gates...")
     subprocess.run([sys.executable, str(SITE_DIR / "check_layout.py")], check=True)
     subprocess.run([sys.executable, str(ROOT / "tests" / "sample_frames.py")], check=True)
     print("Monthly refresh build and all verification gates PASSED.")

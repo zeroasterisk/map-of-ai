@@ -26,37 +26,34 @@ Run `scripts/refresh.py --add` with the target province ID, decimal year (`YYYY 
 
 ```bash
 python3 scripts/refresh.py --add \
-  --country generative-ai-continent-transformers-foundation-models \
-  --id gemini-4-5-ultra \
-  --name "Gemini 4.5 Ultra" \
-  --year 2026.9 \
+  --country closed-frontier-labs \
+  --id example-model-2027 \
+  --name "Example Model 2027" \
+  --year 2027.1 \
   --lod 3 \
-  --one-line "Native multi-hour autonomous verification and world-model synthesis" \
-  --source-url "https://blog.google/technology/ai/" \
-  --source-title "Google DeepMind 2026 — Gemini 4.5 Technical Report"
+  --one-line "Example frontier release summary in fifteen words or fewer" \
+  --source-url "https://example.org/model-2027" \
+  --source-title "Example Lab, Example Model 2027, Feb 2027"
 ```
 
-Common Eastern Frontier target provinces (`--country`):
-- **Foundation Models & Frontier Launches**: `generative-ai-continent-transformers-foundation-models` (`data/events/generative-ai-continent.yaml`)
-- **Alignment, Reasoning & Constitutional AI**: `generative-ai-continent-alignment-watershed` (`data/events/generative-ai-continent.yaml`)
-- **Agentic Protocols, Coding Agents & Orchestration (`MCP`, `A2A`, `A2UI`, `AP2`, `UCP`, `ARD`, `Skills`, `Plugins`, `AX + Substrate`, `AAIF`)**: `generative-ai-continent-agentic-territories` (`data/events/generative-ai-continent.yaml`)
-- **Diffusion, Flow & Video Generation**: `generative-ai-continent-diffusion-flow-highlands` (`data/events/generative-ai-continent.yaml`)
-- **State-Space & Hybrid Sequence Models**: `generative-ai-continent-state-space-archipelago` (`data/events/generative-ai-continent.yaml`)
-- **Frontier Open-Weight Releases (`Gemma`, `Llama`, `DeepSeek`)**: `deep-learning-mainland-representation-pretraining` (`data/events/deep-learning-mainland.yaml`)
+Common Eastern Frontier target provinces (`--country`, all in `data/events/generative-coast.yaml`):
+- **Closed Frontier Labs & Flagship Releases**: `closed-frontier-labs`
+- **Open-Weights Ecosystem (`Gemma`, `Llama`, `Mistral`, `DeepSeek`, `Qwen`, `Kimi`)**: `open-weights-movement`
+- **Diffusion, World Models & Generative Media (`Sora`, `Veo`, `Genie`, `Nano Banana`)**: `diffusion-media-district`
+- **Reasoning & Test-Time Compute (`o1`, `o3`, `DeepSeek-R1`, `ARC-AGI-3`, `Lean`)**: `reasoning-test-time-compute`
+- **Agentic Protocols, Coding Agents & Runtimes (`MCP`, `A2A`, `AP2`, `UCP`, `A2UI`, `ARD`, `Skills`, `Plugins`, `AX`, `AAIF`)**: `agents-tooling-coast`
+- **Alignment, Safety & Interpretability (`Constitutional AI`, `DPO`, `RSP`, `SAEs`, `Project Glasswing`)**: `alignment-interpretability-plateau`
+- **Policy, Governance & Regulation (`NIST`, `Bletchley`, `EU AI Act`, `SB 53`)**: `policy-governance-coast`
+- **Compute & Hardware Hinterland (`H100`, `Blackwell`, `TPU Ironwood`, `Vera Rubin`, `Stargate`)**: `compute-hardware-hinterland`
+
+After adding a milestone, wire its `id` onto at least one lineage road in `scripts/compile_okf_roads.py` so the OKF v0.2 knowledge graph stays at 100% coverage. When advancing the catalog epoch, bump `PRESENT` to the same decimal year in both `site/atlas.html` and `scripts/build_dem.py`, then regenerate the DEM (`scripts/build_dem.py`).
 
 ### Option B: Direct YAML Edit
 
 Edit the corresponding `data/events/<continent>.yaml` file directly. Every event entry follows this schema:
 
 ```yaml
-      - id: gemini-4-argon
-        name: Gemini 4 Argon
-        year: 2026.3
-        lod: 3
-        one_line: Frontier reasoning and long-horizon autonomous coding architecture
-        sources:
-          - url: https://blog.google/technology/ai/
-            title: Google DeepMind 2026 — Gemini 4 Argon Technical Release
+      - {id: gemini4-argon-2026, name: Gemini 4 Argon, year: 2026.78, lod: 3, one_line: "Gemini 4 Argon (preview 30 Sep, GA 13 Oct 2026): 1M unified context", sources: [{url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/, title: "Google, Introducing Gemini 4 Argon, 30 Sep 2026"}]}
 ```
 
 **Schema Rules (`scripts/validate.py`)**:
@@ -74,8 +71,10 @@ After adding or updating entries, run the full build and verification pipeline:
 uv run --with pillow --with playwright --with pyyaml python3 scripts/refresh.py --build
 ```
 
-This executes four deterministic steps:
+This executes six deterministic steps:
 1. **`site/build_entities_json.py`**: Compiles `data/continents/*.yaml`, `data/countries/*.yaml`, `data/events/*.yaml`, and `data/threads/*.yaml` into `site/entities.json` and `site/entities.js`.
-2. **`scripts/validate.py --offline --summary`**: Validates all 25 schema, temporal span, word-count, and citation rules (`0` failures required).
-3. **`site/build_tiles.py`**: Launches headless Chromium on `site/atlas.html`, exports `site/labels.json` and `site/atlas_data.js`, and renders the 5-level multi-scale raster pyramid (`site/tiles/0..4`, including `8x` Syllabus tiles and `16x` Archive full-map tiles with finer terrain grain, topographic contours, town planimetry, and vellum readability wash).
-4. **`site/check_layout.py` & `tests/sample_frames.py`**: Verifies all 30 cartographic layout invariants and all 100 mobile viewport density frames (`100/100` pass rate required).
+2. **`scripts/validate.py --offline --summary` & `scripts/check_registry.py`**: Validates all 25 schema, temporal span, word-count, citation, and continent registry rules (`0` failures required).
+3. **`scripts/compile_okf_roads.py` (bootstrap pass)**: Regenerates the OKF v0.2 `wiki/` bundle and injects the updated `LINEAGE_*` arrays into `site/atlas.html`, skipping `dy > 160` checks only for unplaced new milestones.
+4. **`site/build_tiles.py`**: Launches headless Chromium on `site/atlas.html`, exports `site/labels.json` and `site/atlas_data.js`, and renders the 5-level multi-scale raster pyramid (`site/tiles/0..4`).
+5. **`scripts/compile_okf_roads.py --strict-coords`**: Re-verifies 100% milestone coverage, zero reversals, zero vertical spur slashes (`dy <= 160`), and zero OKF advisories against fresh `site/labels.json`.
+6. **`site/check_layout.py` & `tests/sample_frames.py`**: Verifies all cartographic layout invariants and all 100 mobile viewport density frames (`100/100` pass rate required).

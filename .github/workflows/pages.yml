@@ -1,10 +1,11 @@
-name: Deploy review prototype to GitHub Pages
+name: Deploy Map of AI to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
       - "site/**"
+      - "wiki/**"
       - "data/continents/REGISTRY.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -23,10 +24,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble Pages artifact (site/ + registry source of truth)
+      - name: Assemble Pages artifact (site/ + OKF wiki/ + registry source of truth)
         run: |
           mkdir -p _site/data/continents
           cp -r site/. _site/
+          cp -r wiki _site/wiki
+          test -s _site/wiki/index.md
           cp data/continents/REGISTRY.md _site/data/continents/REGISTRY.md
           python3 site/build_registry_json.py data/continents/REGISTRY.md _site/registry.json
           test -s _site/registry.json

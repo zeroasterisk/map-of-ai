@@ -36,9 +36,10 @@ export GITHUB_TOKEN="ghp_<REDACTED_GITHUB_TOKEN>"
 
 # 3. Turn 1: Propose and stage a milestone with a primary citation
 #    Returns a Task in TASK_STATE_INPUT_REQUIRED (substate: proposal_staged_awaiting_confirmation)
+#    (Note: DPO is already on the map, so this example illustrates the request shape and returns ALREADY_ON_MAP.)
 a2a send -a https://agent.mapofai.dev -o json \
   --auth "Bearer ${GITHUB_TOKEN}" \
-  'Propose adding "Direct Preference Optimization (DPO)" (2023) to alignment-safety with citation https://arxiv.org/abs/2305.18290'
+  'Propose adding "Direct Preference Optimization (DPO)" (2023) to alignment-interpretability-plateau with citation https://arxiv.org/abs/2305.18290'
 
 # 4. Turn 2: Confirm the staged proposal to open a Pull Request on zeroasterisk/map-of-ai
 a2a send -a https://agent.mapofai.dev \
@@ -68,7 +69,7 @@ TURN1_JSON=$(curl -sS -X POST https://agent.mapofai.dev/a2a \
         "role": "ROLE_USER",
         "parts": [
           {
-            "text": "Propose adding \"Direct Preference Optimization (DPO)\" (2023) to alignment-safety with citation https://arxiv.org/abs/2305.18290"
+            "text": "Propose adding \"Direct Preference Optimization (DPO)\" (2023) to alignment-interpretability-plateau with citation https://arxiv.org/abs/2305.18290"
           }
         ]
       }
@@ -132,7 +133,7 @@ async def propose_and_confirm() -> None:
                             {
                                 "text": (
                                     'Propose adding "Direct Preference Optimization (DPO)" '
-                                    "(2023) to alignment-safety with citation "
+                                    "(2023) to alignment-interpretability-plateau with citation "
                                     "https://arxiv.org/abs/2305.18290"
                                 )
                             }
@@ -190,11 +191,11 @@ Build or connect your own agent using the official [Agent2Agent (A2A)](https://g
 
 ## How it works
 
-### 1. The 2036 textbook dataset (10 continents, 49 provinces, 10 outlying islands, 517 landmarks)
-Every major era from Leibniz's *De Arte Combinatoria* (1666) to modern open agentic protocols (`MCP`, `A2A`, `A2UI`, `AP2`, `AAIF`, `SKILL.md`, `UCP`, `Agent Plugins`, `AX`, `ARD`) and frontier models (`DeepSeek-R1`, `Gemini 2.5`, `Gemini 3`, `Gemini 4 Argon`, `Claude 4`, `Claude Opus 5.5`, `o3`, `GPT-5`, `OpenAI 6`, `Gemma 1-4`) is mapped with verified dates, authors, institutional hubs, 15 hardware summits along the Silicon Range, 27 alternative-paradigm landmarks across 10 outlying islands, and primary citations (`site/atlas_data.js`, `data/continents/REGISTRY.md`, `research/`).
+### 1. The 2036 textbook dataset (10 continents, 49 provinces, 10 outlying islands, 541 landmarks)
+Every major era from Leibniz's *De Arte Combinatoria* (1666) to modern open agentic protocols (`MCP`, `MCP Apps`, `A2A`, `A2UI 1.0`, `AP2`, `AAIF`, `SKILL.md`, `UCP`, `Agent Plugins`, `AX`, `ARD`) and frontier models (`DeepSeek-R1`, `DeepSeek-V4.1-Flash`, `Gemini 2.5`, `Gemini 3`, `Gemini 4 Argon / Carbon / Hydrogen / Neon`, `Claude 4`, `Claude Opus 5.5`, `Fable & Mythos 5.1 / 5.2`, `o3`, `GPT-5`, `GPT-6 / 6.2 / 6.3 Astra`, `Gemma 1-4`, `Mistral Large 4`, `Qwen4`) is mapped with verified dates, authors, institutional hubs, 15 hardware summits along the Silicon Range, 29 alternative-paradigm landmarks across 10 outlying islands, and primary citations (`site/atlas_data.js`, `data/continents/REGISTRY.md`, `research/`). See [`docs/UPDATE_2026_12.md`](docs/UPDATE_2026_12.md) for the December 2026 refresh changelog.
 
-### 2. Open Knowledge Format (OKF v0.2) LLM Wiki & 79 Lineage Post Roads
-All 475 historical milestone nodes, 47 spatial provinces, and 79 West-to-East lineage roads (`10` primary trunks, `14` cross-province branches, and `55` thematic/lab spurs = `492` directed causal edges) are maintained as a self-contained **601-file Open Knowledge Format (OKF) v0.2 knowledge graph** in [`wiki/`](wiki/index.md) and compiled into the plate via [`scripts/compile_okf_roads.py`](scripts/compile_okf_roads.py). Every road is audited for historical, institutional, and causal accuracy so competing labs are never conflated. Hovering or clicking any milestone highlights its connected West/East lineage paths and lets you walk step-by-step along the road in the Citation Inspector.
+### 2. Open Knowledge Format (OKF v0.2) LLM Wiki & 82 Lineage Post Roads
+All 497 historical province milestone nodes, 47 populated provinces, and 82 West-to-East lineage roads (`10` primary trunks, `14` cross-province branches, and `58` thematic/lab spurs = `514` unique directed causal edges) are maintained as a self-contained **631-file Open Knowledge Format (OKF) v0.2 knowledge graph** in [`wiki/`](wiki/index.md) (also published live at [`mapofai.dev/wiki/index.md`](https://mapofai.dev/wiki/index.md)) and compiled into the plate via [`scripts/compile_okf_roads.py`](scripts/compile_okf_roads.py). Every road is audited for historical, institutional, and causal accuracy so competing labs are never conflated. Hovering or clicking any milestone highlights its connected West/East lineage paths and lets you walk step-by-step along the road in the Citation Inspector.
 
 ### 3. 2D topographic elevation model and multi-scale copperplate micro-cartography
 Instead of 2.5D cartoon mountain stamps, a Python Digital Elevation Model (`scripts/build_dem.py` and `drawThreads` in `site/atlas.html`) synthesizes an `1800x1050` float32 heightfield along the Silicon Range, producing 315-degree northwest Lambertian hillshading (`site/assets/textures/hillshade.png`), 5-band marching-squares hypsometric elevation contours (`site/data/contours.geojson`), and gradient-aligned Lehmann slope hachures (`site/data/hachures.geojson`). At higher zoom levels (`z=3` and `z=4`), raster biome textures give way to fine vector copperplate detail: woodcut trees, marsh reeds, alpine crags, engraved town rosettes, and star-citadel fortifications.
@@ -239,16 +240,17 @@ python3 site/check_layout.py
 |---|---|
 | `site/index.html` | Self-contained interactive atlas (`Leaflet` continuous subpixel zoom + world-locked vector label engine + interactive road highlighting) |
 | `site/atlas.html` | Master planimetric SVG plate renderer (shorelines, copperplate micro-cartography, 3-tier lineage post roads, 2D topographic DEM) |
-| `wiki/` | 601-file **Open Knowledge Format (OKF) v0.2 LLM Wiki** (`wiki/index.md`, `wiki/roads/`, `wiki/provinces/`, `wiki/milestones/`) |
-| `scripts/compile_okf_roads.py` | Compiles and validates the 79 OKF v0.2 lineage roads (`492` causal edges across `475` milestones) into `wiki/` and `site/atlas.html` |
+| `wiki/` | 631-file **Open Knowledge Format (OKF) v0.2 LLM Wiki** (`wiki/index.md`, `wiki/roads/`, `wiki/provinces/`, `wiki/milestones/`), deployed at `/wiki/index.md` |
+| `scripts/compile_okf_roads.py` | Compiles and validates the 82 OKF v0.2 lineage roads (`514` unique directed edges across `497` province milestones) into `wiki/` and `site/atlas.html` |
 | `scripts/refresh.py` | Monthly milestone refresh CLI (`--status`, `--add`, `--build`) with deterministic `(year, province, y_Hint)` placement |
-| `site/atlas_data.js` | Complete compiled 2036 Textbook dataset (10 continents, 49 provinces, 10 outlying islands, 517 landmarks, 79 lineage roads) |
+| `site/atlas_data.js` | Complete compiled 2036 Textbook dataset (10 continents, 49 provinces, 10 outlying islands, 541 landmarks, 82 lineage roads) |
 | `site/tiles/{0..4}/{x}/{y}.png` | 7,599 multi-scale pure-terrain & copperplate raster tiles (`z=0..4`: `40 / 135 / 493 / 1,881 / 5,050`, zero baked text) |
 | `scripts/build_dem.py` | Synthesizes the `1800x1050` float32 DEM, hillshade, marching-squares contours, and Lehmann hachures |
 | `site/build_tiles.py` | Renders the multi-scale pure-terrain tile pyramid from `site/atlas.html` and bundles `site/atlas_data.js` |
 | `site/CNAME` | Custom domain configuration (`mapofai.dev`) for GitHub Pages |
 | `tests/sample_frames.py` | Mobile viewport (`412x892` @ DPR 2) density, clipping, and overlap gate (`100/100` pass) |
 | `docs/density/baseline.json` | Latest verified 100-frame sampler report (`100.0%` pass rate) |
+| `docs/UPDATE_2026_12.md` | December 2026 catalog refresh, citation fixes, cartographic plate repairs, and UX bug fixes |
 | `docs/GTM_NARRATIVE_GEMINI4_ARGON.md` | Engineering field notes: how Gemini 4 Argon rescued the repo (`0% -> 100%`) plus post-review polish (OKF LLM Wiki, causal roads, tile cleanup) |
 | `research/` | 9-part historical research compendium (1666 to 2026) with verified primary citations |
 | `SPEC.md` / `AXES.md` / `ALTITUDES.md` | Cartographic specification, coordinate axes, and semantic zoom taxonomy |
