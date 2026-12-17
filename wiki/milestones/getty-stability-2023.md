@@ -8,16 +8,16 @@ lod: 4
 province_id: policy-governance-coast
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://www.judiciary.uk/judgments/getty-images-v-stability-ai/
   title: Courts and Tribunals Judiciary, Getty Images v Stability AI [92]
-- resource: https://en.wikipedia.org/wiki/Artificial_intelligence_and_ip-rights
-  title: 'Wikipedia: Artificial intelligence and ip-rights [92]'
+- resource: https://en.wikipedia.org/wiki/Artificial_intelligence_and_copyright
+  title: 'Wikipedia: Artificial intelligence and copyright [92]'
 ---
 
 # Getty v. Stability (2023.08)
@@ -28,7 +28,7 @@ sources:
 
 ## Lineage Roads Serving This Milestone
 
-- [The Generative AI Copyright Litigation Spur](/roads/spur-ip-copyright-litigation.md) (`spur`)
+- [The AI Copyright Litigation Spur](/roads/spur-ip-copyright-litigation.md) (`spur`)
 
 ## Upstream Predecessors (← West)
 
@@ -36,9 +36,9 @@ sources:
 
 ## Downstream Successors (→ East)
 
-- → [NYT v. OpenAI](/milestones/nyt-openai-2023.md) (`2023.99`) via [The Generative AI Copyright Litigation Spur](/roads/spur-ip-copyright-litigation.md)
+- → [NYT v. OpenAI](/milestones/nyt-openai-2023.md) (`2023.99`) via [The AI Copyright Litigation Spur](/roads/spur-ip-copyright-litigation.md)
 
 ## Primary Citations
 
 - [Courts and Tribunals Judiciary, Getty Images v Stability AI [92]](https://www.judiciary.uk/judgments/getty-images-v-stability-ai/)
-- [Wikipedia: Artificial intelligence and ip-rights [92]](https://en.wikipedia.org/wiki/Artificial_intelligence_and_ip-rights)
+- [Wikipedia: Artificial intelligence and copyright [92]](https://en.wikipedia.org/wiki/Artificial_intelligence_and_copyright)

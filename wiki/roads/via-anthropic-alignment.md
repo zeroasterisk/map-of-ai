@@ -11,11 +11,11 @@ road_tier: trunk
 stop_count: 17
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/2001.08361
   title: Kaplan et al., Scaling Laws, arXiv 2001.08361 [9]
@@ -24,7 +24,7 @@ sources:
 - resource: https://www.anthropic.com/news/3-5-models-and-computer-use
   title: Anthropic, Introducing computer use, 22 Oct 2024 [15]
 - resource: https://www.anthropic.com/news/ipo-close
-  title: Anthropic, Closing of Initial Public Offering, Nov 2026
+  title: Anthropic, Closing of Initial Public Offering and Concurrent Private Placement, 20 Nov 2026
 ---
 
 # The Scaling Laws, Constitutional AI & Anthropic Claude Ridge Road
@@ -61,7 +61,7 @@ Traces Dario Amodei, Jared Kaplan, and the Anthropic founding team's work on neu
 | 14 | `2026.67` | [Fable 5.1 · Mythos 5.1](/milestones/anthropic-fable-51-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic launches Fable 5.1 and Mythos 5.1 (1 Sep 2026) across two safeguard tiers |
 | 15 | `2026.73` | [Claude Opus 5.5](/milestones/claude-opus-55-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic releases Claude Opus 5.5 (22 Sep 2026) for autonomous multi-repo software engineering |
 | 16 | `2026.86` | [Fable 5.2 · Mythos 5.2](/milestones/claude-fable-52-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic ships Fable 5.2 and Mythos 5.2 (9 Nov 2026) across two tiers |
-| 17 | `2026.89` | [Anthropic IPO (Nasdaq)](/milestones/anthropic-ipo-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B in combined proceeds |
+| 17 | `2026.89` | [Anthropic IPO (Nasdaq)](/milestones/anthropic-ipo-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B proceeds incl. $26B placement |
 
 ## Directed Road Segments
 

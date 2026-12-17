@@ -1,11 +1,13 @@
 # Knowledge Bundle Operational Log
 
+_Current build snapshot (2026-12-17, `map-of-ai-compiler/1.2`): `500` province milestones, `48` populated provinces, `82` lineage roads (`10` trunks, `14` branches, `58` spurs), `517` unique directed edges._
+
 ## [2026-12-17] refresh | December 2026 Catalog Refresh, Citation Fixes & Road Split
 
-- **Actor**: `map-of-ai-compiler/1.1` (verified by `human:zeroasterisk`)
-- **Scope**: Added `22` primary-sourced 2026 milestones across `generative-coast` (bringing province milestones to `497` across `47` provinces), corrected dates and canonical URLs for 4 Sep–Oct 2026 frontier releases (`anthropic-fable-51-2026`, `openai-6-2026`, `claude-opus-55-2026`, `gemini4-argon-2026`), and fixed the broken `agent-plugins-2026` specification link (`github.com/agentplugins/agent-plugins-spec`).
-- **Lineage Changes**: Split `kimi-k2-2025` off `branch-deepseek-moe` onto its own single-lab `spur-moonshot-kimi`, added `spur-meta-muse` and `spur-anthropic-formal-math`, and wired all `22` new milestones onto audited roads (`82` total roads: `10` trunks, `14` branches, `58` spurs; `514` unique directed edges; `100%` milestone coverage; `0` chronological reversals; `0` vertical spur slashes).
-- **Compiler Fixes**: Replaced stale hardcoded road/milestone counts (`76`/`52`/`475`) with dynamic counts, removed the hardcoded `Ten` comment assumption in the `atlas.html` injector, and added `--strict-coords` bootstrap support for unplaced new milestones prior to tile rebuilds.
+- **Actor**: `map-of-ai-compiler/1.2` (verified by `human:zeroasterisk`)
+- **Scope**: Added `25` primary-sourced 2025–2026 milestones across `generative-coast` (`24` dated 2026 plus `agents-md-2025`, bringing province milestones from `475` to `500`), re-homed `google-tpu-v1-2016` and `pytorch-2017` into `tooling-guild` (`47` to `48` populated provinces), corrected dates and primary URLs for 4 Sep–Oct 2026 frontier releases (`anthropic-fable-51-2026`, `openai-6-2026`, `claude-opus-55-2026`, `gemini4-argon-2026`), corrected `aaif-founded-2025` inaugural projects, restored `copyright` wording/URLs on 3 litigation entries, and repaired broken historical citations and DOIs.
+- **Lineage Changes**: Split `kimi-k2-2025` off `branch-deepseek-moe` onto its own single-lab `spur-moonshot-kimi`, added `spur-meta-muse` and `spur-anthropic-formal-math`, kept proprietary `agent-compute-engine-2026` on `spur-google-agents` (off the vendor-neutral `via-agents-protocols` trunk), and wired all `25` new milestones onto audited roads (`82` total roads: `10` trunks, `14` branches, `58` spurs; `517` unique directed edges; `100%` milestone coverage; `0` chronological reversals; `0` vertical spur slashes).
+- **Compiler Fixes**: Read epoch metadata from `data/epoch.json` (hard-failing if absent), preserved `generated`/`verified` frontmatter on unchanged concept pages, replaced stale hardcoded road/milestone counts (`76`/`52`/`475`) with dynamic counts, removed the hardcoded `Ten` comment assumption in the `atlas.html` injector, and added `--strict-coords` bootstrap support for unplaced new milestones prior to tile rebuilds.
 
 ## [2026-10-08] audit | Full 3-Test Road Knowledge Graph Audit & OKF v0.2 Reconstruction
 

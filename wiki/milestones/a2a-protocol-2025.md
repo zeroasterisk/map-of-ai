@@ -8,11 +8,11 @@ lod: 3
 province_id: agents-tooling-coast
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/
   title: Google Developers Blog, Announcing the Agent2Agent Protocol, 9 Apr 2025 [96]
@@ -38,7 +38,7 @@ sources:
 
 ## Downstream Successors (→ East)
 
-- → [AP2 Protocol](/milestones/ap2-protocol-2025.md) (`2025.72`) via [The Open Agentic Tooling, Protocols & AAIF Coast Road](/roads/via-agents-protocols.md)
+- → [AGENTS.md](/milestones/agents-md-2025.md) (`2025.63`) via [The Open Agentic Tooling, Protocols & AAIF Coast Road](/roads/via-agents-protocols.md)
 - → [ADK · Gemini CLI](/milestones/adk-gemini-cli-2025.md) (`2025.48`) via [The Google ADK, Gemini CLI & A2UI Agent Spur](/roads/spur-google-agents.md)
 
 ## Primary Citations

@@ -8,11 +8,11 @@ lod: 3
 province_id: policy-governance-coast
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: gemini-4-argon/1.0
+  at: '2026-10-08T20:15:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-10-08T20:15:00Z'
 sources:
 - resource: https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023
   title: GOV.UK, The Bletchley Declaration, 1–2 Nov 2023 [18]

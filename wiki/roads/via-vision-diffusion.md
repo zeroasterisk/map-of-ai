@@ -10,13 +10,13 @@ road_tier: trunk
 stop_count: 16
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
-- resource: https://image-net.org/static_files/papers/imagenet_cvpr09.pdf
+- resource: https://ieeexplore.ieee.org/document/5206848
   title: Deng et al., ImageNet, CVPR 2009 [7]
 - resource: https://en.wikipedia.org/wiki/ImageNet
   title: 'Wikipedia: ImageNet [8]'

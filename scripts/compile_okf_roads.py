@@ -17,18 +17,27 @@ import argparse
 import json
 import math
 import re
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from epoch import load_epoch
+EPOCH_PATH = ROOT / "data" / "epoch.json"
 ENTITIES_PATH = ROOT / "site" / "entities.json"
 LABELS_PATH = ROOT / "site" / "labels.json"
 ATLAS_HTML_PATH = ROOT / "site" / "atlas.html"
 WIKI_DIR = ROOT / "wiki"
 
-TIMESTAMP = "2026-12-17T18:00:00Z"
-GENERATOR = "map-of-ai-compiler/1.1"
+_EPOCH = load_epoch(EPOCH_PATH)
+TIMESTAMP = f"{_EPOCH['as_of']}T00:00:00Z"
+YEAR_END = int(_EPOCH["year_end"])
+GENERATOR = "map-of-ai-compiler/1.2"
 VERIFIER = "human:zeroasterisk"
 
 # ==============================================================================
@@ -179,16 +188,16 @@ ROADS = [
         "id": "via-agents-protocols",
         "name": "The Open Agentic Tooling, Protocols & AAIF Coast Road",
         "road_tier": "trunk",
-        "rationale": "Traces open agentic orchestration frameworks and open interoperability standards: LangChain & ReAct (2022), Toolformer (2023), Function Calling (2023), Model Context Protocol (MCP, 2024), Agent2Agent (A2A, 2025), Agent Payment Protocol (AP2, 2025), Agent-to-UI (A2UI, 2025), Linux Foundation Agentic AI Foundation (AAIF, 2025), Agent Skills (SKILL.md, 2025), MCP Apps (Jan 2026), Universal Commerce Protocol (UCP, 2026), Agent Plugins (2026), AX + Agent Substrate (2026), Agentic Resource Discovery (ARD, 2026), Agent Compute Engine (Oct 2026), and A2UI 1.0 (Nov 2026).",
-        "lawyer_audit": "Separates vendor-neutral open protocols (MCP, A2A, AP2, A2UI, AAIF, SKILL.md, MCP Apps, UCP, Agent Plugins, AX, ARD) from proprietary commercial coding agents (Claude Code, Claude Cowork, OpenAI Operator, Devin), which now ride vendor-specific spurs.",
+        "rationale": "Traces open agentic orchestration frameworks and open interoperability standards: LangChain & ReAct (2022), Toolformer (2023), Function Calling (2023), Model Context Protocol (MCP, 2024), Agent2Agent (A2A, 2025), AGENTS.md (Aug 2025), Agent Payment Protocol (AP2, 2025), Agent-to-UI (A2UI, 2025), Linux Foundation Agentic AI Foundation (AAIF, Dec 2025), Agent Skills (SKILL.md, 2025), MCP Apps (Jan 2026), Universal Commerce Protocol (UCP, 2026), Agent Plugins (2026), AX + Agent Substrate (2026), Agentic Resource Discovery (ARD, 2026), AAIF expansion adding 4 projects (Oct 2026), and A2UI 1.0 (Nov 2026).",
+        "lawyer_audit": "Separates vendor-neutral open protocols (MCP, A2A, AGENTS.md, AP2, A2UI, AAIF, SKILL.md, MCP Apps, UCP, Agent Plugins, AX, ARD) from proprietary commercial coding agents (Claude Code, Claude Cowork, OpenAI Operator, Devin), which now ride vendor-specific spurs.",
         "reddit_audit": "Does not chain Google's `adk-gemini-cli-2025` directly into Anthropic's `claude-code-2025` or `cowork-2026`.",
-        "individuals_audit": "Protocol authors across Anthropic, Google, and the Linux Foundation AAIF are connected along the open specification spine.",
+        "individuals_audit": "Protocol authors across Anthropic, OpenAI, Google, and the Linux Foundation AAIF are connected along the open specification spine.",
         "stops": [
             "langchain-react-2022", "toolformer-2023", "function-calling-2023",
-            "mcp-2024", "a2a-protocol-2025", "ap2-protocol-2025", "a2ui-protocol-2025",
+            "mcp-2024", "a2a-protocol-2025", "agents-md-2025", "ap2-protocol-2025", "a2ui-protocol-2025",
             "aaif-founded-2025", "agent-skills-2025", "mcp-apps-2026", "ucp-protocol-2026",
             "agent-plugins-2026", "ax-substrate-2026", "ard-protocol-2026",
-            "agent-compute-engine-2026", "a2ui-10-2026"
+            "aaif-expansion-2026", "a2ui-10-2026"
         ]
     },
     {
@@ -986,13 +995,13 @@ ROADS = [
     },
     {
         "id": "spur-ip-copyright-litigation",
-        "name": "The Generative AI Copyright Litigation Spur",
+        "name": "The AI Copyright Litigation Spur",
         "road_tier": "spur",
-        "rationale": "Traces the landmark US federal copyright lawsuits over generative AI training data across images, text, and music: Getty Images v. Stability AI (Feb 2023), The New York Times v. OpenAI & Microsoft (Dec 2023), and RIAA labels v. Suno & Udio (Jun 2024).",
-        "lawyer_audit": "Groups the three landmark copyright infringement complaints (`Getty v. Stability`, `NYT v. OpenAI`, `RIAA v. Suno/Udio`) onto a dedicated legal-docket spur instead of linking them to the EU AI Act or unrelated labs.",
+        "rationale": "Traces landmark copyright lawsuits over AI training data across images, text, music, and legal headnotes: Getty Images v. Stability AI (Feb 2023), The New York Times v. OpenAI & Microsoft (Dec 2023), RIAA labels v. Suno & Udio (Jun 2024), and the Third Circuit's Thomson Reuters v. ROSS ruling on non-generative legal AI training (Sep 2026).",
+        "lawyer_audit": "Groups copyright infringement cases on a dedicated legal-docket spur and distinguishes Thomson Reuters v. ROSS (non-generative legal AI) from generative AI complaints (`Getty v. Stability`, `NYT v. OpenAI`, `RIAA v. Suno/Udio`).",
         "reddit_audit": "Cleanly separates federal copyright litigation from statutory safety regulation (`branch-policy-governance`).",
         "individuals_audit": "Each lawsuit stands as a milestone in the training-data fair-use legal docket without false technical derivation claims.",
-        "stops": ["getty-stability-2023", "nyt-openai-2023", "riaa-suno-2024"]
+        "stops": ["getty-stability-2023", "nyt-openai-2023", "riaa-suno-2024", "thomson-reuters-ross-2026"]
     },
     {
         "id": "spur-existential-risk-letters",
@@ -1247,14 +1256,73 @@ def yaml_frontmatter(data: dict) -> str:
     return f"---\n{dumped}\n---\n"
 
 
-def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, roads_by_province):
-    if WIKI_DIR.exists():
-        import shutil
-        shutil.rmtree(WIKI_DIR)
+def _snapshot_existing_concepts() -> dict[str, tuple[dict, str, str]]:
+    """Capture existing OKF concept files before rebuild so unchanged files keep original provenance."""
+    snap: dict[str, tuple[dict, str, str]] = {}
+    for sub in ("roads", "provinces", "milestones"):
+        d = WIKI_DIR / sub
+        if not d.exists():
+            continue
+        for p in d.glob("*.md"):
+            if p.name == "index.md":
+                continue
+            raw = p.read_text(encoding="utf-8")
+            if not raw.startswith("---\n"):
+                continue
+            parts = raw.split("\n---\n", 1)
+            if len(parts) != 2:
+                continue
+            try:
+                old_fm = yaml.safe_load(parts[0][4:]) or {}
+            except yaml.YAMLError:
+                continue
+            if not isinstance(old_fm, dict):
+                continue
+            stripped = {k: v for k, v in old_fm.items() if k not in ("generated", "verified")}
+            snap[f"{sub}/{p.name}"] = (stripped, parts[1], raw)
+    return snap
 
-    (WIKI_DIR / "roads").mkdir(parents=True, exist_ok=True)
-    (WIKI_DIR / "provinces").mkdir(parents=True, exist_ok=True)
-    (WIKI_DIR / "milestones").mkdir(parents=True, exist_ok=True)
+
+def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, roads_by_province, total_countries: int | None = None):
+    prev_concepts = _snapshot_existing_concepts()
+    if total_countries is None:
+        total_countries = len(provinces)
+    stage_dir = Path(tempfile.mkdtemp(dir=ROOT, prefix=".wiki_stage_"))
+    stage_dir.chmod(0o755)
+    try:
+        (stage_dir / "roads").mkdir(parents=True, exist_ok=True)
+        (stage_dir / "provinces").mkdir(parents=True, exist_ok=True)
+        (stage_dir / "milestones").mkdir(parents=True, exist_ok=True)
+
+        def write_concept(rel: str, fm: dict, md_body: str) -> None:
+            prev = prev_concepts.get(rel)
+            stripped = {k: v for k, v in fm.items() if k not in ("generated", "verified")}
+            if prev is not None and prev[0] == stripped and prev[1] == md_body:
+                (stage_dir / rel).write_text(prev[2], encoding="utf-8")
+            else:
+                (stage_dir / rel).write_text(yaml_frontmatter(fm) + md_body, encoding="utf-8")
+
+        _populate_okf_wiki(stage_dir, write_concept, provinces, ev_by_id, adj_west, adj_east, roads_by_event, roads_by_province, total_countries)
+        old_dir = ROOT / f".wiki_old_{stage_dir.name.removeprefix('.wiki_stage_')}"
+        moved_old = False
+        try:
+            if WIKI_DIR.exists():
+                WIKI_DIR.rename(old_dir)
+                moved_old = True
+            stage_dir.rename(WIKI_DIR)
+        except Exception:
+            if moved_old and old_dir.exists() and not WIKI_DIR.exists():
+                old_dir.rename(WIKI_DIR)
+            raise
+        finally:
+            if WIKI_DIR.exists() and old_dir.exists():
+                shutil.rmtree(old_dir, ignore_errors=True)
+    finally:
+        if stage_dir.exists():
+            shutil.rmtree(stage_dir, ignore_errors=True)
+
+
+def _populate_okf_wiki(out_dir, write_concept, provinces, ev_by_id, adj_west, adj_east, roads_by_event, roads_by_province, total_countries: int):
 
     trunks = [r for r in ROADS if r["road_tier"] == "trunk"]
     branches = [r for r in ROADS if r["road_tier"] == "branch"]
@@ -1273,8 +1341,8 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
         "# Map of AI — Lineage Roads & Milestones Knowledge Bundle (OKF v0.2)\n\n"
         "This Open Knowledge Format (OKF v0.2) bundle is the authoritative, machine- and human-verifiable "
         f"Knowledge Graph (KG) governing all **{len(ROADS)} lineage roads** (`{len(trunks)}` Continental Trunks, `{len(branches)}` Cross-Province Branches, "
-        f"and `{len(spurs)}` Thematic & Lab Spurs), **{len(provinces)} provinces**, and **{len(ev_by_id)} historical AI milestones** "
-        "(1666–2026) in *Map of AI — The 2036 Textbook Atlas*.\n\n"
+        f"and `{len(spurs)}` Thematic & Lab Spurs), **{len(provinces)} populated provinces** ({total_countries} total), and **{len(ev_by_id)} historical AI milestones** "
+        f"(1666–{YEAR_END}) in *Map of AI — The 2036 Textbook Atlas*.\n\n"
         "Every road and directed edge (`upstream ← West` to `downstream → East`) has been audited against three explicit gates:\n\n"
         "1. **Lawyer Test**: Zero false cross-competitor proprietary IP derivation claims, zero conflated corporate titles "
         "(e.g., `gpt4-2023` is unbundled from Claude 1 and `microsoft-openai-2023` is unbundled from Google Bard), and "
@@ -1302,21 +1370,31 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
     for r in spurs:
         root_index += f"- [{r['name']}](/roads/{r['id']}.md) — `{len(r['stops'])}` stops: {r['rationale']}\n"
 
-    (WIKI_DIR / "index.md").write_text(root_index, encoding="utf-8")
+    (out_dir / "index.md").write_text(root_index, encoding="utf-8")
 
     # 2. Reserved Log (`wiki/log.md`) — NO frontmatter allowed per OKF v0.2 §4.2
+    # Dated historical entries below are strictly frozen literals so future compiles never rewrite history.
     log_md = (
         "# Knowledge Bundle Operational Log\n\n"
+        f"_Current build snapshot ({_EPOCH['as_of']}, `{GENERATOR}`): `{len(ev_by_id)}` province milestones, "
+        f"`{len(provinces)}` populated provinces, `{len(ROADS)}` lineage roads (`{len(trunks)}` trunks, "
+        f"`{len(branches)}` branches, `{len(spurs)}` spurs), `{unique_edges}` unique directed edges._\n\n"
         "## [2026-12-17] refresh | December 2026 Catalog Refresh, Citation Fixes & Road Split\n\n"
-        f"- **Actor**: `{GENERATOR}` (verified by `{VERIFIER}`)\n"
-        f"- **Scope**: Added `22` primary-sourced 2026 milestones across `generative-coast` (bringing province milestones to `{len(ev_by_id)}` across `{len(provinces)}` provinces), "
-        "corrected dates and canonical URLs for 4 Sep–Oct 2026 frontier releases (`anthropic-fable-51-2026`, `openai-6-2026`, `claude-opus-55-2026`, `gemini4-argon-2026`), "
-        "and fixed the broken `agent-plugins-2026` specification link (`github.com/agentplugins/agent-plugins-spec`).\n"
-        f"- **Lineage Changes**: Split `kimi-k2-2025` off `branch-deepseek-moe` onto its own single-lab `spur-moonshot-kimi`, added `spur-meta-muse` and `spur-anthropic-formal-math`, "
-        f"and wired all `22` new milestones onto audited roads (`{len(ROADS)}` total roads: `{len(trunks)}` trunks, `{len(branches)}` branches, `{len(spurs)}` spurs; "
-        f"`{unique_edges}` unique directed edges; `100%` milestone coverage; `0` chronological reversals; `0` vertical spur slashes).\n"
-        "- **Compiler Fixes**: Replaced stale hardcoded road/milestone counts (`76`/`52`/`475`) with dynamic counts, removed the hardcoded `Ten` comment assumption in the `atlas.html` injector, "
-        "and added `--strict-coords` bootstrap support for unplaced new milestones prior to tile rebuilds.\n\n"
+        f"- **Actor**: `map-of-ai-compiler/1.2` (verified by `{VERIFIER}`)\n"
+        "- **Scope**: Added `25` primary-sourced 2025–2026 milestones across `generative-coast` (`24` dated 2026 plus `agents-md-2025`, "
+        "bringing province milestones from `475` to `500`), re-homed `google-tpu-v1-2016` and `pytorch-2017` into `tooling-guild` "
+        "(`47` to `48` populated provinces), corrected dates and primary URLs for 4 Sep–Oct 2026 frontier releases "
+        "(`anthropic-fable-51-2026`, `openai-6-2026`, `claude-opus-55-2026`, `gemini4-argon-2026`), corrected `aaif-founded-2025` "
+        "inaugural projects, restored `copyright` wording/URLs on 3 litigation entries, and repaired broken historical citations and DOIs.\n"
+        "- **Lineage Changes**: Split `kimi-k2-2025` off `branch-deepseek-moe` onto its own single-lab `spur-moonshot-kimi`, added "
+        "`spur-meta-muse` and `spur-anthropic-formal-math`, kept proprietary `agent-compute-engine-2026` on `spur-google-agents` "
+        "(off the vendor-neutral `via-agents-protocols` trunk), and wired all `25` new milestones onto audited roads (`82` total roads: "
+        "`10` trunks, `14` branches, `58` spurs; `517` unique directed edges; `100%` milestone coverage; `0` chronological reversals; "
+        "`0` vertical spur slashes).\n"
+        "- **Compiler Fixes**: Read epoch metadata from `data/epoch.json` (hard-failing if absent), preserved `generated`/`verified` "
+        "frontmatter on unchanged concept pages, replaced stale hardcoded road/milestone counts (`76`/`52`/`475`) with dynamic counts, "
+        "removed the hardcoded `Ten` comment assumption in the `atlas.html` injector, and added `--strict-coords` bootstrap support for "
+        "unplaced new milestones prior to tile rebuilds.\n\n"
         "## [2026-10-08] audit | Full 3-Test Road Knowledge Graph Audit & OKF v0.2 Reconstruction\n\n"
         f"- **Actor**: `gemini-4-argon/1.0` (verified by `{VERIFIER}`)\n"
         "- **Scope**: Audited all `399` legacy road edges across `475` milestones and `47` provinces; "
@@ -1331,7 +1409,7 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
             f"  - *Issue*: {item['reason']}\n"
             f"  - *Resolution*: {item['fix']}\n"
         )
-    (WIKI_DIR / "log.md").write_text(log_md, encoding="utf-8")
+    (out_dir / "log.md").write_text(log_md, encoding="utf-8")
 
     # 3. Non-root Navigation Indexes (`wiki/roads/index.md`, `wiki/provinces/index.md`, `wiki/milestones/index.md`) — NO frontmatter
     roads_index = (
@@ -1347,17 +1425,17 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
     roads_index += f"\n## Tier 3 — Curated Thematic & Lab Spurs ({len(spurs)})\n\n"
     for r in spurs:
         roads_index += f"- [{r['name']}](/roads/{r['id']}.md) (`{r['id']}`, `{len(r['stops'])}` stops)\n"
-    (WIKI_DIR / "roads" / "index.md").write_text(roads_index, encoding="utf-8")
+    (out_dir / "roads" / "index.md").write_text(roads_index, encoding="utf-8")
 
     prov_index = f"# Cartographic Provinces Index ({len(provinces)} Provinces)\n\nBack to [Bundle Root](/index.md).\n\n"
     for cid, c in sorted(provinces.items(), key=lambda kv: (kv[1]["time_range"][0], kv[0])):
         prov_index += f"- [{c['name']}](/provinces/{cid}.md) (`{cid}`, {c['time_range'][0]}–{c['time_range'][1]}, `{len(c.get('events', []))}` milestones)\n"
-    (WIKI_DIR / "provinces" / "index.md").write_text(prov_index, encoding="utf-8")
+    (out_dir / "provinces" / "index.md").write_text(prov_index, encoding="utf-8")
 
     ms_index = f"# AI Milestones Index ({len(ev_by_id)} Milestones)\n\nBack to [Bundle Root](/index.md).\n\n"
     for eid, e in sorted(ev_by_id.items(), key=lambda kv: (kv[1]["year"], kv[0])):
         ms_index += f"- [{e['name']}](/milestones/{eid}.md) (`{eid}`, `{e['year']}`, [{e['country_name']}](/provinces/{e['country_id']}.md))\n"
-    (WIKI_DIR / "milestones" / "index.md").write_text(ms_index, encoding="utf-8")
+    (out_dir / "milestones" / "index.md").write_text(ms_index, encoding="utf-8")
 
     # 4. Concept Pages: `wiki/roads/<road-id>.md`
     for r in ROADS:
@@ -1385,8 +1463,7 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
             "sources": road_sources,
         }
         body = (
-            yaml_frontmatter(fm)
-            + f"\n# {r['name']}\n\n"
+            f"\n# {r['name']}\n\n"
             + f"**Road ID**: `{rid}` · **Hierarchy Class**: `{r['road_tier']}` · **Stops**: `{len(stops)}` · [Back to Roads Index](/roads/index.md)\n\n"
             + "## Historical & Architectural Rationale\n\n"
             + f"{r['rationale']}\n\n"
@@ -1412,7 +1489,7 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
                 f"- [{ea['name']}](/milestones/{a}.md) (`{ea['year']}`) → "
                 f"[{eb['name']}](/milestones/{b}.md) (`{eb['year']}`)\n"
             )
-        (WIKI_DIR / "roads" / f"{rid}.md").write_text(body, encoding="utf-8")
+        write_concept(f"roads/{rid}.md", fm, body)
 
     # 5. Concept Pages: `wiki/provinces/<province-id>.md`
     for cid, c in provinces.items():
@@ -1439,8 +1516,7 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
             "sources": c_sources,
         }
         body = (
-            yaml_frontmatter(fm)
-            + f"\n# {c['name']}\n\n"
+            f"\n# {c['name']}\n\n"
             + f"**Province ID**: `{cid}` · **Continent**: `{c['parent_id']}` · "
             + f"**Active Era**: `{c['time_range'][0]}–{c['time_range'][1]}` · [Back to Provinces Index](/provinces/index.md)\n\n"
             + f"{c.get('one_line', '')}\n\n"
@@ -1452,7 +1528,7 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
         body += "\n## Milestones in This Province\n\n"
         for e in sorted(c.get("events", []), key=lambda x: (x["year"], x["id"])):
             body += f"- `{e['year']}` — [{e['name']}](/milestones/{e['id']}.md): {e['one_line']}\n"
-        (WIKI_DIR / "provinces" / f"{cid}.md").write_text(body, encoding="utf-8")
+        write_concept(f"provinces/{cid}.md", fm, body)
 
     # 6. Concept Pages: `wiki/milestones/<event-id>.md`
     for eid, e in ev_by_id.items():
@@ -1475,8 +1551,7 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
             "sources": e_sources,
         }
         body = (
-            yaml_frontmatter(fm)
-            + f"\n# {e['name']} ({e['year']})\n\n"
+            f"\n# {e['name']} ({e['year']})\n\n"
             + f"**Milestone ID**: `{eid}` · **Year**: `{e['year']}` · **Altitude LOD**: `{e['lod']}` · "
             + f"**Province**: [{e['country_name']}](/provinces/{e['country_id']}.md) · [Back to Milestones Index](/milestones/index.md)\n\n"
             + f"> {e['one_line']}\n\n"
@@ -1511,7 +1586,7 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
         for s in e_sources:
             body += f"- [{s['title']}]({s['resource']})\n"
 
-        (WIKI_DIR / "milestones" / f"{eid}.md").write_text(body, encoding="utf-8")
+        write_concept(f"milestones/{eid}.md", fm, body)
 
 
 def validate_okf_bundle():
@@ -1704,7 +1779,7 @@ def main():
         for item in skipped_coords:
             print("  -", item)
 
-    build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, roads_by_province)
+    build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, roads_by_province, total_countries=len(entities["countries"]))
     concept_count, conf_fails, trust_adv, link_adv = validate_okf_bundle()
     if conf_fails or trust_adv or link_adv:
         print("OKF v0.2 Bundle Validation Issues:")

@@ -8,14 +8,14 @@ lod: 4
 province_id: closed-frontier-labs
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
-- resource: https://web.archive.org/web/2023/https://openai.com/blog/new-models-and-developer-products-announced-at-devday
-  title: OpenAI DevDay announcements, 6 Nov 2023 (archived) [84]
+- resource: https://openai.com/index/new-models-and-developer-products-announced-at-devday/
+  title: OpenAI, New models and developer products announced at DevDay, 6 Nov 2023 [84]
 ---
 
 # GPT-4 Turbo · DevDay (2023.85)
@@ -43,4 +43,4 @@ sources:
 
 ## Primary Citations
 
-- [OpenAI DevDay announcements, 6 Nov 2023 (archived) [84]](https://web.archive.org/web/2023/https://openai.com/blog/new-models-and-developer-products-announced-at-devday)
+- [OpenAI, New models and developer products announced at DevDay, 6 Nov 2023 [84]](https://openai.com/index/new-models-and-developer-products-announced-at-devday/)

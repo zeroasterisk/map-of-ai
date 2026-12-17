@@ -1,4 +1,10 @@
 {
+ "epoch": {
+  "present": 2026.96,
+  "as_of": "2026-12-17",
+  "label": "December 2026",
+  "year_end": 2026
+ },
  "continents": [
   {
    "id": "antecedent-isles",
@@ -375,8 +381,8 @@
      "one_line": "OpenAI adds function calling to the API (13 Jun 2023): tool use becomes first-class",
      "sources": [
       {
-       "url": "https://web.archive.org/web/2023/https://openai.com/blog/function-calling-and-other-api-updates",
-       "title": "OpenAI, Function calling and other API updates, 13 Jun 2023 (archived) [84]"
+       "url": "https://openai.com/index/function-calling-and-other-api-updates/",
+       "title": "OpenAI, Function calling and other API updates, 13 Jun 2023 [84]"
       }
      ]
     },
@@ -548,6 +554,23 @@
      ]
     },
     {
+     "id": "agents-md-2025",
+     "name": "AGENTS.md",
+     "year": 2025.63,
+     "lod": 4,
+     "one_line": "OpenAI and partners introduce AGENTS.md (Aug 2025), a plain Markdown standard for coding agents",
+     "sources": [
+      {
+       "url": "https://agents.md/",
+       "title": "AGENTS.md Specification (agents.md)"
+      },
+      {
+       "url": "https://github.com/agentsmd/agents.md",
+       "title": "agentsmd/agents.md (GitHub)"
+      }
+     ]
+    },
+    {
      "id": "ap2-protocol-2025",
      "name": "AP2 Protocol",
      "year": 2025.72,
@@ -595,15 +618,15 @@
      "name": "AAIF Created",
      "year": 2025.94,
      "lod": 3,
-     "one_line": "Linux Foundation creates Agentic AI Foundation (9 Dec 2025) governing MCP, A2A, and Skills",
+     "one_line": "Linux Foundation launches Agentic AI Foundation (9 Dec 2025) with MCP, goose, AGENTS.md",
      "sources": [
       {
-       "url": "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation",
-       "title": "Establishing the Agentic AI Foundation, 9 Dec 2025 [97]"
+       "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation",
+       "title": "Linux Foundation, Formation of the Agentic AI Foundation (AAIF), 9 Dec 2025"
       },
       {
-       "url": "https://github.com/aaif",
-       "title": "Agentic AI Foundation (GitHub) [97]"
+       "url": "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation",
+       "title": "Anthropic, Establishing the Agentic AI Foundation, 9 Dec 2025 [97]"
       }
      ]
     },
@@ -720,6 +743,19 @@
       {
        "url": "https://cloud.google.com/blog/topics/ai-infrastructure/introducing-agent-compute-engine-and-expanded-agent-governance",
        "title": "Google Cloud, Introducing Agent Compute Engine, 22 Oct 2026"
+      }
+     ]
+    },
+    {
+     "id": "aaif-expansion-2026",
+     "name": "AAIF Adds 4 Projects",
+     "year": 2026.81,
+     "lod": 4,
+     "one_line": "AAIF adds Agent Skills, Open Responses, OpenEnv, and OpenSandbox (22 Oct 2026, 10 projects)",
+     "sources": [
+      {
+       "url": "https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox",
+       "title": "Linux Foundation, AAIF Announces Four New Projects, 22 Oct 2026"
       }
      ]
     },
@@ -1317,19 +1353,6 @@
      ]
     },
     {
-     "id": "google-tpu-v1-2016",
-     "name": "Google TPU v1 Unveiled",
-     "year": 2016.38,
-     "lod": 3,
-     "one_line": "Google unveils its custom ASIC Tensor Processing Unit at I/O (May 2016)",
-     "sources": [
-      {
-       "url": "https://arxiv.org/abs/1704.04760",
-       "title": "Jouppi et al., In-Datacenter Performance Analysis of a TPU, ISCA 2017 [49]"
-      }
-     ]
-    },
-    {
      "id": "white-house-2016",
      "name": "White House report",
      "year": 2016.78,
@@ -1339,19 +1362,6 @@
       {
        "url": "https://obamawhitehouse.archives.gov/blog/2016/10/12/administrations-report-future-artificial-intelligence",
        "title": "The White House, Oct 2016 [117]"
-      }
-     ]
-    },
-    {
-     "id": "pytorch-2017",
-     "name": "PyTorch Released",
-     "year": 2017.05,
-     "lod": 3,
-     "one_line": "Paszke, Chintala and FAIR release PyTorch (Jan 2017) with eager autograd execution",
-     "sources": [
-      {
-       "url": "https://github.com/pytorch/pytorch/releases/tag/v0.1.6",
-       "title": "PyTorch v0.1.6 release, Jan 2017 [52]"
       }
      ]
     },
@@ -1561,8 +1571,8 @@
      "one_line": "OpenAI DevDay (6 Nov): GPT-4 Turbo 128 K context, Assistants API, custom GPTs",
      "sources": [
       {
-       "url": "https://web.archive.org/web/2023/https://openai.com/blog/new-models-and-developer-products-announced-at-devday",
-       "title": "OpenAI DevDay announcements, 6 Nov 2023 (archived) [84]"
+       "url": "https://openai.com/index/new-models-and-developer-products-announced-at-devday/",
+       "title": "OpenAI, New models and developer products announced at DevDay, 6 Nov 2023 [84]"
       }
      ]
     },
@@ -1936,8 +1946,8 @@
      "one_line": "OpenAI previews GPT-6 Astra (3 Sep 2026); broader GPT-6 family rolls out Sep–Oct",
      "sources": [
       {
-       "url": "https://en.wikipedia.org/wiki/GPT-6",
-       "title": "Wikipedia: GPT-6"
+       "url": "https://openai.com/index/gpt-6-astra/",
+       "title": "OpenAI, GPT-6 Astra: A new generation of intelligence, Sep 2026"
       }
      ]
     },
@@ -2062,11 +2072,11 @@
      "name": "Anthropic IPO (Nasdaq)",
      "year": 2026.89,
      "lod": 3,
-     "one_line": "Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B in combined proceeds",
+     "one_line": "Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B proceeds incl. $26B placement",
      "sources": [
       {
        "url": "https://www.anthropic.com/news/ipo-close",
-       "title": "Anthropic, Closing of Initial Public Offering, Nov 2026"
+       "title": "Anthropic, Closing of Initial Public Offering and Concurrent Private Placement, 20 Nov 2026"
       }
      ]
     },
@@ -2391,8 +2401,8 @@
      "one_line": "Stargate Project (21 Jan 2025): $500 B US data-centre plan with OpenAI, Oracle, SoftBank",
      "sources": [
       {
-       "url": "https://web.archive.org/web/2025/https://openai.com/index/announcing-the-stargate-project/",
-       "title": "OpenAI, Announcing The Stargate Project, 21 Jan 2025 (archived) [104]"
+       "url": "https://openai.com/index/announcing-the-stargate-project/",
+       "title": "OpenAI, Announcing The Stargate Project, 21 Jan 2025 [104]"
       },
       {
        "url": "https://en.wikipedia.org/wiki/Stargate_LLC",
@@ -3349,8 +3359,8 @@
      "one_line": "OpenAI launches Sora 2 (30 Sep 2025) with synchronized audio and physics-aware video synthesis",
      "sources": [
       {
-       "url": "https://web.archive.org/web/2025/https://openai.com/index/sora-2/",
-       "title": "OpenAI, Sora 2 is here, 30 Sep 2025 (archived) [112]"
+       "url": "https://openai.com/index/sora-2/",
+       "title": "OpenAI, Sora 2 is here, 30 Sep 2025 [112]"
       },
       {
        "url": "https://simonwillison.net/2025/Sep/30/sora-2/",
@@ -3449,7 +3459,7 @@
      "one_line": "Sepp Hochreiter diagnoses why deep recurrent nets fail backprop",
      "sources": [
       {
-       "url": "https://people.idsia.ch/~juergen/hochreiter1991thesis.html",
+       "url": "https://people.idsia.ch/~juergen/fundamentaldeeplearningproblem.html",
        "title": "Hochreiter 1991 [46]"
       }
      ]
@@ -3462,8 +3472,8 @@
      "one_line": "Hinton, Dayan, Frey and Neal introduce the Helmholtz Machine and Wake-Sleep algorithm",
      "sources": [
       {
-       "url": "https://doi.org/10.1126/science.7777868",
-       "title": "Dayan, Hinton, Neal & Zemel, The Helmholtz Machine, Science 1995 [52]"
+       "url": "https://doi.org/10.1126/science.7761831",
+       "title": "Hinton, Dayan, Frey & Neal, The Wake-Sleep Algorithm, Science 1995 [52]"
       }
      ]
     },
@@ -3686,8 +3696,8 @@
      "one_line": "Nils Nilsson's monograph codifies linear and piecewise-linear pattern classifiers",
      "sources": [
       {
-       "url": "https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/LearningMachines.pdf",
-       "title": "Nilsson, Learning Machines, 1965 [15]"
+       "url": "https://archive.org/details/learningmachines0000nils",
+       "title": "Nilsson, Learning Machines, McGraw-Hill 1965 (Internet Archive) [15]"
       }
      ]
     }
@@ -4104,7 +4114,7 @@
      "one_line": "Jonathan Schaeffer's Chinook challenges Marion Tinsley for the world checkers championship",
      "sources": [
       {
-       "url": "https://en.wikipedia.org/wiki/Chinook_%28checkers_program%29",
+       "url": "https://en.wikipedia.org/wiki/Chinook_(draughts_player)",
        "title": "Schaeffer, Chinook, 1992 [49]"
       }
      ]
@@ -4166,7 +4176,7 @@
      "one_line": "Deng et al., CVPR 2009: ~14 M images labelled via Mechanical Turk",
      "sources": [
       {
-       "url": "https://image-net.org/static_files/papers/imagenet_cvpr09.pdf",
+       "url": "https://ieeexplore.ieee.org/document/5206848",
        "title": "Deng et al., ImageNet, CVPR 2009 [7]"
       },
       {
@@ -4526,8 +4536,8 @@
      "one_line": "Herbert Gelernter prunes theorem search using diagrammatic semantic models",
      "sources": [
       {
-       "url": "https://doi.org/10.1145/368273.368565",
-       "title": "Gelernter 1959 [37]"
+       "url": "https://doi.org/10.1007/978-3-642-81952-0_8",
+       "title": "Gelernter 1959, IFIP (reprinted in Automation of Reasoning, Springer 1983) [37]"
       }
      ]
     },
@@ -4539,8 +4549,8 @@
      "one_line": "James Slagle's SAINT solves freshman calculus symbolic integration problems",
      "sources": [
       {
-       "url": "https://doi.org/10.1145/368273.368565",
-       "title": "Slagle 1961 [38]"
+       "url": "https://doi.org/10.1145/321186.321193",
+       "title": "Slagle 1963, JACM (SAINT) [38]"
       }
      ]
     },
@@ -6286,7 +6296,7 @@
        "title": "Stanford CRFM, Alpaca, 13 Mar 2023 [29]"
       },
       {
-       "url": "https://lmsys.org/blog/2023-30-vicuna/",
+       "url": "https://www.lmsys.org/blog/2023-03-30-vicuna/",
        "title": "LMSYS, Vicuna, 30 Mar 2023 [30]"
       }
      ]
@@ -6965,7 +6975,7 @@
      "one_line": "Rodney Brooks champions reactive subsumption robotics without symbolic world models",
      "sources": [
       {
-       "url": "https://doi.org/10.1016/0921-8890%2890%2990003-J",
+       "url": "https://doi.org/10.1016/S0921-8890(05)80025-9",
        "title": "Brooks, Elephants Don't Play Chess, 1990 [47]"
       }
      ]
@@ -6989,7 +6999,7 @@
    "id": "policy-governance-coast",
    "level": "country",
    "name": "The Policy Coast",
-   "subtitle": "Bletchley, the EU AI Act, executive orders, safety institutes and the ip-rights docket, 2023–present",
+   "subtitle": "Bletchley, the EU AI Act, executive orders, safety institutes and the copyright docket, 2023–present",
    "parent_id": "generative-coast",
    "start": 2023,
    "end": "present",
@@ -7056,8 +7066,8 @@
        "title": "Courts and Tribunals Judiciary, Getty Images v Stability AI [92]"
       },
       {
-       "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_and_ip-rights",
-       "title": "Wikipedia: Artificial intelligence and ip-rights [92]"
+       "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_and_copyright",
+       "title": "Wikipedia: Artificial intelligence and copyright [92]"
       }
      ]
     },
@@ -7117,7 +7127,7 @@
      "name": "NYT v. OpenAI",
      "year": 2023.99,
      "lod": 4,
-     "one_line": "The New York Times sues Microsoft and OpenAI for ip-rights infringement (27 Dec 2023)",
+     "one_line": "The New York Times sues Microsoft and OpenAI for copyright infringement (27 Dec 2023)",
      "sources": [
       {
        "url": "https://nytco-assets.nytimes.com/2023/12/NYT_Complaint_Dec2023.pdf",
@@ -7173,15 +7183,15 @@
      "name": "RIAA v. Suno/Udio",
      "year": 2024.47,
      "lod": 4,
-     "one_line": "Record labels sue Suno and Udio (Jun 2024): ip-rights front extends to music",
+     "one_line": "Record labels sue Suno and Udio (Jun 2024): copyright front extends to music",
      "sources": [
       {
        "url": "https://en.wikipedia.org/wiki/Suno_AI",
        "title": "Wikipedia: Suno AI [92]"
       },
       {
-       "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_and_ip-rights",
-       "title": "Wikipedia: Artificial intelligence and ip-rights [92]"
+       "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_and_copyright",
+       "title": "Wikipedia: Artificial intelligence and copyright [92]"
       }
      ]
     },
@@ -7238,6 +7248,19 @@
       {
        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
        "title": "European Commission, EU AI Act Implementation Timeline"
+      }
+     ]
+    },
+    {
+     "id": "thomson-reuters-ross-2026",
+     "name": "Thomson Reuters v. ROSS",
+     "year": 2026.74,
+     "lod": 3,
+     "one_line": "Third Circuit rejects fair use for non-generative legal AI training (29 Sep 2026)",
+     "sources": [
+      {
+       "url": "https://www2.ca3.uscourts.gov/opinarch/252153p.pdf",
+       "title": "US Court of Appeals for the Third Circuit, No. 25-2153, 29 Sep 2026"
       }
      ]
     }
@@ -7741,7 +7764,7 @@
      "one_line": "Sir James Lighthill SRC survey ends UK academic AI funding",
      "sources": [
       {
-       "url": "http://www.chilton-computing.org.uk/inf/tech_rep/lighthill.htm",
+       "url": "https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/p001.htm",
        "title": "Lighthill 1973 [33]"
       }
      ]
@@ -8795,7 +8818,37 @@
    "sub_band": null,
    "spatial": false,
    "related_facts": [],
-   "file": "data/countries/tooling-guild.yaml"
+   "file": "data/countries/tooling-guild.yaml",
+   "hint": null,
+   "tag": "Frameworks & custom accelerators",
+   "events": [
+    {
+     "id": "google-tpu-v1-2016",
+     "name": "Google TPU v1 Unveiled",
+     "year": 2016.38,
+     "lod": 3,
+     "one_line": "Google unveils its custom ASIC Tensor Processing Unit at I/O (May 2016)",
+     "sources": [
+      {
+       "url": "https://arxiv.org/abs/1704.04760",
+       "title": "Jouppi et al., In-Datacenter Performance Analysis of a TPU, ISCA 2017 [49]"
+      }
+     ]
+    },
+    {
+     "id": "pytorch-2017",
+     "name": "PyTorch Released",
+     "year": 2017.05,
+     "lod": 3,
+     "one_line": "Paszke, Chintala and FAIR release PyTorch (Jan 2017) with eager autograd execution",
+     "sources": [
+      {
+       "url": "https://github.com/pytorch/pytorch/releases/tag/v0.1.6",
+       "title": "PyTorch v0.1.6 release, Jan 2017 [52]"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "turing-test-headland",
@@ -9141,8 +9194,8 @@
      "sources": [
       {
        "ref": "d28",
-       "title": "CNBC, Nvidia backing $105 billion in financing for OpenAI data center in Ohio (17 Aug 2026)",
-       "url": "https://www.cnbc.com/2026/08/17/nvidia-backing-105-billion-financing-openai-data-center-ohio.html"
+       "title": "SB Energy, NVIDIA Secures AI Compute at PORTS-Pike Technology Campus (Aug 2026)",
+       "url": "https://sbenergy.com/nvidia-ai-compute-ports-pike-ohio/"
       }
      ]
     },
@@ -9175,11 +9228,6 @@
        "ref": "d13",
        "title": "OpenAI, Jalapeño's first results show industry-leading speed and efficiency in AI inference (25 Aug 2026)",
        "url": "https://openai.com/index/jalapeno-first-results/"
-      },
-      {
-       "ref": "d13",
-       "title": "Wayback Machine snapshot 2026-09-11 (live site behind Cloudflare bot-challenge at access time)",
-       "url": "https://web.archive.org/web/20260911215502/https://openai.com/index/jalapeno-first-results/"
       }
      ]
     },
@@ -9201,10 +9249,10 @@
     },
     {
      "year": 2026.7,
-     "name": "Nvidia $99B Portfolio & Anthropic IPO Anchor",
-     "label": "Nvidia $99B · Mega-IPO",
-     "elev": "$99B · $2T IPO",
-     "one_line": "Nvidia investment portfolio expands to $99B; Nvidia in talks to anchor Anthropic's record ~$2T Nasdaq IPO with up to $10B (4–11 Sep 2026)",
+     "name": "Nvidia $99B AI Portfolio",
+     "label": "Nvidia $99B",
+     "elev": "$99B portfolio",
+     "one_line": "Nvidia AI investment portfolio reaches $99B as chip giant expands its reach (Sep 2026)",
      "peak": 0.95,
      "lod": 2,
      "sources": [
@@ -9212,11 +9260,6 @@
        "ref": "d64",
        "title": "CNBC, Nvidia's investments grow to $99 billion as chip giant expands its reach (4 Sep 2026)",
        "url": "https://www.cnbc.com/2026/09/04/nvidia-ai-investments-99-billion.html"
-      },
-      {
-       "ref": "d65",
-       "title": "PYMNTS, Anthropic Could Land Nvidia as $10 Billion IPO Investor (13 Sep 2026)",
-       "url": "https://www.pymnts.com/acquisitions/2026/anthropic-could-land-nvidia-as-10-billion-ipo-investor/"
       }
      ]
     }

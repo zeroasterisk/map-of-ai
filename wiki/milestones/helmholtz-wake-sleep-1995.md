@@ -8,14 +8,14 @@ lod: 4
 province_id: early-convnet-ridge
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
-- resource: https://doi.org/10.1126/science.7777868
-  title: Dayan, Hinton, Neal & Zemel, The Helmholtz Machine, Science 1995 [52]
+- resource: https://doi.org/10.1126/science.7761831
+  title: Hinton, Dayan, Frey & Neal, The Wake-Sleep Algorithm, Science 1995 [52]
 ---
 
 # Helmholtz Machine (1995.4)
@@ -38,4 +38,4 @@ sources:
 
 ## Primary Citations
 
-- [Dayan, Hinton, Neal & Zemel, The Helmholtz Machine, Science 1995 [52]](https://doi.org/10.1126/science.7777868)
+- [Hinton, Dayan, Frey & Neal, The Wake-Sleep Algorithm, Science 1995 [52]](https://doi.org/10.1126/science.7761831)

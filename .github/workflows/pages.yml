@@ -23,21 +23,37 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Assemble Pages artifact (site/ + OKF wiki/ + registry source of truth)
         run: |
           mkdir -p _site/data/continents
           cp -r site/. _site/
+          # Exclude local Python build/audit scripts, temp tile stages, and developer notes from the public site
+          rm -rf _site/*.py _site/__pycache__ _site/README.md _site/.tiles_stage_* _site/.tiles_old_*
           cp -r wiki _site/wiki
           test -s _site/wiki/index.md
           cp data/continents/REGISTRY.md _site/data/continents/REGISTRY.md
           python3 site/build_registry_json.py data/continents/REGISTRY.md _site/registry.json
           test -s _site/registry.json
+          test -s _site/.well-known/ai-catalog.json
+          test -s _site/.nojekyll
           ls -la _site
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true
+      - name: Verify packaged Pages artifact contains hidden metadata and excludes scripts
+        run: |
+          tar -tf "$RUNNER_TEMP/artifact.tar" > "$RUNNER_TEMP/artifact.list"
+          grep -Eq '^(\./)?\.well-known/ai-catalog\.json$' "$RUNNER_TEMP/artifact.list"
+          grep -Eq '^(\./)?\.nojekyll$' "$RUNNER_TEMP/artifact.list"
+          grep -Eq '^(\./)?wiki/index\.md$' "$RUNNER_TEMP/artifact.list"
+          if grep -Eq '(\.py$|(^|/)__pycache__/|^(\./)?README\.md$)' "$RUNNER_TEMP/artifact.list"; then
+            echo "Error: excluded file found in Pages artifact:"
+            grep -E '(\.py$|(^|/)__pycache__/|^(\./)?README\.md$)' "$RUNNER_TEMP/artifact.list"
+            exit 1
+          fi
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -46,4 +62,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

@@ -155,7 +155,7 @@ countries:
         lod: 4
         one_line: "Sepp Hochreiter diagnoses why deep recurrent nets fail backprop"
         sources:
-          - url: "https://people.idsia.ch/~juergen/hochreiter1991thesis.html"
+          - url: "https://people.idsia.ch/~juergen/fundamentaldeeplearningproblem.html"
             title: "Hochreiter 1991 [46]"
       - id: helmholtz-wake-sleep-1995
         name: Helmholtz Machine
@@ -163,8 +163,8 @@ countries:
         lod: 4
         one_line: "Hinton, Dayan, Frey and Neal introduce the Helmholtz Machine and Wake-Sleep algorithm"
         sources:
-          - url: "https://doi.org/10.1126/science.7777868"
-            title: "Dayan, Hinton, Neal & Zemel, The Helmholtz Machine, Science 1995 [52]"
+          - url: "https://doi.org/10.1126/science.7761831"
+            title: "Hinton, Dayan, Frey & Neal, The Wake-Sleep Algorithm, Science 1995 [52]"
       - id: lstm-1997
         name: LSTM
         year: 1997.85

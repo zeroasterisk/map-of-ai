@@ -128,7 +128,7 @@ countries:
         lod: 3
         one_line: "Rodney Brooks champions reactive subsumption robotics without symbolic world models"
         sources:
-          - url: "https://doi.org/10.1016/0921-8890%2890%2990003-J"
+          - url: "https://doi.org/10.1016/S0921-8890(05)80025-9"
             title: "Brooks, Elephants Don't Play Chess, 1990 [47]"
       - id: second-winter-bottom-1993
         name: Second Winter Trough

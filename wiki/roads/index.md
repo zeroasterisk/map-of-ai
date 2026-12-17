@@ -12,7 +12,7 @@ Back to [Bundle Root](/index.md).
 - [The Meta FAIR, PyTorch & Llama Open-Weights Highway](/roads/via-fair-openweights.md) (`via-fair-openweights`, `13` stops)
 - [The DeepMind, AlphaGo, AlphaFold & Science Causeway](/roads/via-deepmind-rl.md) (`via-deepmind-rl`, `19` stops)
 - [The Scaling Laws, Constitutional AI & Anthropic Claude Ridge Road](/roads/via-anthropic-alignment.md) (`via-anthropic-alignment`, `17` stops)
-- [The Open Agentic Tooling, Protocols & AAIF Coast Road](/roads/via-agents-protocols.md) (`via-agents-protocols`, `16` stops)
+- [The Open Agentic Tooling, Protocols & AAIF Coast Road](/roads/via-agents-protocols.md) (`via-agents-protocols`, `17` stops)
 - [The ConvNet, GAN & Open Diffusion Media Coast Road](/roads/via-vision-diffusion.md) (`via-vision-diffusion`, `16` stops)
 
 ## Tier 2 — Cross-Province Lineage Branches (14)
@@ -86,7 +86,7 @@ Back to [Bundle Root](/index.md).
 - [The Mistral 7B, Mixtral & Mistral Large 4 European Open-Weights Spur](/roads/spur-mistral-open.md) (`spur-mistral-open`, `4` stops)
 - [The Mamba Selective State-Space Sequence Model Spur](/roads/spur-mamba-ssm.md) (`spur-mamba-ssm`, `3` stops)
 - [The OpenAI Open-Weights Releases Spur (GPT-2, Whisper & gpt-oss)](/roads/spur-openai-open-weights.md) (`spur-openai-open-weights`, `3` stops)
-- [The Generative AI Copyright Litigation Spur](/roads/spur-ip-copyright-litigation.md) (`spur-ip-copyright-litigation`, `3` stops)
+- [The AI Copyright Litigation Spur](/roads/spur-ip-copyright-litigation.md) (`spur-ip-copyright-litigation`, `4` stops)
 - [The 2023 AI Risk & Governance Mobilization Spur](/roads/spur-existential-risk-letters.md) (`spur-existential-risk-letters`, `4` stops)
 - [The MMLU, BIG-bench & ARC Prize Reasoning Evaluation Spur](/roads/spur-llm-evaluation-benchmarks.md) (`spur-llm-evaluation-benchmarks`, `5` stops)
 - [The Moonshot AI Kimi Open-Weight MoE Spur](/roads/spur-moonshot-kimi.md) (`spur-moonshot-kimi`, `2` stops)

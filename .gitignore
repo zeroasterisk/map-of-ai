@@ -1,2 +1,7 @@
 .cache/
 __pycache__/
+site/.tiles_stage_*
+site/.tiles_old_*
+.wiki_stage_*
+.wiki_old_*
+docs/density/shots/

@@ -9,7 +9,7 @@ countries:
     hint: "ImageNet · AlexNet 2012"
     tag: "ImageNet → AlexNet → ResNet"
     events:
-      - {id: imagenet-2009, name: ImageNet, year: 2009.5, lod: 3, one_line: "Deng et al., CVPR 2009: ~14 M images labelled via Mechanical Turk", sources: [{url: https://image-net.org/static_files/papers/imagenet_cvpr09.pdf, title: "Deng et al., ImageNet, CVPR 2009 [7]"}, {url: https://en.wikipedia.org/wiki/ImageNet, title: "Wikipedia: ImageNet [8]"}]}
+      - {id: imagenet-2009, name: ImageNet, year: 2009.5, lod: 3, one_line: "Deng et al., CVPR 2009: ~14 M images labelled via Mechanical Turk", sources: [{url: https://ieeexplore.ieee.org/document/5206848, title: "Deng et al., ImageNet, CVPR 2009 [7]"}, {url: https://en.wikipedia.org/wiki/ImageNet, title: "Wikipedia: ImageNet [8]"}]}
       - {id: gpu-dbn-2009, name: GPU deep nets, year: 2009.9, lod: 4, one_line: "Raina, Madhavan & Ng: GPUs train a 100 M-parameter DBN up to 70× faster", sources: [{url: https://ai.stanford.edu/~ang/papers/icml09-LargeScaleUnsupervisedDeepLearningGPU.pdf, title: "Raina, Madhavan & Ng, ICML 2009 [6]"}]}
       - {id: ilsvrc-2010, name: ILSVRC begins, year: 2010.5, lod: 4, one_line: "first ImageNet challenge: 1,000 classes; 2010–11 winners are SVM pipelines", sources: [{url: https://en.wikipedia.org/wiki/ImageNet_Large_Scale_Visual_Recognition_Challenge, title: "Wikipedia: ILSVRC [9]"}]}
       - {id: dannet-2011, name: IDSIA DanNet, year: 2011.5, lod: 4, one_line: "Cireşan et al.: first superhuman result in a visual contest (IJCNN traffic signs)", sources: [{url: https://people.idsia.ch/~juergen/ijcnn2011.pdf, title: "Cireşan et al., IJCNN 2011 [12]"}, {url: https://arxiv.org/abs/1202.2745, title: "Cireşan, Meier & Schmidhuber, CVPR 2012 [13]"}]}
@@ -84,11 +84,14 @@ countries:
     tag: "SenseTime; first national AI plans"
     events:
       - {id: sensetime-ilsvrc-2016, name: SenseTime, year: 2016.3, lod: 4, one_line: "Hong Kong / CUHK start-up wins ILSVRC 2016 detection", sources: [{url: https://en.wikipedia.org/wiki/SenseTime, title: "Wikipedia: SenseTime [110]"}]}
-      - {id: google-tpu-v1-2016, name: Google TPU v1 Unveiled, year: 2016.38, lod: 3, one_line: "Google unveils its custom ASIC Tensor Processing Unit at I/O (May 2016)", sources: [{url: https://arxiv.org/abs/1704.04760, title: "Jouppi et al., In-Datacenter Performance Analysis of a TPU, ISCA 2017 [49]"}]}
       - {id: white-house-2016, name: White House report, year: 2016.78, lod: 3, one_line: "Preparing for the Future of AI (12 Oct 2016): first US national AI policy report", sources: [{url: https://obamawhitehouse.archives.gov/blog/2016/10/12/administrations-report-future-artificial-intelligence, title: "The White House, Oct 2016 [117]"}]}
-      - {id: pytorch-2017, name: PyTorch Released, year: 2017.05, lod: 3, one_line: "Paszke, Chintala and FAIR release PyTorch (Jan 2017) with eager autograd execution", sources: [{url: https://github.com/pytorch/pytorch/releases/tag/v0.1.6, title: "PyTorch v0.1.6 release, Jan 2017 [52]"}]}
       - {id: vector-2017, name: Vector Institute, year: 2017.25, lod: 4, one_line: "Pan-Canadian AI Strategy (CIFAR); Vector founded in Toronto, Hinton chief scientific advisor", sources: [{url: https://en.wikipedia.org/wiki/Vector_Institute_%28Canada%29, title: "Wikipedia: Vector Institute [109]"}, {url: https://en.wikipedia.org/wiki/Canadian_Institute_for_Advanced_Research, title: "Wikipedia: CIFAR [107]"}]}
       - {id: china-plan-2017, name: China AI plan, year: 2017.55, lod: 3, one_line: "State Council New Generation AI Development Plan (20 Jul 2017): world lead by 2030", sources: [{url: https://en.wikipedia.org/wiki/Artificial_intelligence_industry_in_China, title: "Wikipedia: AI industry in China [112]"}]}
+  tooling-guild:
+    tag: "Frameworks & custom accelerators"
+    events:
+      - {id: google-tpu-v1-2016, name: Google TPU v1 Unveiled, year: 2016.38, lod: 3, one_line: "Google unveils its custom ASIC Tensor Processing Unit at I/O (May 2016)", sources: [{url: https://arxiv.org/abs/1704.04760, title: "Jouppi et al., In-Datacenter Performance Analysis of a TPU, ISCA 2017 [49]"}]}
+      - {id: pytorch-2017, name: PyTorch Released, year: 2017.05, lod: 3, one_line: "Paszke, Chintala and FAIR release PyTorch (Jan 2017) with eager autograd execution", sources: [{url: https://github.com/pytorch/pytorch/releases/tag/v0.1.6, title: "PyTorch v0.1.6 release, Jan 2017 [52]"}]}
   pretraining-foothills:
     hint: "DBNs · RBMs 2006"
     tag: "Deep belief nets & unsupervised pre-training"

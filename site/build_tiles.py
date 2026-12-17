@@ -18,16 +18,16 @@ Outputs (all under site/):
     labels.json               continent label blocks, leaders, leader dots and land outlines in plate units
                               (window.exportLabels() in atlas.html) for the Leaflet hover/hit-target overlay
 
-Run (sandbox toolchain from earlier sessions):
-    PLAYWRIGHT_BROWSERS_PATH=/tmp/pw-browsers \
-    LD_LIBRARY_PATH=/tmp/localdeps/usr/lib/x86_64-linux-gnu:/tmp/localdeps/lib/x86_64-linux-gnu \
-    /tmp/pwvenv/bin/python site/build_tiles.py
+Run:
+    uv run --with "playwright==1.64.0" --with pillow --with pyyaml python3 site/build_tiles.py
+    uv run --with "playwright==1.64.0" --with pillow --with pyyaml python3 site/build_tiles.py --bundle-only
 """
 import argparse
 import io
 import json
 import shutil
 import sys
+import tempfile
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -41,9 +41,13 @@ PLATE = (1800, 1050)   # must match W, H in atlas.html
 SEA = (0xDC, 0xCF, 0xAE)  # atlas.html sea base colour: padding outside the plate
 
 
+class _ReusableHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+
+
 def serve(root: Path, port: int):
     h = partial(SimpleHTTPRequestHandler, directory=str(root))
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), h)
+    httpd = _ReusableHTTPServer(("127.0.0.1", port), h)
     httpd.daemon_threads = True
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd
@@ -157,7 +161,7 @@ def main():
       help="max native zoom (= max lod); level z is screenshotted at 2**z",
   )
   ap.add_argument("--tile", type=int, default=256)
-  ap.add_argument("--port", type=int, default=8793)
+  ap.add_argument("--port", type=int, default=0, help="local HTTP port (0 = ephemeral OS-assigned port)")
   ap.add_argument(
       "--keep-full",
       default=None,
@@ -192,6 +196,11 @@ def main():
           " in PILOT_BBOXES"
       ),
   )
+  ap.add_argument(
+      "--bundle-only",
+      action="store_true",
+      help="reuse existing site/tiles/meta.json and refresh only site/labels.json and site/atlas_data.js",
+  )
   a = ap.parse_args()
   pilot_bboxes = (
       [tuple(b) for b in a.pilot_bbox]
@@ -199,112 +208,149 @@ def main():
       else list(PILOT_BBOXES.values())
   )
   final_out = SITE / "tiles"
-  out = Path("/tmp/map_of_ai_tiles_stage")
-  if out.exists():
-    shutil.rmtree(out)
-  out.mkdir(parents=True, exist_ok=True)
-  httpd = serve(SITE, a.port)
-  counts, labels = {}, None
-  try:
-    from playwright.sync_api import sync_playwright
+  if a.bundle_only:
+    meta_path = final_out / "meta.json"
+    if not meta_path.exists():
+      sys.exit(f"missing {meta_path}; run a full build before --bundle-only")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    httpd = serve(SITE, a.port)
+    port = httpd.server_address[1]
+    try:
+      from playwright.sync_api import sync_playwright
 
-    with sync_playwright() as p:
-      b = p.chromium.launch()
-      for z in range(a.zmax + 1):
-        s = 2**z
-        url = (
-            f"http://127.0.0.1:{a.port}/atlas.html?tilesrc=1&lod={min(z, LOD_MAX)}"
+      with sync_playwright() as p:
+        b = p.chromium.launch()
+        _, labels = screenshot(
+            b, f"http://127.0.0.1:{port}/atlas.html?tilesrc=1&lod=0", 1, want_labels=True
         )
-        if (
-            z > a.full_zmax
-        ):  # pilot level: each pilot bbox in turn, in strips of whole tile rows
-          tp = a.tile // s  # plate units per tile at this level
-          step = tp * max(1, (a.strip_px // s) // tp)
-          acc = {
-              "tiles": 0,
-              "cols": 0,
-              "rows": 0,
-              "px": [0, 0],
-              "bytes": 0,
-              "lod": z,
-              "regions": [],
-          }
-          for bbox in pilot_bboxes:
-            bx0, by0, bx1, by1 = bbox
-            assert all(v % tp == 0 for v in bbox), (
-                f"pilot bbox {bbox} must be tile-aligned at z{z} ({tp} plate"
-                " units)"
+        b.close()
+    finally:
+      httpd.shutdown()
+      httpd.server_close()
+    (SITE / "labels.json").write_text(json.dumps(labels, separators=(",", ":")) + "\n")
+  else:
+    out = Path(tempfile.mkdtemp(dir=SITE, prefix=".tiles_stage_"))
+    out.chmod(0o755)
+    httpd = serve(SITE, a.port)
+    port = httpd.server_address[1]
+    counts, labels = {}, None
+    try:
+      try:
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as p:
+          b = p.chromium.launch()
+          for z in range(a.zmax + 1):
+            s = 2**z
+            url = (
+                f"http://127.0.0.1:{port}/atlas.html?tilesrc=1&lod={min(z, LOD_MAX)}"
             )
-            n0 = acc["tiles"]
-            for y0 in range(by0, by1, step):
-              h = min(step, by1 - y0)
-              img, _ = screenshot(b, url, s, clip=(bx0, y0, bx1 - bx0, h))
-              acc = slice_level(
-                  img, out, a.tile, z, oy=y0 * s, acc=acc, ox=bx0 * s
-              )
+            if (
+                z > a.full_zmax
+            ):  # pilot level: each pilot bbox in turn, in strips of whole tile rows
+              tp = a.tile // s  # plate units per tile at this level
+              step = tp * max(1, (a.strip_px // s) // tp)
+              acc = {
+                  "tiles": 0,
+                  "cols": 0,
+                  "rows": 0,
+                  "px": [0, 0],
+                  "bytes": 0,
+                  "lod": z,
+                  "regions": [],
+              }
+              for bbox in pilot_bboxes:
+                bx0, by0, bx1, by1 = bbox
+                assert all(v % tp == 0 for v in bbox), (
+                    f"pilot bbox {bbox} must be tile-aligned at z{z} ({tp} plate"
+                    " units)"
+                )
+                n0 = acc["tiles"]
+                for y0 in range(by0, by1, step):
+                  h = min(step, by1 - y0)
+                  img, _ = screenshot(b, url, s, clip=(bx0, y0, bx1 - bx0, h))
+                  acc = slice_level(
+                      img, out, a.tile, z, oy=y0 * s, acc=acc, ox=bx0 * s
+                  )
+                  del img
+                acc["regions"].append({
+                    "bbox": list(bbox),
+                    "tiles": acc["tiles"] - n0,
+                    "cols": (bx1 - bx0) // tp,
+                    "rows": (by1 - by0) // tp,
+                    "px": [(bx1 - bx0) * s, (by1 - by0) * s],
+                })
+              # per-level totals across regions: cols/px are sums over the regions (they are disjoint captures)
+              acc["bbox"] = list(pilot_bboxes[0])
+              acc["bboxes"] = [list(bb) for bb in pilot_bboxes]
+              acc["cols"] = sum(r["cols"] for r in acc["regions"])
+              acc["px"] = [
+                  sum(r["px"][0] for r in acc["regions"]),
+                  max(r["px"][1] for r in acc["regions"]),
+              ]
+              counts[z] = acc
+            elif PLATE[1] * s <= a.strip_px:
+              img, lb = screenshot(b, url, s, want_labels=(z == 0))
+              labels = lb or labels
+              if a.keep_full:
+                Path(a.keep_full).mkdir(parents=True, exist_ok=True)
+                img.save(Path(a.keep_full) / f"lod-{z}.png")
+              counts[z] = slice_level(img, out, a.tile, z)
               del img
-            acc["regions"].append({
-                "bbox": list(bbox),
-                "tiles": acc["tiles"] - n0,
-                "cols": (bx1 - bx0) // tp,
-                "rows": (by1 - by0) // tp,
-                "px": [(bx1 - bx0) * s, (by1 - by0) * s],
-            })
-          # per-level totals across regions: cols/px are sums over the regions (they are disjoint captures)
-          acc["bbox"] = list(pilot_bboxes[0])
-          acc["bboxes"] = [list(bb) for bb in pilot_bboxes]
-          acc["cols"] = sum(r["cols"] for r in acc["regions"])
-          acc["px"] = [
-              sum(r["px"][0] for r in acc["regions"]),
-              max(r["px"][1] for r in acc["regions"]),
-          ]
-          counts[z] = acc
-        elif PLATE[1] * s <= a.strip_px:
-          img, lb = screenshot(b, url, s, want_labels=(z == 0))
-          labels = lb or labels
-          if a.keep_full:
-            Path(a.keep_full).mkdir(parents=True, exist_ok=True)
-            img.save(Path(a.keep_full) / f"lod-{z}.png")
-          counts[z] = slice_level(img, out, a.tile, z)
-          del img
-        else:  # strips of whole tile rows: strip height in plate units = tile * k / s
-          step = max(a.tile // s, 1) * max(
-              1, (a.strip_px // s) // max(a.tile // s, 1)
-          )
-          acc = None
-          for y0 in range(0, PLATE[1], step):
-            h = min(step, PLATE[1] - y0)
-            img, _ = screenshot(b, url, s, clip=(0, y0, PLATE[0], h))
-            acc = slice_level(img, out, a.tile, z, oy=y0 * s, acc=acc)
-            del img
-          counts[z] = acc
-      b.close()
-  finally:
-    httpd.shutdown()
-  (SITE / "labels.json").write_text(
-      json.dumps(labels, separators=(",", ":")) + "\n"
-  )
-  pilot = a.zmax > a.full_zmax
-  union_pbs = [list(bb) for bb in pilot_bboxes] if a.pilot_bbox else [PILOT_UNION_BBOX]
-  meta = {
-      "plate": list(PLATE),
-      "tile": a.tile,
-      "zmin": 0,
-      "zmax": max(a.zmax, 4),
-      "full_zmax": min(a.zmax, a.full_zmax),
-      "pilot_bbox": (
-          union_pbs[0] if pilot else None
-      ),  # back-compat: the first pilot region
-      "pilot_bboxes": union_pbs if pilot else [],
-      "source_px": counts[a.zmax]["px"],
-      "lod": {str(z): LOD_DESC[min(z, LOD_MAX)] for z in counts},
-      "counts": counts,
-      "bytes": sum(c["bytes"] for c in counts.values()),
-  }
-  (out / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
-  if final_out.exists():
-    shutil.rmtree(final_out)
-  shutil.copytree(out, final_out)
+            else:  # strips of whole tile rows: strip height in plate units = tile * k / s
+              step = max(a.tile // s, 1) * max(
+                  1, (a.strip_px // s) // max(a.tile // s, 1)
+              )
+              acc = None
+              for y0 in range(0, PLATE[1], step):
+                h = min(step, PLATE[1] - y0)
+                img, _ = screenshot(b, url, s, clip=(0, y0, PLATE[0], h))
+                acc = slice_level(img, out, a.tile, z, oy=y0 * s, acc=acc)
+                del img
+              counts[z] = acc
+          b.close()
+      finally:
+        httpd.shutdown()
+        httpd.server_close()
+      pilot = a.zmax > a.full_zmax
+      union_pbs = [list(bb) for bb in pilot_bboxes] if a.pilot_bbox else [PILOT_UNION_BBOX]
+      meta = {
+          "plate": list(PLATE),
+          "tile": a.tile,
+          "zmin": 0,
+          "zmax": max(a.zmax, 4),
+          "full_zmax": min(a.zmax, a.full_zmax),
+          "pilot_bbox": (
+              union_pbs[0] if pilot else None
+          ),  # back-compat: the first pilot region
+          "pilot_bboxes": union_pbs if pilot else [],
+          "source_px": counts[a.zmax]["px"],
+          "lod": {str(z): LOD_DESC[min(z, LOD_MAX)] for z in counts},
+          "counts": counts,
+          "bytes": sum(c["bytes"] for c in counts.values()),
+      }
+      (out / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
+      # Same-filesystem rename swap so an interrupted swap never leaves site/tiles missing
+      old_out = SITE / f".tiles_old_{out.name.removeprefix('.tiles_stage_')}"
+      moved_old = False
+      try:
+        if final_out.exists():
+          final_out.rename(old_out)
+          moved_old = True
+        out.rename(final_out)
+      except Exception:
+        if moved_old and old_out.exists() and not final_out.exists():
+          old_out.rename(final_out)
+        raise
+      finally:
+        if final_out.exists() and old_out.exists():
+          shutil.rmtree(old_out, ignore_errors=True)
+      (SITE / "labels.json").write_text(
+          json.dumps(labels, separators=(",", ":")) + "\n"
+      )
+    finally:
+      if out.exists():
+        shutil.rmtree(out, ignore_errors=True)
   anchors_obj = (
       json.loads((SITE / "anchors.json").read_text())
       if (SITE / "anchors.json").exists()

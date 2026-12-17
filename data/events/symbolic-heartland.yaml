@@ -104,16 +104,16 @@ countries:
         lod: 4
         one_line: "Herbert Gelernter prunes theorem search using diagrammatic semantic models"
         sources:
-          - url: "https://doi.org/10.1145/368273.368565"
-            title: "Gelernter 1959 [37]"
+          - url: "https://doi.org/10.1007/978-3-642-81952-0_8"
+            title: "Gelernter 1959, IFIP (reprinted in Automation of Reasoning, Springer 1983) [37]"
       - id: saint-integrator-1961
         name: SAINT Integrator
         year: 1961.4
         lod: 4
         one_line: "James Slagle's SAINT solves freshman calculus symbolic integration problems"
         sources:
-          - url: "https://doi.org/10.1145/368273.368565"
-            title: "Slagle 1961 [38]"
+          - url: "https://doi.org/10.1145/321186.321193"
+            title: "Slagle 1963, JACM (SAINT) [38]"
       - id: alpha-beta-pruning-1961
         name: Alpha–Beta Pruning
         year: 1961.8
@@ -274,8 +274,8 @@ countries:
         lod: 4
         one_line: "Nils Nilsson's monograph codifies linear and piecewise-linear pattern classifiers"
         sources:
-          - url: "https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/LearningMachines.pdf"
-            title: "Nilsson, Learning Machines, 1965 [15]"
+          - url: "https://archive.org/details/learningmachines0000nils"
+            title: "Nilsson, Learning Machines, McGraw-Hill 1965 (Internet Archive) [15]"
 
   robotics-planning-peninsula:
     hint: "Shakey 1966 · STRIPS 1971"
@@ -343,5 +343,5 @@ countries:
         lod: 3
         one_line: "Sir James Lighthill SRC survey ends UK academic AI funding"
         sources:
-          - url: "http://www.chilton-computing.org.uk/inf/tech_rep/lighthill.htm"
+          - url: "https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/p001.htm"
             title: "Lighthill 1973 [33]"

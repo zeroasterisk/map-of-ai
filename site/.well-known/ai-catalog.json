@@ -12,7 +12,7 @@
       "type": "application/a2a-agent-card+json",
       "version": "1.0.0",
       "url": "https://agent.mapofai.dev/.well-known/agent-card.json",
-      "description": "Public Agent2Agent (A2A) endpoint for Map of AI (mapofai.dev). External agents can query the 541-milestone catalog, propose primary-sourced milestones, submit citation or placement corrections, and suggest directed lineage connections for maintainer review. Requires `Authorization: Bearer <github_token>` (`read:user` scope, GitHub account age >= 30 days) on all `POST /a2a` requests.",
+      "description": "Public Agent2Agent (A2A) endpoint for Map of AI (mapofai.dev). External agents can query the Map of AI milestone catalog, propose primary-sourced milestones, submit citation or placement corrections, and suggest directed lineage connections for maintainer review. Requires `Authorization: Bearer <github_token>` (`read:user` scope, GitHub account age >= 30 days) on all `POST /a2a` requests.",
       "tags": [
         "a2a",
         "cartography",
@@ -27,16 +27,16 @@
         "query_atlas_catalog"
       ],
       "representativeQueries": [
-        "Propose adding 'Direct Preference Optimization' (2023.5) to province alignment-interpretability-plateau with primary citation https://arxiv.org/abs/2305.18290 by Rafailov et al.",
+        "Propose adding 'Example Alignment Benchmark' (2027) to province alignment-interpretability-plateau with primary citation https://example.org/paper by Example Authors.",
         "Search the atlas for milestones related to A2A Protocol and Transformers.",
-        "Propose a directed lineage road from 'lecun_convnet_1989' to 'alexnet_2012'."
+        "Propose a directed lineage road from 'zip-code-convnet-1989' to 'alexnet-2012'."
       ],
       "publisher": {
         "displayName": "Map of AI",
         "identifier": "mapofai.dev"
       },
       "trustManifest": "https://agent.mapofai.dev/.well-known/ai-catalog.json",
-      "updatedAt": "2026-12-17T00:00:00Z",
+      "updatedAt": "2026-10-15T00:00:00Z",
       "metadata": {
         "protocol": "a2a",
         "protocol_versions": [
@@ -64,7 +64,7 @@
       "type": "application/okf-bundle+md",
       "version": "1.0.0",
       "url": "https://mapofai.dev/wiki/index.md",
-      "description": "Open Knowledge Format (OKF v0.2) 631-file Markdown knowledge bundle covering 541 milestones (497 province milestones, 15 Silicon Range summits, 29 outlying island milestones), 49 provinces, 10 continents, and 82 causal lineage roads across the history of artificial intelligence (1666–2026).",
+      "description": "Open Knowledge Format (OKF v0.2) 635-file Markdown knowledge bundle covering 500 province milestones, 48 populated provinces (49 total), and 82 causal lineage roads across the history of artificial intelligence (1666–2026). Full atlas total including 15 Silicon Range summits and 29 outlying island milestones is 544.",
       "tags": [
         "okf",
         "llm-wiki",
@@ -88,35 +88,35 @@
       "updatedAt": "2026-12-17T00:00:00Z",
       "metadata": {
         "okf_version": "0.2",
-        "total_files": 631,
-        "milestones": 541,
-        "province_milestones": 497,
+        "total_files": 635,
+        "milestones": 544,
+        "province_milestones": 500,
         "provinces": 49,
         "continents": 10,
         "lineage_roads": 82,
         "auth": {
           "required": false,
           "scheme": "none"
-        }
+        },
+        "populated_provinces": 48
       }
     },
     {
       "identifier": "urn:air:mapofai.dev:datasets:entities-catalog",
-      "displayName": "Map of AI Entities & Coordinates Catalog",
+      "displayName": "Map of AI Entities & Sources Catalog",
       "type": "application/json",
       "version": "1.0.0",
       "url": "https://mapofai.dev/entities.json",
-      "description": "Machine-readable JSON catalog of all 541 milestones, 49 provinces, 10 continents, and 82 lineage roads with deterministic world coordinates and primary citations.",
+      "description": "Machine-readable JSON catalog of all 500 province milestones, 15 Silicon Range hardware summits, 49 provinces, and 10 continents with primary citations and pinned catalog epoch. For projected world coordinates, 10 outlying islands, and 82 lineage roads, see /labels.json and /wiki/index.md.",
       "tags": [
         "dataset",
         "json",
         "milestones",
-        "coordinates",
+        "citations",
         "ai-history"
       ],
       "capabilities": [
-        "catalog_lookup",
-        "coordinate_projection"
+        "catalog_lookup"
       ],
       "publisher": {
         "displayName": "Map of AI",

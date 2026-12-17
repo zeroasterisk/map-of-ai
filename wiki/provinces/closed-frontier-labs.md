@@ -9,11 +9,11 @@ time_range:
 - 2026
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://en.wikipedia.org/wiki/ChatGPT
   title: 'Wikipedia: ChatGPT [1]'
@@ -92,5 +92,5 @@ sources:
 - `2026.87` — [Gemini 4 Hydrogen](/milestones/gemini4-hydrogen-2026.md): Google launches Gemini 4 Hydrogen (12 Nov 2026) for fast, low-cost developer workloads
 - `2026.88` — [Gemini 4 Neon](/milestones/gemini4-neon-2026.md): Google DeepMind launches Gemini 4 Neon (18 Nov 2026) expanding the Gemini 4 family
 - `2026.88` — [GPT-6.2 Astra · Sol](/milestones/gpt62-astra-sol-2026.md): OpenAI introduces GPT-6.2 Astra and Sol (17 Nov 2026) advancing reasoning and coding
-- `2026.89` — [Anthropic IPO (Nasdaq)](/milestones/anthropic-ipo-2026.md): Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B in combined proceeds
+- `2026.89` — [Anthropic IPO (Nasdaq)](/milestones/anthropic-ipo-2026.md): Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B proceeds incl. $26B placement
 - `2026.95` — [GPT-6.3 Astra](/milestones/gpt63-astra-2026.md): OpenAI releases GPT-6.3 Astra (11 Dec 2026) for complex reasoning and software tasks

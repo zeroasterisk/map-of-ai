@@ -2,7 +2,7 @@
 """Bake site/anchors.json: one plate-unit anchor point + bbox per continent and country, for ?place=<id> deep links
 in index.html. Same geometry and the same fill-centroid rule atlas.html uses to place its labels (a 3-unit sample grid
 over the polygon's bbox, keeping points inside the fill), so a ?place= link lands where the label sits.
-Usage: PLAYWRIGHT_BROWSERS_PATH=... LD_LIBRARY_PATH=... /tmp/pwvenv/bin/python site/build_anchors.py"""
+Usage: uv run --with "playwright==1.64.0" python3 site/build_anchors.py"""
 import json, threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -23,15 +23,25 @@ JS = """() => {
 
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *a, **k): pass
-httpd = ThreadingHTTPServer(("127.0.0.1", 8797), partial(Quiet, directory=str(SITE))); httpd.daemon_threads = True
+
+
+class ReusableHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+
+
+httpd = ReusableHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(SITE))); httpd.daemon_threads = True
+port = httpd.server_address[1]
 threading.Thread(target=httpd.serve_forever, daemon=True).start()
-with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1800, "height": 1050})
-    errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-    pg.goto("http://127.0.0.1:8797/atlas.html", wait_until="networkidle"); pg.wait_for_selector("#shapes .continent"); pg.wait_for_timeout(800)
-    assert not errs, errs
-    anchors = pg.evaluate(JS); b.close()
-httpd.shutdown()
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1800, "height": 1050})
+        errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto(f"http://127.0.0.1:{port}/atlas.html", wait_until="networkidle"); pg.wait_for_selector("#shapes .continent"); pg.wait_for_timeout(800)
+        assert not errs, errs
+        anchors = pg.evaluate(JS); b.close()
+finally:
+    httpd.shutdown()
+    httpd.server_close()
 ent = json.loads((SITE / "entities.json").read_text())
 ids = {e["id"] for k in ("continents", "countries") for e in ent[k]}
 missing = sorted(ids - set(anchors)); extra = sorted(set(anchors) - ids)

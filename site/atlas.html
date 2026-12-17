@@ -259,9 +259,12 @@ const BANDS = ['N1','N2','C','S1','S2'];
 const BAND_NAME = {N1:'philosophy & foundations', N2:'logic, knowledge, reasoning', C:'language & communication', S1:'planning, search, games', S2:'perception, control, embodiment'};
 
 // ---- X scale: AXES.md §1 piecewise (1943–74 1×, 1974–2006 1.5×, 2006–17 3×, 2017–present 6×); pre-1943 log-compressed archipelago.
-// Pinned catalog epoch (2026-12-17); keep in sync with PRESENT in scripts/build_dem.py so standalone renders,
-// baked raster tiles, and check_layout.py stay deterministic across calendar months.
-const PRESENT = 2026.96;
+// Single-source-of-truth catalog epoch embedded from data/epoch.json via build_entities_json.py.
+if (!window.ENTITIES || !window.ENTITIES.epoch) {
+  throw new Error('Missing window.ENTITIES.epoch — rebuild site/entities.js from data/epoch.json');
+}
+const EPOCH = window.ENTITIES.epoch;
+const PRESENT = Number(EPOCH.present);
 const SEG = [[1943,1974,1],[1974,2006,1.5],[2006,2017,3],[2017,PRESENT,6]];
 // ---- Y scale (Y-FUNNEL v12): the vertical extent of the plate is NOT constant either. The five bands keep their order
 // and their relative position everywhere, but the per-band HEIGHT grows with the year the same way the X axis's
@@ -546,7 +549,8 @@ const ISLES = [ {y: 1666, cy: BY('N1', .55), r: 12, s: 1}, {y: 1847, cy: BY('N2'
 // v8 + v14: offshore islands & skerries — outlying cul-de-sacs, non-mainstream hypotheses, and roads not taken in AI
 // history, placed in open water off the outer coast. Drawn in their own group (#rocks) so check_layout.py's mainland
 // contiguity/continent counts remain unchanged, while exportLabels() exports their polygons, metadata, and fringe
-// milestones for interactive inspection and high-zoom cartographic detail.
+// milestones for interactive inspection and high-zoom cartographic detail. Event `id` slugs stay stable even when the
+// displayed `year` reflects a corrected primary or cited publication year.
 const ROCKS = [
   {
     id: 'telepathy-ether-cay', name: 'Telepathy & Ether Cay',
@@ -554,19 +558,19 @@ const ROCKS = [
     y: 1946.5, cy: BY('N2', .55), r: 5.5, s: 7, biome: 'highland', soundings: [9, 14, 21],
     summary60: 'Early post-war cybernetics collided with parapsychology and vitalist biology. Alan Turing’s 1950 Mind paper devoted its longest rebuttal to J.B. Rhine’s extrasensory perception trials, proposing a lead-lined "telepathy-proof room" for the Imitation Game.',
     events: [
-      {id: 'rhine-esp-1947', name: 'Rhine’s ESP Card Trials', year: 1946.2, lod: 3, one_line: 'J.B. Rhine’s Duke Parapsychology Lab statistical zener-card claims prompt Turing (1950 §6.9) to specify a telepathy-proof room.', sources: [{ref: 'Turing 1950, Mind §6.9', url: 'https://doi.org/10.1093/mind/LIX.236.433'}]},
-      {id: 'walter-cora-1951', name: 'Vacuum-Tube Reflex (CORA)', year: 1946.9, lod: 4, one_line: 'Grey Walter grafts an analog vacuum-tube conditioned-reflex circuit onto Machina Speculatrix tortoises.', sources: [{ref: 'Walter 1953, The Living Brain', url: 'https://en.wikipedia.org/wiki/William_Grey_Walter'}]}
+      {id: 'rhine-esp-1947', name: 'Rhine’s ESP Card Trials', year: 1947, lod: 3, one_line: 'J.B. Rhine’s Duke Parapsychology Lab statistical zener-card claims prompt Turing (1950 §6.9) to specify a telepathy-proof room.', sources: [{ref: 'Turing 1950, Mind §6.9', url: 'https://doi.org/10.1093/mind/LIX.236.433'}]},
+      {id: 'walter-cora-1951', name: 'Vacuum-Tube Reflex (CORA)', year: 1951, lod: 4, one_line: 'Grey Walter grafts an analog vacuum-tube conditioned-reflex circuit onto Machina Speculatrix tortoises.', sources: [{ref: 'Walter 1953, The Living Brain', url: 'https://en.wikipedia.org/wiki/William_Grey_Walter'}]}
     ]
   },
   {
     id: 'electrochemical-bionics-atoll', name: 'Electrochemical & Bionics Atoll',
-    subtitle: 'Ferrous-sulfate dendritic wires & USAF Bionics symposia, 1958–1964', span: '1958–1964',
-    y: 1961.5, cy: BY('N1', .8), r: 5.8, s: 8, biome: 'wetland', soundings: [8, 12, 19],
+    subtitle: 'Ferrous-sulfate dendritic wires & USAF Bionics symposia, 1958–1960', span: '1958–1960',
+    y: 1960.0, cy: BY('N1', .8), r: 5.8, s: 8, biome: 'wetland', soundings: [8, 12, 19],
     summary60: 'Before silicon integrated circuits dominated, Second-Order Cybernetics tried growing physical brains in chemical vats: Gordon Pask grew iron-wire threads in acid to evolve acoustic ears, while Jack Steele coined "Bionics" at Wright-Patterson AFB.',
     events: [
-      {id: 'pask-chemical-ear-1958', name: 'Pask’s Electrochemical Ear', year: 1960.8, lod: 3, one_line: 'Gordon Pask grows self-assembling iron threads in ferrous sulfate acid that learn to discriminate 50 Hz vs. 100 Hz tones.', sources: [{ref: 'Pask 1959, Mechanisation of Thought Processes', url: 'https://en.wikipedia.org/wiki/Gordon_Pask'}]},
-      {id: 'steele-bionics-1960', name: 'USAF Bionics Symposium', year: 1961.6, lod: 3, one_line: 'Maj. Jack E. Steele coins "Bionics" at Dayton, funding analog frog-retina bug detectors and magnetic-drum neural nets.', sources: [{ref: 'Steele 1960, WADD TR 60-600', url: 'https://en.wikipedia.org/wiki/Bionics'}]},
-      {id: 'ashby-homeostat-1960', name: 'Ultrastable Homeostat Bath', year: 1962.2, lod: 4, one_line: 'W. Ross Ashby’s four-unit magnetic needle trough searches 390,625 random uniselector states to restore homeostasis.', sources: [{ref: 'Ashby 1960, Design for a Brain', url: 'https://en.wikipedia.org/wiki/Homeostat'}]}
+      {id: 'pask-chemical-ear-1958', name: 'Pask’s Electrochemical Ear', year: 1958, lod: 3, one_line: 'Gordon Pask grows self-assembling iron threads in ferrous sulfate acid that learn to discriminate 50 Hz vs. 100 Hz tones.', sources: [{ref: 'Pask 1959, Mechanisation of Thought Processes', url: 'https://en.wikipedia.org/wiki/Gordon_Pask'}]},
+      {id: 'steele-bionics-1960', name: 'USAF Bionics Symposium', year: 1960, lod: 3, one_line: 'Maj. Jack E. Steele coins "Bionics" at Dayton, funding analog frog-retina bug detectors and magnetic-drum neural nets.', sources: [{ref: 'Steele 1960, WADD TR 60-600', url: 'https://en.wikipedia.org/wiki/Bionics'}]},
+      {id: 'ashby-homeostat-1960', name: 'Ultrastable Homeostat Bath', year: 1960, lod: 4, one_line: 'W. Ross Ashby’s four-unit magnetic needle trough searches 390,625 random uniselector states to restore homeostasis.', sources: [{ref: 'Ashby 1960, Design for a Brain', url: 'https://en.wikipedia.org/wiki/Homeostat'}]}
     ]
   },
   {
@@ -575,20 +579,20 @@ const ROCKS = [
     y: 1969, cy: BY('S2', .45), r: 6.4, s: 9, biome: 'highland', soundings: [11, 16, 24],
     summary60: 'Off the southern coast of the Symbolic Heartland sits Hubert Dreyfus’s Heideggerian counter-current—likening symbolic AI to medieval alchemy in his 1965 RAND memo until Richard Greenblatt’s Mac Hack VI checkmated him in 1967.',
     events: [
-      {id: 'dreyfus-alchemy-1965', name: 'Alchemy and AI (RAND P-3244)', year: 1968.2, lod: 3, one_line: 'Hubert Dreyfus equates symbolic AI with alchemy and predicts no computer program will ever beat a 10-year-old at chess.', sources: [{ref: 'Dreyfus 1965, RAND Memo P-3244', url: 'https://www.rand.org/pubs/papers/P3244.html'}]},
-      {id: 'mac-hack-dreyfus-1967', name: 'Mac Hack VI Beats Dreyfus', year: 1969.0, lod: 3, one_line: 'Greenblatt’s PDP-6 chess program checkmates Dreyfus; SIGART headlines "A Ten Year Old Can Beat the Machine—Dreyfus."', sources: [{ref: 'Greenblatt et al. 1967, FJCC', url: 'https://en.wikipedia.org/wiki/Mac_Hack'}]},
-      {id: 'pribram-holographic-brain-1969', name: 'Holographic Brain Hypothesis', year: 1969.8, lod: 4, one_line: 'Karl Pribram models cortical memory as optical Fourier interference fringes across dendritic wavefields.', sources: [{ref: 'Pribram 1969, Scientific American', url: 'https://en.wikipedia.org/wiki/Holonomic_brain_theory'}]}
+      {id: 'dreyfus-alchemy-1965', name: 'Alchemy and AI (RAND P-3244)', year: 1965, lod: 3, one_line: 'Hubert Dreyfus equates symbolic AI with alchemy and predicts no computer program will ever beat a 10-year-old at chess.', sources: [{ref: 'Dreyfus 1965, RAND Memo P-3244', url: 'https://www.rand.org/pubs/papers/P3244.html'}]},
+      {id: 'mac-hack-dreyfus-1967', name: 'Mac Hack VI Beats Dreyfus', year: 1967, lod: 3, one_line: 'Greenblatt’s PDP-6 chess program checkmates Dreyfus; SIGART headlines "A Ten Year Old Can Beat the Machine—Dreyfus."', sources: [{ref: 'Greenblatt et al. 1967, FJCC', url: 'https://en.wikipedia.org/wiki/Mac_Hack'}]},
+      {id: 'pribram-holographic-brain-1969', name: 'Holographic Brain Hypothesis', year: 1969, lod: 4, one_line: 'Karl Pribram models cortical memory as optical Fourier interference fringes across dendritic wavefields.', sources: [{ref: 'Pribram 1969, Scientific American', url: 'https://en.wikipedia.org/wiki/Holonomic_brain_theory'}]}
     ]
   },
   {
     id: 'catastrophe-autopoiesis-skerry', name: 'Catastrophe & Autopoiesis Skerry',
-    subtitle: 'Thom’s catastrophe manifolds, Cybersyn opsrooms & autopoietic loops, 1972–1979', span: '1972–1979',
+    subtitle: 'Thom’s catastrophe manifolds, Cybersyn opsrooms & autopoietic loops, 1973–1980', span: '1973–1980',
     y: 1977.2, cy: BY('S2', .25), r: 5.2, s: 10, biome: 'mixed', soundings: [7, 13, 18],
     summary60: 'During the first AI Winter, fringe mathematical and cybernetic movements sought mind in René Thom’s seven elementary topological catastrophes, Maturana and Varela’s autopoietic closure, and Stafford Beer’s Project Cybersyn telex room.',
     events: [
-      {id: 'cybersyn-opsroom-1973', name: 'Project Cybersyn Opsroom', year: 1976.6, lod: 3, one_line: 'Stafford Beer builds a hexagonal cybernetic operations room in Santiago wired to 500 factories over telex.', sources: [{ref: 'Beer 1974, Platform for Change', url: 'https://en.wikipedia.org/wiki/Project_Cybersyn'}]},
-      {id: 'thom-catastrophe-1975', name: 'Catastrophe Theory Manifolds', year: 1977.3, lod: 3, one_line: 'René Thom and E.C. Zeeman model cognitive shifts and language leaps as cusp bifurcations on smooth manifolds.', sources: [{ref: 'Thom 1975, Structural Stability', url: 'https://en.wikipedia.org/wiki/Catastrophe_theory'}]},
-      {id: 'maturana-autopoiesis-1978', name: 'Autopoietic Closure', year: 1977.9, lod: 4, one_line: 'Maturana and Varela reject symbolic input-output representations in favor of closed metabolic self-production.', sources: [{ref: 'Maturana & Varela 1980', url: 'https://en.wikipedia.org/wiki/Autopoiesis'}]}
+      {id: 'cybersyn-opsroom-1973', name: 'Project Cybersyn Opsroom', year: 1973, lod: 3, one_line: 'Stafford Beer builds a hexagonal cybernetic operations room in Santiago wired to 500 factories over telex.', sources: [{ref: 'Beer 1974, Platform for Change', url: 'https://en.wikipedia.org/wiki/Project_Cybersyn'}]},
+      {id: 'thom-catastrophe-1975', name: 'Catastrophe Theory Manifolds', year: 1975, lod: 3, one_line: 'René Thom and E.C. Zeeman model cognitive shifts and language leaps as cusp bifurcations on smooth manifolds.', sources: [{ref: 'Thom 1975, Structural Stability', url: 'https://en.wikipedia.org/wiki/Catastrophe_theory'}]},
+      {id: 'maturana-autopoiesis-1978', name: 'Autopoietic Closure', year: 1980, lod: 4, one_line: 'Maturana and Varela reject symbolic input-output representations in favor of closed metabolic self-production.', sources: [{ref: 'Maturana & Varela 1980', url: 'https://en.wikipedia.org/wiki/Autopoiesis'}]}
     ]
   },
   {
@@ -597,9 +601,9 @@ const ROCKS = [
     y: 1995.5, cy: BY('N1', .45), r: 5.8, s: 11, biome: 'highland', soundings: [10, 15, 22],
     summary60: 'In the northern sea above the Statistical Isthmus lies the non-computable mind hypothesis: Roger Penrose and Stuart Hameroff argued from Gödel’s theorem that understanding requires quantum-gravity wave collapses inside neuronal microtubules.',
     events: [
-      {id: 'penrose-emperor-1989', name: 'The Emperor’s New Mind', year: 1994.8, lod: 3, one_line: 'Roger Penrose argues from Gödelian incompleteness that conscious mathematical insight is non-algorithmic.', sources: [{ref: 'Penrose 1989, OUP', url: 'https://en.wikipedia.org/wiki/The_Emperor%27s_New_Mind'}]},
-      {id: 'orch-or-microtubules-1996', name: 'Orch-OR Tubulin Coherence', year: 1995.6, lod: 3, one_line: 'Penrose and Hameroff locate consciousness in cytoskeletal microtubules—challenged by Tegmark’s femtosecond decoherence bound.', sources: [{ref: 'Hameroff & Penrose 1996; Tegmark 2000', url: 'https://en.wikipedia.org/wiki/Orchestrated_objective_reduction'}]},
-      {id: 'optical-hologram-nets-1994', name: 'Photorefractive Crystal Nets', year: 1996.3, lod: 4, one_line: 'Optical neural networks store weights as volume holograms in lithium niobate crystals before CMOS scaling wins.', sources: [{ref: 'Psaltis et al. 1990, Nature', url: 'https://doi.org/10.1038/343325a0'}]}
+      {id: 'penrose-emperor-1989', name: 'The Emperor’s New Mind', year: 1989, lod: 3, one_line: 'Roger Penrose argues from Gödelian incompleteness that conscious mathematical insight is non-algorithmic.', sources: [{ref: 'Penrose 1989, OUP', url: 'https://en.wikipedia.org/wiki/The_Emperor%27s_New_Mind'}]},
+      {id: 'optical-hologram-nets-1994', name: 'Photorefractive Crystal Nets', year: 1990, lod: 4, one_line: 'Optical neural networks store weights as volume holograms in lithium niobate crystals before CMOS scaling wins.', sources: [{ref: 'Psaltis et al. 1990, Nature', url: 'https://doi.org/10.1038/343325a0'}]},
+      {id: 'orch-or-microtubules-1996', name: 'Orch-OR Tubulin Coherence', year: 1996, lod: 3, one_line: 'Penrose and Hameroff locate consciousness in cytoskeletal microtubules—challenged by Tegmark’s femtosecond decoherence bound.', sources: [{ref: 'Hameroff & Penrose 1996; Tegmark 2000', url: 'https://en.wikipedia.org/wiki/Orchestrated_objective_reduction'}]}
     ]
   },
   {
@@ -608,31 +612,31 @@ const ROCKS = [
     y: 2002.5, cy: BY('S2', .65), r: 6.2, s: 12, biome: 'wetland', soundings: [9, 14, 20],
     summary60: 'South of the Statistical Isthmus, the Santa Fe Artificial Life movement pursued open-ended digital evolution instead of gradient descent: Thomas Ray’s Tierra assembly parasites, Karl Sims’s block creatures, and Wolfram’s cellular automata.',
     events: [
-      {id: 'sims-creatures-1994', name: 'Sims’s Evolved Virtual Creatures', year: 2001.8, lod: 3, one_line: 'Karl Sims co-evolves 3D rigid-body morphologies and neural controllers on a CM-5 that discover swimming and jumping.', sources: [{ref: 'Sims 1994, SIGGRAPH', url: 'https://doi.org/10.1145/192161.192167'}]},
-      {id: 'tierra-avida-2001', name: 'Tierra & Avida Digital Organisms', year: 2002.5, lod: 3, one_line: 'Self-replicating virtual CPU assembly programs spontaneously evolve parasites and logic gates without a loss function.', sources: [{ref: 'Ray 1991; Lenski et al. 2003, Nature', url: 'https://doi.org/10.1038/nature01568'}]},
-      {id: 'wolfram-nks-2002', name: 'A New Kind of Science (Rule 110)', year: 2003.2, lod: 4, one_line: 'Stephen Wolfram proposes 1D cellular automata and computational irreducibility as an alternative to continuous math.', sources: [{ref: 'Wolfram 2002, NKS', url: 'https://en.wikipedia.org/wiki/A_New_Kind_of_Science'}]}
+      {id: 'sims-creatures-1994', name: 'Sims’s Evolved Virtual Creatures', year: 1994, lod: 3, one_line: 'Karl Sims co-evolves 3D rigid-body morphologies and neural controllers on a CM-5 that discover swimming and jumping.', sources: [{ref: 'Sims 1994, SIGGRAPH', url: 'https://doi.org/10.1145/192161.192167'}]},
+      {id: 'wolfram-nks-2002', name: 'A New Kind of Science (Rule 110)', year: 2002, lod: 4, one_line: 'Stephen Wolfram proposes 1D cellular automata and computational irreducibility as an alternative to continuous math.', sources: [{ref: 'Wolfram 2002, NKS', url: 'https://en.wikipedia.org/wiki/A_New_Kind_of_Science'}]},
+      {id: 'tierra-avida-2001', name: 'Tierra & Avida Digital Organisms', year: 2003, lod: 3, one_line: 'Self-replicating virtual CPU assembly programs spontaneously evolve parasites and logic gates without a loss function.', sources: [{ref: 'Ray 1991; Lenski et al. 2003, Nature', url: 'https://doi.org/10.1038/nature01568'}]}
     ]
   },
   {
     id: 'ontological-singularity-shoal', name: 'Ontological & Hypergraph Shoal',
-    subtitle: 'Hand-coded commonsense axioms, OpenCog hypergraphs & Gödel machines, 2007–2011', span: '2007–2011',
-    y: 2009.1, cy: BY('N1', .72), r: 6.2, s: 15, biome: 'highland', soundings: [11, 14, 19],
-    summary60: 'Anchored at (x=913, y=404) off the northern coast of the Deep Learning Basin, this shoal preserves pre-deep-learning efforts to construct AGI via hand-coded predicate ontologies (ResearchCyc), OpenCog AtomSpace hypergraphs, and self-rewriting Gödel Machines.',
+    subtitle: 'Hand-coded commonsense axioms, OpenCog hypergraphs & Gödel machines, 2007–2008', span: '2007–2008',
+    y: 2008.0, cy: BY('N1', .72), r: 6.2, s: 15, biome: 'highland', soundings: [11, 14, 19],
+    summary60: 'Anchored off the northern coast of the Statistical Isthmus, this shoal preserves pre-deep-learning efforts to construct AGI via hand-coded predicate ontologies (ResearchCyc), OpenCog AtomSpace hypergraphs, and self-rewriting Gödel Machines.',
     events: [
-      {id: 'opencyc-ontology-2008', name: 'Cyc 10M-Axiom Ontology', year: 2008.7, lod: 3, one_line: 'Doug Lenat’s Cyc passes 25 years of manual predicate-calculus commonsense entry without statistical pretraining.', sources: [{ref: 'Lenat 1995; Matuszek et al. 2006', url: 'https://en.wikipedia.org/wiki/Cyc'}]},
-      {id: 'opencog-atomspace-2009', name: 'OpenCog AtomSpace Hypergraph', year: 2009.1, lod: 3, one_line: 'Ben Goertzel’s OpenCog combines Probabilistic Logic Networks (PLN) and evolutionary program search over hypergraphs.', sources: [{ref: 'Goertzel et al. 2008', url: 'https://en.wikipedia.org/wiki/OpenCog'}]},
-      {id: 'godel-machine-aixi-2010', name: 'Gödel Machines & AIXI-tl', year: 2009.5, lod: 4, one_line: 'Schmidhuber and Hutter formalize self-referential theorem-proving agents that rewrite their own code only upon proof of gain.', sources: [{ref: 'Schmidhuber 2007; Hutter 2005', url: 'https://arxiv.org/abs/cs/0309048'}]}
+      {id: 'godel-machine-aixi-2010', name: 'Gödel Machines & AIXI-tl', year: 2007, lod: 4, one_line: 'Schmidhuber and Hutter formalize self-referential theorem-proving agents that rewrite their own code only upon proof of gain.', sources: [{ref: 'Schmidhuber 2007; Hutter 2005', url: 'https://arxiv.org/abs/cs/0309048'}]},
+      {id: 'opencyc-ontology-2008', name: 'Cyc 10M-Axiom Ontology', year: 2008, lod: 3, one_line: 'Doug Lenat’s Cyc passes two decades of manual predicate-calculus commonsense entry without statistical pretraining.', sources: [{ref: 'Lenat 1995; Matuszek et al. 2006', url: 'https://en.wikipedia.org/wiki/Cyc'}]},
+      {id: 'opencog-atomspace-2009', name: 'OpenCog AtomSpace Hypergraph', year: 2008, lod: 3, one_line: 'Ben Goertzel’s OpenCog combines Probabilistic Logic Networks (PLN) and evolutionary program search over hypergraphs.', sources: [{ref: 'Goertzel et al. 2008', url: 'https://en.wikipedia.org/wiki/OpenCog'}]}
     ]
   },
   {
     id: 'reservoir-cortical-atoll', name: 'Reservoir & Cortical Atoll',
-    subtitle: 'Echo State liquid reservoirs, HTM cortical columns & ELM pseudoinverses, 2009–2013', span: '2009–2013',
+    subtitle: 'Echo State liquid reservoirs, HTM cortical columns & ELM pseudoinverses, 2006–2011', span: '2006–2011',
     y: 2010.6, cy: BY('N1', .75), r: 6.0, s: 14, biome: 'mixed', soundings: [12, 16, 23],
-    summary60: 'Beside Ontological Shoal at (x=950, y=406), this atoll charts the non-backprop neural paradigms of 2009–2013: Echo State and Liquid State Machines that froze random recurrent reservoirs, and Jeff Hawkins’s HTM cortical columns.',
+    summary60: 'Beside Ontological Shoal, this atoll charts the non-backprop neural paradigms of 2006–2011: Echo State and Liquid State Machines that froze random recurrent reservoirs, and Jeff Hawkins’s HTM cortical columns.',
     events: [
-      {id: 'echo-state-liquid-2009', name: 'Echo State & Liquid Reservoirs', year: 2010.2, lod: 3, one_line: 'Jaeger and Maass freeze random recurrent spiking reservoirs and train only a linear readout—avoiding backprop through time.', sources: [{ref: 'Lukoševičius & Jaeger 2009', url: 'https://doi.org/10.1016/j.cosrev.2009.03.005'}]},
-      {id: 'htm-cortical-columns-2011', name: 'HTM Cortical Columns (Numenta)', year: 2010.6, lod: 3, one_line: 'Jeff Hawkins’s Hierarchical Temporal Memory uses Sparse Distributed Representations and Hebbian dendritic permanence.', sources: [{ref: 'Hawkins et al. 2011, Numenta', url: 'https://en.wikipedia.org/wiki/Hierarchical_temporal_memory'}]},
-      {id: 'extreme-learning-machines-2011', name: 'Extreme Learning Machines (ELM)', year: 2011.0, lod: 4, one_line: 'Single-hidden-layer networks with frozen random hidden weights solved in one Moore-Penrose pseudoinverse step.', sources: [{ref: 'Huang et al. 2006, Neurocomputing', url: 'https://doi.org/10.1016/j.neucom.2005.12.126'}]}
+      {id: 'extreme-learning-machines-2011', name: 'Extreme Learning Machines (ELM)', year: 2006, lod: 4, one_line: 'Single-hidden-layer networks with frozen random hidden weights solved in one Moore-Penrose pseudoinverse step.', sources: [{ref: 'Huang et al. 2006, Neurocomputing', url: 'https://doi.org/10.1016/j.neucom.2005.12.126'}]},
+      {id: 'echo-state-liquid-2009', name: 'Echo State & Liquid Reservoirs', year: 2009, lod: 3, one_line: 'Jaeger and Maass freeze random recurrent spiking reservoirs and train only a linear readout—avoiding backprop through time.', sources: [{ref: 'Lukoševičius & Jaeger 2009', url: 'https://doi.org/10.1016/j.cosrev.2009.03.005'}]},
+      {id: 'htm-cortical-columns-2011', name: 'HTM Cortical Columns (Numenta)', year: 2011, lod: 3, one_line: 'Jeff Hawkins’s Hierarchical Temporal Memory uses Sparse Distributed Representations and Hebbian dendritic permanence.', sources: [{ref: 'Hawkins et al. 2011, Numenta', url: 'https://en.wikipedia.org/wiki/Hierarchical_temporal_memory'}]}
     ]
   },
   {
@@ -641,20 +645,20 @@ const ROCKS = [
     y: 2015.6, cy: BY('N2', .3), r: 5.8, s: 13, biome: 'forest', soundings: [10, 15, 21],
     summary60: 'Off the northern shore between the Deep Learning Basin and Transformer Plateau sits the architectural road not taken: Geoffrey Hinton’s Capsule Networks (routing-by-agreement over pose matrices), IBM’s spiking TrueNorth chip, and Differentiable Neural Computers.',
     events: [
-      {id: 'ibm-truenorth-2014', name: 'IBM TrueNorth Spiking ASIC', year: 2015.2, lod: 3, one_line: 'DARPA SyNAPSE delivers a 1M-neuron asynchronous spiking chip running at 70 mW—incompatible with dense matrix backprop.', sources: [{ref: 'Merolla et al. 2014, Science', url: 'https://doi.org/10.1126/science.1254642'}]},
-      {id: 'capsule-networks-2017', name: 'Capsule Networks (Sabour-Hinton)', year: 2015.6, lod: 3, one_line: 'Dynamic routing-by-agreement between vector capsules aims to replace CNN max-pooling with explicit 3D part-whole pose trees.', sources: [{ref: 'Sabour, Frosst & Hinton 2017, NeurIPS', url: 'https://arxiv.org/abs/1710.09829'}]},
-      {id: 'dnc-external-tape-2016', name: 'Differentiable Neural Computer', year: 2016.0, lod: 4, one_line: 'Graves’s DNC pairs an LSTM controller with differentiable cosine-similarity RAM addressing before self-attention wins.', sources: [{ref: 'Graves et al. 2016, Nature', url: 'https://doi.org/10.1038/nature20101'}]}
+      {id: 'ibm-truenorth-2014', name: 'IBM TrueNorth Spiking ASIC', year: 2014, lod: 3, one_line: 'DARPA SyNAPSE delivers a 1M-neuron asynchronous spiking chip running at 70 mW—incompatible with dense matrix backprop.', sources: [{ref: 'Merolla et al. 2014, Science', url: 'https://doi.org/10.1126/science.1254642'}]},
+      {id: 'dnc-external-tape-2016', name: 'Differentiable Neural Computer', year: 2016, lod: 4, one_line: 'Graves’s DNC pairs an LSTM controller with differentiable cosine-similarity RAM addressing before self-attention wins.', sources: [{ref: 'Graves et al. 2016, Nature', url: 'https://doi.org/10.1038/nature20101'}]},
+      {id: 'capsule-networks-2017', name: 'Capsule Networks (Sabour-Hinton)', year: 2017, lod: 3, one_line: 'Dynamic routing-by-agreement between vector capsules aims to replace CNN max-pooling with explicit 3D part-whole pose trees.', sources: [{ref: 'Sabour, Frosst & Hinton 2017, NeurIPS', url: 'https://arxiv.org/abs/1710.09829'}]}
     ]
   },
   {
     id: 'forward-forward-swarm-cay', name: 'Forward-Forward & Prompt-Lore Cay',
-    subtitle: 'Hinton’s Forward-Forward passes, AutoGPT infinite loops & incantation lore, 2021–2023', span: '2021–2023',
-    y: 2020.8, cy: BY('N1', .28), r: 5.6, s: 16, biome: 'jungle', soundings: [8, 13, 17],
+    subtitle: 'Hinton’s Forward-Forward passes, AutoGPT infinite loops & incantation lore, 2022–2023', span: '2022–2023',
+    y: 2022.5, cy: BY('N1', .20), r: 5.6, s: 16, biome: 'jungle', soundings: [8, 13, 17],
     summary60: 'In the northern sea off the Transformer-Generative seam lie the cul-de-sacs of the early LLM era: Geoffrey Hinton’s Forward-Forward algorithm (replacing backprop with two forward goodness passes), brittle 2023 AutoGPT infinite loops, and emotional-tipping prompt lore.',
     events: [
-      {id: 'hinton-forward-forward-2022', name: 'Forward-Forward Algorithm', year: 2020.5, lod: 3, one_line: 'Geoffrey Hinton replaces forward/backward passes with two local "goodness" forward passes for mortal analog hardware.', sources: [{ref: 'Hinton 2022, arXiv:2212.13345', url: 'https://arxiv.org/abs/2212.13345'}]},
-      {id: 'autogpt-babyagi-loops-2023', name: 'AutoGPT & BabyAGI Loops', year: 2020.8, lod: 3, one_line: 'Early 2023 wrapper scripts chain GPT-4 with vector DBs in brittle recursive while-loops before tool-use RL and MCP.', sources: [{ref: 'Richards 2023; Nakajima 2023', url: 'https://en.wikipedia.org/wiki/AutoGPT'}]},
-      {id: 'prompt-incantation-lore-2023', name: '"Take a Deep Breath" Prompt Lore', year: 2021.1, lod: 4, one_line: 'Pre-o1 papers benchmark emotional bribery ("I will tip $200") and magic incantations before RL reasoning post-training.', sources: [{ref: 'Yang et al. 2023, OPRO', url: 'https://arxiv.org/abs/2309.03409'}]}
+      {id: 'hinton-forward-forward-2022', name: 'Forward-Forward Algorithm', year: 2022.9, lod: 3, one_line: 'Geoffrey Hinton replaces forward/backward passes with two local "goodness" forward passes for mortal analog hardware.', sources: [{ref: 'Hinton 2022, arXiv:2212.13345', url: 'https://arxiv.org/abs/2212.13345'}]},
+      {id: 'autogpt-babyagi-loops-2023', name: 'AutoGPT & BabyAGI Loops', year: 2023.2, lod: 3, one_line: 'Early 2023 wrapper scripts chain GPT-4 with vector DBs in brittle recursive while-loops before tool-use RL and MCP.', sources: [{ref: 'Richards 2023; Nakajima 2023', url: 'https://en.wikipedia.org/wiki/AutoGPT'}]},
+      {id: 'prompt-incantation-lore-2023', name: '"Take a Deep Breath" Prompt Lore', year: 2023.7, lod: 4, one_line: 'Pre-o1 papers benchmark emotional bribery ("I will tip $200") and magic incantations before RL reasoning post-training.', sources: [{ref: 'Yang et al. 2023, OPRO', url: 'https://arxiv.org/abs/2309.03409'}]}
     ]
   }
 ];
@@ -1041,7 +1045,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
   minor.forEach(y => el('line', {x1: X(y), x2: X(y), y1: RULER_Y, y2: RULER_Y + 4, class: 'ruler-tick', 'stroke-opacity': .5}));
   const gRuler = el('g', {id: 'ruler-nums'});
   major.sort((a, b) => a - b).forEach(y => { const x = X(y); el('line', {x1: x, x2: x, y1: RULER_Y - 5, y2: RULER_Y + 7, class: 'ruler-tick'}); txt(x, RULER_Y + 22, y, 'ruler-num', gRuler); if (y >= 1943) el('line', {x1: x, x2: x, y1: SY(x, MAP_TOP) - 60, y2: RULER_Y - 8, class: 'graticule'}, gGrat); });
-  txt((X(1943) + X(PRESENT)) / 2, RULER_Y + 42, 'westward is earlier · the scale stretches toward the present (1× · 1½× · 3× · 6× per year) · the east coast marks the December 2026 epoch', 'ruler-cap');
+  txt((X(1943) + X(PRESENT)) / 2, RULER_Y + 42, `westward is earlier · the scale stretches toward the present (1× · 1½× · 3× · 6× per year) · the east coast marks the ${EPOCH.label} epoch`, 'ruler-cap');
   txt(PAD_L + ARCH_W / 2, RULER_Y + 42, 'pre-1943: offshore, logarithmic', 'ruler-cap');
 
   // ---- land geometry
@@ -1211,18 +1215,19 @@ fetch('registry.json').then(r => r.json()).then(data => {
         el('circle', {cx: ax, cy: ay, r: 2.4, class: 'leader-dot'}, gLeaders);
       }
     }
+    const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     const show = (ev) => {
       card.style.display = 'block';
-      card.innerHTML = `<h3>${c.name}</h3><div class="sub">${c.subtitle}</div>
-        <dl><dt>id</dt><dd><code>${c.id}</code></dd>
-        <dt>span</dt><dd>${c.start}–${c.end}${c.offshore ? ' · <b>offshore archipelago</b>' : ''}</dd>
-        <dt>band span</dt><dd>${c.band_span_text}</dd>
-        <dt>biome</dt><dd><span class="sw" style="background:${tint}"></span>${c.biome}</dd>
-        <dt>research file</dt><dd>research/${c.research_file}</dd>
-        <dt>split</dt><dd>${c.split_of}</dd>
-        <dt>west border</dt><dd>${c.border_west}</dd>
-        <dt>east border</dt><dd>${c.border_east}</dd></dl>` +
-        (g._facts ? `<div class="facts" style="margin-top:6px;border-top:1px dashed #b9a683;padding-top:4px;color:#4b3d29;font-size:12px">${g._facts.map(f => `<div><b>also happening</b> — ${f.note} <code>${f.id}</code></div>`).join('')}</div>` : '');
+      card.innerHTML = `<h3>${esc(c.name)}</h3><div class="sub">${esc(c.subtitle)}</div>
+        <dl><dt>id</dt><dd><code>${esc(c.id)}</code></dd>
+        <dt>span</dt><dd>${esc(c.start)}–${esc(c.end)}${c.offshore ? ' · <b>offshore archipelago</b>' : ''}</dd>
+        <dt>band span</dt><dd>${esc(c.band_span_text)}</dd>
+        <dt>biome</dt><dd><span class="sw" style="background:${esc(tint)}"></span>${esc(c.biome)}</dd>
+        <dt>research file</dt><dd>research/${esc(c.research_file)}</dd>
+        <dt>split</dt><dd>${esc(c.split_of)}</dd>
+        <dt>west border</dt><dd>${esc(c.border_west)}</dd>
+        <dt>east border</dt><dd>${esc(c.border_east)}</dd></dl>` +
+        (g._facts ? `<div class="facts" style="margin-top:6px;border-top:1px dashed #b9a683;padding-top:4px;color:#4b3d29;font-size:12px">${g._facts.map(f => `<div><b>also happening</b> — ${esc(f.note)} <code>${esc(f.id)}</code></div>`).join('')}</div>` : '');
       move(ev);
     };
     const move = (ev) => { const wrapR = svg.parentElement.getBoundingClientRect(); let lx = ev.clientX - wrapR.left + 16 + svg.parentElement.scrollLeft, ly = ev.clientY - wrapR.top + 16; if (lx + 430 > wrapR.width + svg.parentElement.scrollLeft) lx -= 460; card.style.left = lx + 'px'; card.style.top = ly + 'px'; };
@@ -1233,10 +1238,11 @@ fetch('registry.json').then(r => r.json()).then(data => {
   // ink coastline on top of every fill (mainland + isles)
   landPaths.forEach(d => el('path', {d, class: 'coast'}, gCoast));
   // ---- P3-RENDER v2: country layer for every continent that has spatial countries in entities.json
+  const escHtml = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const ENT = window.ENTITIES || {continents: [], countries: []};
   const gCountries = el('g', {id: 'countries'}); const gKLeaders = el('g', {id: 'kleaders'}); const gKLabels = el('g', {id: 'klabels', 'pointer-events': 'none'});
-  const cardHTML = (k, facts, extra) => `<h3>${k.name}</h3><div class="sub">${k.subtitle}</div><dl><dt>id</dt><dd><code>${k.id}</code></dd><dt>span</dt><dd>${k.start}–${k.end}</dd>${extra || ''}<dt>summary</dt><dd>${k.summary60}</dd></dl>` +
-    (facts && facts.length ? `<div class="facts" style="margin-top:6px;border-top:1px dashed #b9a683;padding-top:4px;color:#4b3d29;font-size:12px">${facts.map(f => `<div><b>${f.id}</b> — ${f.note}</div>`).join('')}</div>` : '');
+  const cardHTML = (k, facts, extra) => `<h3>${escHtml(k.name)}</h3><div class="sub">${escHtml(k.subtitle)}</div><dl><dt>id</dt><dd><code>${escHtml(k.id)}</code></dd><dt>span</dt><dd>${escHtml(k.start)}–${escHtml(k.end)}</dd>${extra || ''}<dt>summary</dt><dd>${escHtml(k.summary60)}</dd></dl>` +
+    (facts && facts.length ? `<div class="facts" style="margin-top:6px;border-top:1px dashed #b9a683;padding-top:4px;color:#4b3d29;font-size:12px">${facts.map(f => `<div><b>${escHtml(f.id)}</b> — ${escHtml(f.note)}</div>`).join('')}</div>` : '');
   const kCard = (k, facts, extra) => { const show = ev => { card.style.display = 'block'; card.innerHTML = cardHTML(k, facts, extra); moveCard(ev); }; return show; };
   const moveCard = (ev) => { const wrapR = svg.parentElement.getBoundingClientRect(); let lx = ev.clientX - wrapR.left + 16 + svg.parentElement.scrollLeft, ly = ev.clientY - wrapR.top + 16; if (lx + 430 > wrapR.width + svg.parentElement.scrollLeft) lx -= 460; card.style.left = lx + 'px'; card.style.top = ly + 'px'; };
   const grow = (b, m) => ({x: b.x - m, y: b.y - m, r: b.x + b.width + m, b: b.y + b.height + m});
@@ -1265,7 +1271,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
       const land = el('path', {d, fill: tint, class: 'cland'}, g);
       el('path', {d, class: 'cborder'}, g);
       el('path', {d, class: 'kzoom', style: `fill:none;stroke:#3d2e1a;stroke-width:${TILESRC && LOD >= 3 ? (LOD === 4 ? 0.28 : 0.46) : (TILESRC && LOD === 2 ? 0.72 : 1.1)};stroke-opacity:.88;stroke-dasharray:${TILESRC && LOD >= 3 ? (LOD === 4 ? '1.1 0.55' : '1.8 0.9') : '3 1.6'};stroke-linejoin:round;pointer-events:none`, display: 'none'}, g);   // A2 only: a readable province line (toggled with #map.zoomed)
-      g.addEventListener('mouseenter', kCard(k, k.related_facts, `<dt>sub-band</dt><dd>${k.sub_band.join(' + ')} (band ${k.band.join('–')})</dd><dt>biome</dt><dd><span class="sw" style="background:${tint}"></span>${k.biome}</dd><dt>neighbours</dt><dd>${k.neighbours.map(n => `${n.id} <i>(${n.relation})</i>`).join(', ')}</dd>`));
+      g.addEventListener('mouseenter', kCard(k, k.related_facts, `<dt>sub-band</dt><dd>${escHtml(k.sub_band.join(' + '))} (band ${escHtml(k.band.join('–'))})</dd><dt>biome</dt><dd><span class="sw" style="background:${escHtml(tint)}"></span>${escHtml(k.biome)}</dd><dt>neighbours</dt><dd>${k.neighbours.map(n => `${escHtml(n.id)} <i>(${escHtml(n.relation)})</i>`).join(', ')}</dd>`));
       g.addEventListener('mousemove', moveCard); g.addEventListener('mouseleave', () => card.style.display = 'none');
       // A2 label: name (≤ 60 % of the continent-name size) + subtitle (years stripped) + years, inside the polygon
       // when its bbox fits, else at the polygon's centroid with a leader (G6/G7). Placed once fonts are ready.
@@ -1690,8 +1696,8 @@ fetch('registry.json').then(r => r.json()).then(data => {
       if (phase === 'geometry') continue;
       // hit strip + hover card (same card as continents/countries)
       const hitP = el('path', {d: spine, class: 'thr-hit'}, g);
-      const show = ev => { card.style.display = 'block'; card.innerHTML = `<h3>${T.name}</h3><div class="sub">${T.subtitle}</div><dl><dt>id</dt><dd><code>${T.id}</code></dd><dt>kind</dt><dd>${T.kind} (linear feature, AXES.md §3)</dd><dt>bank</dt><dd>${T.placement.band.join('–')} seam</dd><dt>research file</dt><dd>research/${T.research_file} thread (${T.thread})</dd></dl>` +
-        `<div class="facts" style="margin-top:6px;border-top:1px dashed #b9a683;padding-top:4px;color:#4b3d29;font-size:12px">${ms.map(m => `<div><b>${Math.floor(m.year)}</b> — ${m.one_line} <code>${m.sources.map(s => s.ref).filter((v, i, a) => a.indexOf(v) === i).join(' ')}</code></div>`).join('')}</div>`; moveCard(ev); };
+      const show = ev => { card.style.display = 'block'; card.innerHTML = `<h3>${escHtml(T.name)}</h3><div class="sub">${escHtml(T.subtitle)}</div><dl><dt>id</dt><dd><code>${escHtml(T.id)}</code></dd><dt>kind</dt><dd>${escHtml(T.kind)} (linear feature, AXES.md §3)</dd><dt>bank</dt><dd>${escHtml(T.placement.band.join('–'))} seam</dd><dt>research file</dt><dd>research/${escHtml(T.research_file)} thread (${escHtml(T.thread)})</dd></dl>` +
+        `<div class="facts" style="margin-top:6px;border-top:1px dashed #b9a683;padding-top:4px;color:#4b3d29;font-size:12px">${ms.map(m => `<div><b>${Math.floor(m.year)}</b> — ${escHtml(m.one_line)} <code>${escHtml(m.sources.map(s => s.ref).filter((v, i, a) => a.indexOf(v) === i).join(' '))}</code></div>`).join('')}</div>`; moveCard(ev); };
       hitP.addEventListener('mouseenter', show); hitP.addEventListener('mousemove', moveCard); hitP.addEventListener('mouseleave', () => card.style.display = 'none');
       // labels: name over the summit, year under the name, elevation spec under the year
       const placed = placedBoxes.concat(skyline).concat(countryBoxes); window.THREAD_CURATED[T.id] = [];
@@ -1975,6 +1981,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "function-calling-2023",
             "mcp-2024",
             "a2a-protocol-2025",
+            "agents-md-2025",
             "ap2-protocol-2025",
             "a2ui-protocol-2025",
             "aaif-founded-2025",
@@ -1984,7 +1991,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "agent-plugins-2026",
             "ax-substrate-2026",
             "ard-protocol-2026",
-            "agent-compute-engine-2026",
+            "aaif-expansion-2026",
             "a2ui-10-2026"
         ]
     },
@@ -2804,11 +2811,12 @@ fetch('registry.json').then(r => r.json()).then(data => {
     },
     {
         "id": "spur-ip-copyright-litigation",
-        "name": "The Generative AI Copyright Litigation Spur",
+        "name": "The AI Copyright Litigation Spur",
         "stops": [
             "getty-stability-2023",
             "nyt-openai-2023",
-            "riaa-suno-2024"
+            "riaa-suno-2024",
+            "thomson-reuters-ross-2026"
         ]
     },
     {
@@ -2987,17 +2995,27 @@ fetch('registry.json').then(r => r.json()).then(data => {
           const padY = Math.min(3.0, Math.max(1.0, (sl.y1 - sl.y0) * 0.14));
           ey = (sl.y0 + padY) + frac * Math.max(1.0, (sl.y1 - sl.y0) - 2 * padY);
 
-          for (let iter = 0; iter < 8; iter++) {
-            const clash = kPts.find(p => Math.hypot(p.x - ex, p.y - ey) < 5.2);
-            if (!clash) break;
-            const tryFrac = defaultFracs[(idx + iter + 1) % defaultFracs.length];
-            const candX = Math.min(Math.max(ex + (iter % 2 === 0 ? 3.2 : -3.2) * ((iter >> 1) + 1), xMinIn), xMaxIn);
-            const cSl = sliceAt(candX);
-            const cPad = Math.min(2.5, Math.max(0.8, (cSl.y1 - cSl.y0) * 0.12));
-            const candY = (cSl.y0 + cPad) + tryFrac * Math.max(1.0, (cSl.y1 - cSl.y0) - 2 * cPad);
-            if (inFill(land, cSl.tx, candY)) {
-              ex = cSl.tx;
-              ey = candY;
+          // Prefer vertical separation at the chronological x first so latest-epoch
+          // milestones stay ordered west-to-east instead of jumping west at the coast.
+          const isClear = (cx, cy) => inFill(land, cx, cy) && !kPts.some(p => Math.hypot(p.x - cx, p.y - cy) < 5.2);
+          if (!isClear(ex, ey)) {
+            let placed = false;
+            const origX = ex;
+            for (const dx of [0, 3.0, -3.0, 6.0, -6.0, 9.0, -9.0]) {
+              const candX = Math.min(Math.max(origX + dx, xMinIn), xMaxIn);
+              const cSl = sliceAt(candX);
+              const cPad = Math.min(2.5, Math.max(0.8, (cSl.y1 - cSl.y0) * 0.12));
+              for (let kOff = 0; kOff < defaultFracs.length; kOff++) {
+                const tryFrac = defaultFracs[(idx + kOff) % defaultFracs.length];
+                const candY = (cSl.y0 + cPad) + tryFrac * Math.max(1.0, (cSl.y1 - cSl.y0) - 2 * cPad);
+                if (isClear(cSl.tx, candY)) {
+                  ex = cSl.tx;
+                  ey = candY;
+                  placed = true;
+                  break;
+                }
+              }
+              if (placed) break;
             }
           }
         }
@@ -3157,7 +3175,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
     const gRoads = el('g', {id: 'lineage-roads', class: 'detail-roads', 'clip-path': 'url(#clip-coast)'}, gMultiDetail);
     const gTowns = el('g', {class: 'detail-towns', 'clip-path': 'url(#clip-coast)'}, gMultiDetail);
 
-    // 3a-b. Render province contours, slope hachures, biome micro-cartography, and town/citadel planimetry
+    // 3a. Render province biome micro-cartography (clear of ALL nearby milestones, including non-spatial provinces)
     for (const k of ENT.countries.filter(k => k.spatial)) {
       const g = gCountries.querySelector(`.country[data-id="${k.id}"]`);
       if (!g || !g._loops) continue;
@@ -3166,7 +3184,8 @@ fetch('registry.json').then(r => r.json()).then(data => {
       const kClip = `url(#clip-k-${k.id})`;
       const kGroup = el('g', {'clip-path': kClip}, gTopo);
 
-      const evPts = catalog.byCountry[k.id] || [];
+      const evPad = LOD >= 4 ? 3.5 : 5.0;
+      const evPts = catalog.allEvents.filter(p => p.x >= bbx.x - evPad && p.x <= bbx.x + bbx.width + evPad && p.y >= bbx.y - evPad && p.y <= bbx.y + bbx.height + evPad);
 
       // Engraved Vector Biome Micro-Cartography (Ordnance Survey / Cassini woodcut trees, marsh reeds, meadow tufts, crags)
       if (LOD >= 3) {
@@ -3206,44 +3225,45 @@ fetch('registry.json').then(r => r.json()).then(data => {
         if (bPath) el('path', {d: bPath, fill: 'none', stroke: '#4c381f', 'stroke-width': f1(bSw), 'stroke-opacity': 0.52, 'stroke-linecap': 'round'}, kGroup);
       }
 
-      // Engraved Settlement Planimetry, Parish Cadastral Blocks & Citadel Rosettes at Milestone Anchors
-      if (LOD >= 3) {
-        evPts.forEach(({e, x, y, idx}) => {
-          const isMajor = (e.lod || 3) <= 3;
-          if (LOD === 3 && !isMajor) return;
-          if (LOD === 3) {
-            const r = 1.65;
-            el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 2.15), fill: 'none', stroke: '#5a4326', 'stroke-width': 0.18, 'stroke-dasharray': '0.9 0.7', 'stroke-opacity': 0.55}, gTowns);
-            el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 1.45), fill: '#f6ecd7', 'fill-opacity': 0.76, stroke: '#3a2713', 'stroke-width': 0.28}, gTowns);
-            el('path', {d: `M${f1(x - r * 1.9)},${f1(y)} L${f1(x + r * 1.9)},${f1(y)} M${f1(x)},${f1(y - r * 1.9)} L${f1(x)},${f1(y + r * 1.9)}`, stroke: '#3a2713', 'stroke-width': 0.24, 'stroke-opacity': 0.65}, gTowns);
-            el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 0.75), fill: '#ead8b8', stroke: '#2a1b0b', 'stroke-width': 0.26}, gTowns);
-          } else if (LOD >= 4) {
-            if (isMajor) {
-              const r = 1.25;
-              const rot = (idx * 17) % 35 - 17;
-              const blkG = el('g', {transform: `rotate(${rot} ${f1(x)} ${f1(y)})`}, gTowns);
-              [[-2.2, -1.5, 1.1, 0.8], [1.1, -1.5, 1.1, 0.8], [-2.2, 0.7, 1.1, 0.8], [1.1, 0.7, 1.1, 0.8]].forEach(([bx, by, bw, bh]) => {
-                el('rect', {x: f1(x + bx * r), y: f1(y + by * r), width: f1(bw * r), height: f1(bh * r), fill: '#efe1c6', 'fill-opacity': 0.62, stroke: '#4a351d', 'stroke-width': 0.12, 'stroke-opacity': 0.62}, blkG);
-              });
-              let starD = '';
-              for (let a = 0; a < 8; a++) {
-                const th = (a * Math.PI) / 4 + (idx % 2) * 0.2;
-                const rIn = r * 0.65, rOut = r * (a % 2 === 0 ? 1.95 : 1.45);
-                starD += `M${f1(x + Math.cos(th) * rIn)},${f1(y + Math.sin(th) * rIn)}L${f1(x + Math.cos(th) * rOut)},${f1(y + Math.sin(th) * rOut)}`;
-              }
-              el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 1.55), fill: '#f6ecd7', 'fill-opacity': 0.82, stroke: '#3a2713', 'stroke-width': 0.18}, gTowns);
-              el('path', {d: starD, fill: 'none', stroke: '#3a2713', 'stroke-width': 0.15, 'stroke-opacity': 0.72}, gTowns);
-              el('rect', {x: f1(x - r * 0.68), y: f1(y - r * 0.68), width: f1(r * 1.36), height: f1(r * 1.36), fill: '#ead8b8', stroke: '#2a1b0b', 'stroke-width': 0.18, transform: `rotate(${(idx * 15) % 45} ${f1(x)} ${f1(y)})`}, gTowns);
-              el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 0.28), fill: '#2a1b0b'}, gTowns);
-            } else {
-              const r = 0.78;
-              el('rect', {x: f1(x - r * 1.5), y: f1(y - r * 0.9), width: f1(r * 3.0), height: f1(r * 1.8), fill: 'none', stroke: '#5a4326', 'stroke-width': 0.10, 'stroke-dasharray': '0.5 0.4', 'stroke-opacity': 0.55}, gTowns);
-              el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 1.35), fill: '#f6ecd7', 'fill-opacity': 0.78, stroke: '#3a2713', 'stroke-width': 0.15}, gTowns);
-              el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 0.55), fill: '#3a2713'}, gTowns);
+    }
+
+    // 3b. Engraved Settlement Planimetry, Parish Cadastral Blocks & Citadel Rosettes for ALL milestones (including non-spatial provinces)
+    if (LOD >= 3) {
+      catalog.allEvents.forEach(({e, x, y, idx}) => {
+        const isMajor = (e.lod || 3) <= 3;
+        if (LOD === 3 && !isMajor) return;
+        if (LOD === 3) {
+          const r = 1.65;
+          el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 2.15), fill: 'none', stroke: '#5a4326', 'stroke-width': 0.18, 'stroke-dasharray': '0.9 0.7', 'stroke-opacity': 0.55}, gTowns);
+          el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 1.45), fill: '#f6ecd7', 'fill-opacity': 0.76, stroke: '#3a2713', 'stroke-width': 0.28}, gTowns);
+          el('path', {d: `M${f1(x - r * 1.9)},${f1(y)} L${f1(x + r * 1.9)},${f1(y)} M${f1(x)},${f1(y - r * 1.9)} L${f1(x)},${f1(y + r * 1.9)}`, stroke: '#3a2713', 'stroke-width': 0.24, 'stroke-opacity': 0.65}, gTowns);
+          el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 0.75), fill: '#ead8b8', stroke: '#2a1b0b', 'stroke-width': 0.26, 'data-event-id': e.id}, gTowns);
+        } else if (LOD >= 4) {
+          if (isMajor) {
+            const r = 1.25;
+            const rot = (idx * 17) % 35 - 17;
+            const blkG = el('g', {transform: `rotate(${rot} ${f1(x)} ${f1(y)})`}, gTowns);
+            [[-2.2, -1.5, 1.1, 0.8], [1.1, -1.5, 1.1, 0.8], [-2.2, 0.7, 1.1, 0.8], [1.1, 0.7, 1.1, 0.8]].forEach(([bx, by, bw, bh]) => {
+              el('rect', {x: f1(x + bx * r), y: f1(y + by * r), width: f1(bw * r), height: f1(bh * r), fill: '#efe1c6', 'fill-opacity': 0.62, stroke: '#4a351d', 'stroke-width': 0.12, 'stroke-opacity': 0.62}, blkG);
+            });
+            let starD = '';
+            for (let a = 0; a < 8; a++) {
+              const th = (a * Math.PI) / 4 + (idx % 2) * 0.2;
+              const rIn = r * 0.65, rOut = r * (a % 2 === 0 ? 1.95 : 1.45);
+              starD += `M${f1(x + Math.cos(th) * rIn)},${f1(y + Math.sin(th) * rIn)}L${f1(x + Math.cos(th) * rOut)},${f1(y + Math.sin(th) * rOut)}`;
             }
+            el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 1.55), fill: '#f6ecd7', 'fill-opacity': 0.82, stroke: '#3a2713', 'stroke-width': 0.18}, gTowns);
+            el('path', {d: starD, fill: 'none', stroke: '#3a2713', 'stroke-width': 0.15, 'stroke-opacity': 0.72}, gTowns);
+            el('rect', {x: f1(x - r * 0.68), y: f1(y - r * 0.68), width: f1(r * 1.36), height: f1(r * 1.36), fill: '#ead8b8', stroke: '#2a1b0b', 'stroke-width': 0.18, transform: `rotate(${(idx * 15) % 45} ${f1(x)} ${f1(y)})`}, gTowns);
+            el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 0.28), fill: '#2a1b0b', 'data-event-id': e.id}, gTowns);
+          } else {
+            const r = 0.78;
+            el('rect', {x: f1(x - r * 1.5), y: f1(y - r * 0.9), width: f1(r * 3.0), height: f1(r * 1.8), fill: 'none', stroke: '#5a4326', 'stroke-width': 0.10, 'stroke-dasharray': '0.5 0.4', 'stroke-opacity': 0.55}, gTowns);
+            el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 1.35), fill: '#f6ecd7', 'fill-opacity': 0.78, stroke: '#3a2713', 'stroke-width': 0.15}, gTowns);
+            el('circle', {cx: f1(x), cy: f1(y), r: f1(r * 0.55), fill: '#3a2713', 'data-event-id': e.id}, gTowns);
           }
-        });
-      }
+        }
+      });
     }
 
     // 4. Cross-Border Historical Lineage Trunk Roads, Junction Branches & Parish Spurs (lod >= 2)
@@ -3287,7 +3307,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
   img('assets/textures/cartouche.png', ccx - CW / 2, ccy - CH / 2, CW, CH, null, {id: 'cartouche', 'pointer-events': 'none'});
   txt(ccx, ccy - 4, 'MAP OF AI', 'title', null, {'font-size': 17});
   txt(ccx, ccy + 11, 'the 2036 textbook atlas', 'title-sub', null, {'font-size': 9.5});
-  txt(ccx, ccy + 23, '1666 – 2026', 'title-sub', null, {'font-size': 9.5});
+  txt(ccx, ccy + 23, `1666 – ${EPOCH.year_end || Math.floor(PRESENT)}`, 'title-sub', null, {'font-size': 9.5});
   // compass rose (generated image, no letters) in the bottom-right margin
   const cw = 78, ch = cw * 530 / 600, cx = W - PAD_R / 2, cy = RULER_Y + 22;
   img('assets/textures/compass.png', cx - cw / 2, cy - ch / 2, cw, ch, null, {id: 'compass', 'pointer-events': 'none'});
@@ -3393,9 +3413,14 @@ fetch('registry.json').then(r => r.json()).then(data => {
   const lg = document.getElementById('legend');
   Object.entries(BIOME).forEach(([k, v]) => { const s = document.createElement('span'); s.style.setProperty('--c', v.c); s.style.setProperty('--t', `url(${TEX(k)})`); s.textContent = v.label; lg.appendChild(s); });
 
+  const bannerB = document.querySelector('.banner b');
+  if (bannerB) {
+    const nSpatial = ENT.countries.filter(k => k.spatial).length;
+    bannerB.textContent = `Planimetric SVG plate — ${C.length} continents, ${nSpatial} spatial provinces, and ${ROCKS.length} outlying islands (1666–${EPOCH.year_end || Math.floor(PRESENT)}).`;
+  }
   const tbl = document.getElementById('tbl');
   tbl.innerHTML = '<tr><th>#</th><th>id</th><th>name</th><th>subtitle</th><th>span</th><th>band span</th><th>biome</th><th>research</th><th>offshore</th><th>split-of</th></tr>' +
-    order.map(c => `<tr><td>${c.n}</td><td><code>${c.id}</code></td><td>${c.name}</td><td>${c.subtitle}</td><td>${c.start}–${c.end}</td><td>${c.band_span_text}</td><td><span class="sw" style="background:${BIOME[c.biome].c}"></span>${c.biome}</td><td>${c.research_file}</td><td>${c.offshore ? 'true' : ''}</td><td>${c.split_of}</td></tr>`).join('');
+    order.map(c => `<tr><td>${escHtml(c.n)}</td><td><code>${escHtml(c.id)}</code></td><td>${escHtml(c.name)}</td><td>${escHtml(c.subtitle)}</td><td>${escHtml(c.start)}–${escHtml(c.end)}</td><td>${escHtml(c.band_span_text)}</td><td><span class="sw" style="background:${escHtml(BIOME[c.biome].c)}"></span>${escHtml(c.biome)}</td><td>${escHtml(c.research_file)}</td><td>${c.offshore ? 'true' : ''}</td><td>${escHtml(c.split_of)}</td></tr>`).join('');
   document.getElementById('foot').textContent = `${C.length} continents · generated from ${data.generated_from} · X scale per AXES.md §1 · Y bands are neighbourhood hints (AXES.md §3), not coordinates · terrain = methodology, not position · terrain textures generated once with gemini-3-pro-image and committed as static assets. Source of truth: data/continents/REGISTRY.md.`;
 });
 </script>

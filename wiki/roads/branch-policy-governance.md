@@ -11,11 +11,11 @@ road_tier: branch
 stop_count: 11
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://obamawhitehouse.archives.gov/blog/2016/10/12/administrations-report-future-artificial-intelligence
   title: The White House, Oct 2016 [117]

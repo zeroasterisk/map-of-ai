@@ -8,11 +8,11 @@ lod: 4
 province_id: closed-frontier-labs
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: gemini-4-argon/1.0
+  at: '2026-10-08T20:15:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-10-08T20:15:00Z'
 sources:
 - resource: https://blogs.microsoft.com/blog/2024/03/19/mustafa-suleyman-deepmind-and-inflection-co-founder-joins-microsoft-to-lead-copilot/
   title: Microsoft blog, Suleyman joins Microsoft, 19 Mar 2024 [98]

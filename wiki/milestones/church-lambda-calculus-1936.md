@@ -8,11 +8,11 @@ lod: 3
 province_id: computability-turing-archipelago
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: gemini-4-argon/1.0
+  at: '2026-10-08T20:15:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-10-08T20:15:00Z'
 sources:
 - resource: https://doi.org/10.2307/2371045
   title: Church, An Unsolvable Problem of Elementary Number Theory, 1936 [10]

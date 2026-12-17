@@ -8,14 +8,14 @@ lod: 3
 province_id: compute-hardware-hinterland
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
-- resource: https://web.archive.org/web/2025/https://openai.com/index/announcing-the-stargate-project/
-  title: OpenAI, Announcing The Stargate Project, 21 Jan 2025 (archived) [104]
+- resource: https://openai.com/index/announcing-the-stargate-project/
+  title: OpenAI, Announcing The Stargate Project, 21 Jan 2025 [104]
 - resource: https://en.wikipedia.org/wiki/Stargate_LLC
   title: 'Wikipedia: Stargate LLC [104]'
 ---
@@ -40,5 +40,5 @@ sources:
 
 ## Primary Citations
 
-- [OpenAI, Announcing The Stargate Project, 21 Jan 2025 (archived) [104]](https://web.archive.org/web/2025/https://openai.com/index/announcing-the-stargate-project/)
+- [OpenAI, Announcing The Stargate Project, 21 Jan 2025 [104]](https://openai.com/index/announcing-the-stargate-project/)
 - [Wikipedia: Stargate LLC [104]](https://en.wikipedia.org/wiki/Stargate_LLC)

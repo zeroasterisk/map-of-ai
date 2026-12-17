@@ -9,11 +9,11 @@ road_tier: spur
 stop_count: 6
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://www.anthropic.com/news/3-5-models-and-computer-use
   title: Anthropic, Introducing computer use, 22 Oct 2024 [15]

@@ -10,14 +10,14 @@ road_tier: spur
 stop_count: 6
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
-- resource: https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/LearningMachines.pdf
-  title: Nilsson, Learning Machines, 1965 [15]
+- resource: https://archive.org/details/learningmachines0000nils
+  title: Nilsson, Learning Machines, McGraw-Hill 1965 (Internet Archive) [15]
 - resource: https://doi.org/10.1109/ICCV.1999.790410
   title: Lowe, Object Recognition from Local Scale-Invariant Features, ICCV 1999 [40]
 - resource: https://en.wikipedia.org/wiki/ImageNet_Large_Scale_Visual_Recognition_Challenge

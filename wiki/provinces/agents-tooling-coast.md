@@ -9,11 +9,11 @@ time_range:
 - 2026
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://api.github.com/repos/langchain-ai/langchain
   title: LangChain repository metadata (GitHub API) [77]
@@ -60,10 +60,11 @@ sources:
 - `2025.19` — [Gemini Robotics](/milestones/gemini-robotics-2025.md): Gemini Robotics VLA (12 Mar 2025): frontier multimodal models move into physical robots
 - `2025.27` — [A2A Protocol](/milestones/a2a-protocol-2025.md): Google Cloud and 50+ partners launch Agent2Agent (A2A) protocol (9 Apr 2025) for agent interop
 - `2025.48` — [ADK · Gemini CLI](/milestones/adk-gemini-cli-2025.md): Google open-sources Agent Development Kit (Apr 2025) and Gemini CLI (25 Jun 2025)
+- `2025.63` — [AGENTS.md](/milestones/agents-md-2025.md): OpenAI and partners introduce AGENTS.md (Aug 2025), a plain Markdown standard for coding agents
 - `2025.72` — [AP2 Protocol](/milestones/ap2-protocol-2025.md): Agent Payment Protocol (AP2) launches (Sep 2025): cryptographic Intent and Cart Mandates for commerce
 - `2025.82` — [A2UI Protocol](/milestones/a2ui-protocol-2025.md): Agent-to-UI (A2UI) protocol decouples agent component trees from live client data models
 - `2025.88` — [Jev Decision Model](/milestones/jev-launch-2025.md): TypeSafe launches Jev: System 1 calibrated model answering Choice and Score batches in 200ms
-- `2025.94` — [AAIF Created](/milestones/aaif-founded-2025.md): Linux Foundation creates Agentic AI Foundation (9 Dec 2025) governing MCP, A2A, and Skills
+- `2025.94` — [AAIF Created](/milestones/aaif-founded-2025.md): Linux Foundation launches Agentic AI Foundation (9 Dec 2025) with MCP, goose, AGENTS.md
 - `2025.97` — [Agent Skills (SKILL.md)](/milestones/agent-skills-2025.md): Agent Skills specification standardizes portable SKILL.md procedural knowledge packages across agents
 - `2026.03` — [Claude Cowork](/milestones/cowork-2026.md): Claude Cowork (12 Jan 2026): Claude Code's agent loop for non-coding knowledge work
 - `2026.07` — [MCP Apps](/milestones/mcp-apps-2026.md): MCP Apps (26 Jan 2026) standardizes interactive UI extensions inside Model Context Protocol hosts
@@ -71,5 +72,6 @@ sources:
 - `2026.18` — [Agent Plugins](/milestones/agent-plugins-2026.md): Agent Plugins v1.0 bundles skills, MCP servers, subagents, and hooks into portable manifests
 - `2026.33` — [AX + Agent Substrate](/milestones/ax-substrate-2026.md): Open-source AX actor runtime and Agent Substrate wake hibernated container sandboxes in under 200ms
 - `2026.44` — [ARD Discovery](/milestones/ard-protocol-2026.md): Agentic Resource Discovery (ARD) unifies .well-known/ai-catalog.json discovery for agents, MCPs, and skills
+- `2026.81` — [AAIF Adds 4 Projects](/milestones/aaif-expansion-2026.md): AAIF adds Agent Skills, Open Responses, OpenEnv, and OpenSandbox (22 Oct 2026, 10 projects)
 - `2026.81` — [Agent Compute Engine](/milestones/agent-compute-engine-2026.md): Google Cloud launches Agent Compute Engine (22 Oct 2026) with expanded agent governance
 - `2026.86` — [A2UI 1.0](/milestones/a2ui-10-2026.md): A2UI 1.0 ships (11 Nov 2026), stabilizing declarative agent-to-UI rendering across clients

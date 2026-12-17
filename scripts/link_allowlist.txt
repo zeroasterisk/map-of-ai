@@ -151,7 +151,7 @@ https://www.wsj.com/politics/policy/states-that-gave-data-centers-billions-in-ta
 # reuters.com 401 to bots (paywall); headline + date (2 Sep 2026) via Google News RSS; full text via TradingView Reuters syndication (200); research/08 [238], research/09 [c30]
 https://www.reuters.com/legal/litigation/openai-is-building-automated-shutdown-capabilities-ai-tools-letter-lawmakers-2026-09-02/
 # reuters.com 401 to bots (paywall); headline + date (2 Sep 2026) via Google News RSS; filing detail via Lowenstein Sandler client alert (200); research/08 [240], research/09 [c32]
-https://www.reuters.com/legal/litigation/us-government-backs-openai-new-york-times-ip-rights-case-2026-09-02/
+https://www.reuters.com/legal/litigation/us-government-backs-openai-new-york-times-copyright-case-2026-09-02/
 # reuters.com 401 to bots (paywall); full text via Wayback snapshot 20260910021209 (200), 9 Sep 2026; research/08 [248], research/09 [d57]
 https://www.reuters.com/world/asia-pacific/openai-says-working-with-samsung-next-generation-chips-deepening-cooperation-2026-09-09/
 # reuters.com 401 to bots (paywall); headline + date (11 Sep 2026) via Google News RSS; full text via Spokesman-Review syndication (200); research/08 [253], research/09 [c37]
@@ -205,3 +205,12 @@ https://www.nytimes.com/2026/08/24/world/europe/ukraine-war-nvidia-ai-autonomous
 https://www.reuters.com/legal/litigation/us-plans-appoint-two-new-fda-deputy-commissioners-tech-drugs-cnbc-reports-2026-08-25/
 # reuters.com 401 to bots (paywall); headline + date (11 Sep 2026) via Google News RSS; $10B anchor / $100B raise / ~$2T figures via PYMNTS and Calcalist (both 200); research/08 [318], research/09 [d65]
 https://www.reuters.com/legal/transactional/nvidia-talks-invest-anthropics-mega-ipo-sources-say-2026-09-11/
+# Non-DOI institutional archives returning 403/405/429 or timeouts to automated HTTP clients (manually verified)
+https://www.rand.org/pubs/papers/P3244.html
+https://nap.nationalacademies.org/catalog/9547/language-and-machines-computers-in-translation-and-linguistics
+https://www.humanoid.waseda.ac.jp/booklet/kato_2.html
+https://dspace.mit.edu/handle/1721.1/11173
+https://dspace.mit.edu/handle/1721.1/6908
+https://archive.org/details/perceptronsintro00mins
+# Springer WAF returns HTTP 404 to non-browser urllib GET on /10.1007/978-3-642-81952-0_8 (Crossref HTTP 200: "Realization of a Geometry-Theorem Proving Machine", 2026-12-17)
+https://doi.org/10.1007/978-3-642-81952-0_8

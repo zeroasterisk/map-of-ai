@@ -8,11 +8,11 @@ lod: 4
 province_id: industrial-lab-founders
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: gemini-4-argon/1.0
+  at: '2026-10-08T20:15:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-10-08T20:15:00Z'
 sources:
 - resource: https://proceedings.neurips.cc/paper/2012/hash/6aca97005c68f1206823815f66102863-Abstract.html
   title: Dean et al., NIPS 2012 [16]

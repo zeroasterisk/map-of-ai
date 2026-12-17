@@ -8,11 +8,11 @@ lod: 4
 province_id: support-vector-escarpment
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: gemini-4-argon/1.0
+  at: '2026-10-08T20:15:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-10-08T20:15:00Z'
 sources:
 - resource: https://www.ri.cmu.edu/pub_files/pub1/dellaert_frank_1999_2/dellaert_frank_1999_2.pdf
   title: Dellaert et al. 1999 [78]

@@ -3,7 +3,7 @@
 
 Replaces cartoon 2.5D triangular mountain icons with an authentic planimetric topographic terrain model:
   1. Constructs a continuous 2D elevation field Z(x, y) over the 1800×1050 plate from:
-     - The Silicon Range (data/threads/compute-mountain-range.yaml) modeled as an anisotropic 2D ridge massif
+     - The Silicon Range (data/threads/silicon-river-hardware.yaml) modeled as an anisotropic 2D ridge massif
        with milestone summits, secondary spurs, and glacial pass saddles.
      - Continental plateau / escarpment relief across the Symbolic Heartland, Winter Steppes, Expert Systems Plateau,
        and Antecedent Isles.
@@ -16,10 +16,15 @@ Replaces cartoon 2.5D triangular mountain icons with an authentic planimetric to
 """
 from __future__ import annotations
 
-import datetime as dt
 import json
 import math
+import sys
 from pathlib import Path
+
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from epoch import load_epoch
 
 import numpy as np
 from PIL import Image
@@ -39,9 +44,9 @@ MAP_MID = (MAP_TOP + MAP_BOT) / 2.0
 Y_OFF = 165.0
 SPINE_AMP = 46.0
 
-# Pinned catalog epoch (2026-12-17); keep in sync with PRESENT in site/atlas.html
-# so standalone renders, baked DEMs, and check_layout.py stay deterministic across months.
-PRESENT = 2026.96
+# Single-source-of-truth catalog epoch loaded from data/epoch.json so standalone renders,
+# baked DEMs, and check_layout.py stay deterministic across months.
+PRESENT = float(load_epoch(DATA / "epoch.json")["present"])
 SEG = [(1943.0, 1974.0, 1.0), (1974.0, 2006.0, 1.5), (2006.0, 2017.0, 3.0), (2017.0, PRESENT, 6.0)]
 YSEG = [(2017.0, 1.0), (2022.0, 1.1), (2024.0, 1.3), (2025.2, 1.6), (PRESENT, 2.0)]
 

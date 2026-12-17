@@ -8,11 +8,11 @@ lod: 4
 province_id: pretraining-foothills
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: gemini-4-argon/1.0
+  at: '2026-10-08T20:15:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-10-08T20:15:00Z'
 sources:
 - resource: https://dl.acm.org/doi/10.1145/1390156.1390294
   title: Vincent et al., ICML 2008 [5]

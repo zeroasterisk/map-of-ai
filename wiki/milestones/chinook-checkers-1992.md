@@ -8,13 +8,13 @@ lod: 4
 province_id: fifth-generation-and-cyc-highlands
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
-- resource: https://en.wikipedia.org/wiki/Chinook_%28checkers_program%29
+- resource: https://en.wikipedia.org/wiki/Chinook_(draughts_player)
   title: Schaeffer, Chinook, 1992 [49]
 ---
 
@@ -38,4 +38,4 @@ sources:
 
 ## Primary Citations
 
-- [Schaeffer, Chinook, 1992 [49]](https://en.wikipedia.org/wiki/Chinook_%28checkers_program%29)
+- [Schaeffer, Chinook, 1992 [49]](https://en.wikipedia.org/wiki/Chinook_(draughts_player))

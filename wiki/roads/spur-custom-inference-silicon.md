@@ -8,11 +8,11 @@ road_tier: spur
 stop_count: 3
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: gemini-4-argon/1.0
+  at: '2026-10-08T20:15:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-10-08T20:15:00Z'
 sources:
 - resource: https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/
   title: NVIDIA Technical Blog, Ampere In-Depth, 14 May 2020 [62]

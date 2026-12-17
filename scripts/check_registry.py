@@ -5,10 +5,15 @@ Exit 0 = PASS. Prints one line per assertion.
 """
 from __future__ import annotations
 
-import datetime as _dt
+import json
 import re
 import sys
 from pathlib import Path
+
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from epoch import load_epoch
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "data" / "continents" / "REGISTRY.md"
@@ -82,7 +87,7 @@ def main() -> int:
     names = [r["name"] for r in rows]
     check(len(set(names)) == len(names), "names unique (V-13)")
 
-    this_year = _dt.date.today().year
+    this_year = int(load_epoch(ROOT / "data" / "epoch.json")["year_end"])
     sub_bad = []
     for r in rows:
         m = SUB_RE.match(r["subtitle"])

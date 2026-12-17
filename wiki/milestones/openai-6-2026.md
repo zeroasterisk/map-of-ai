@@ -8,14 +8,14 @@ lod: 3
 province_id: closed-frontier-labs
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
-- resource: https://en.wikipedia.org/wiki/GPT-6
-  title: 'Wikipedia: GPT-6'
+- resource: https://openai.com/index/gpt-6-astra/
+  title: 'OpenAI, GPT-6 Astra: A new generation of intelligence, Sep 2026'
 ---
 
 # OpenAI GPT-6 (Astra) (2026.67)
@@ -38,4 +38,4 @@ sources:
 
 ## Primary Citations
 
-- [Wikipedia: GPT-6](https://en.wikipedia.org/wiki/GPT-6)
+- [OpenAI, GPT-6 Astra: A new generation of intelligence, Sep 2026](https://openai.com/index/gpt-6-astra/)

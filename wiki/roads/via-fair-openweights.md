@@ -9,11 +9,11 @@ road_tier: trunk
 stop_count: 13
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://en.wikipedia.org/wiki/Yann_LeCun
   title: 'Wikipedia: Yann LeCun [59]'
@@ -46,7 +46,7 @@ Pure Meta FAIR / Meta AI research and open-weights lineage: FAIR founded by Yann
 | # | Year | Milestone | Province | One-Line Summary |
 |---|------|-----------|----------|------------------|
 | 1 | `2013.93` | [FAIR founded](/milestones/fair-2013.md) | [The Corporate Lab Colonies](/provinces/industrial-lab-founders.md) | LeCun becomes founding director of Facebook AI Research (9 Dec 2013) |
-| 2 | `2017.05` | [PyTorch Released](/milestones/pytorch-2017.md) | [The Eastern Coast Forts](/provinces/chinese-state-response.md) | Paszke, Chintala and FAIR release PyTorch (Jan 2017) with eager autograd execution |
+| 2 | `2017.05` | [PyTorch Released](/milestones/pytorch-2017.md) | [The Framework Harbour](/provinces/tooling-guild.md) | Paszke, Chintala and FAIR release PyTorch (Jan 2017) with eager autograd execution |
 | 3 | `2019.57` | [RoBERTa](/milestones/roberta-2019.md) | [The BERT Escarpment](/provinces/encoder-understanding-school.md) | Facebook AI (26 Jul 2019): BERT trained longer on more data retakes GLUE |
 | 4 | `2020.4` | [RAG](/milestones/rag-2020.md) | [The BERT Escarpment](/provinces/encoder-understanding-school.md) | Lewis et al.: retrieval-augmented generation — the eastern border of the encoder camp |
 | 5 | `2022.34` | [OPT-175B](/milestones/opt-175b-2022.md) | [The Eleutherian Commons](/provinces/open-replication-commons.md) | Meta AI (3 May 2022): GPT-3-scale weights to researchers plus the full training logbook |

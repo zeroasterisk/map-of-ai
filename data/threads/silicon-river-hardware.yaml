@@ -1,10 +1,8 @@
 # Cross-cutting thread (AXES.md §3): hardware/compute is a LINEAR feature, not a region. Rendered by atlas.html as a
 # mountain range (a ridge with peaks at the milestones) along the connectionist/scaling bank (S1/S2 seam), per
 # research/09 thread (d) "Y-position: connectionist/scaling bank after 1999; symbolic bank before".
-# Every milestone below is copied from research/09-cross-cutting-threads.md thread (d)'s Milestones table; every url
-# is one of that file's [d1]-[d13] citations. Nothing here is sourced outside research/09. (Jalapeño had zero
-# references in the corpus when this file was first written; commit 6612451 added it to research/09 thread (d) as
-# [d13] with a citation, and only then was it listed below.)
+# Milestones through September 2026 trace to research/09-cross-cutting-threads.md thread (d); later
+# updates and link repairs are sourced directly from primary announcements (see docs/REFRESH.md).
 id: silicon-river-hardware
 name: The Silicon Range
 short_name: Silicon Range
@@ -133,7 +131,7 @@ milestones:
     peak: 0.9
     lod: 2
     sources:
-      - {ref: d28, title: "CNBC, Nvidia backing $105 billion in financing for OpenAI data center in Ohio (17 Aug 2026)", url: "https://www.cnbc.com/2026/08/17/nvidia-backing-105-billion-financing-openai-data-center-ohio.html"}
+      - {ref: d28, title: "SB Energy, NVIDIA Secures AI Compute at PORTS-Pike Technology Campus (Aug 2026)", url: "https://sbenergy.com/nvidia-ai-compute-ports-pike-ohio/"}
   - year: 2026.64
     name: Cerebras CS-4
     label: Cerebras CS-4
@@ -152,7 +150,6 @@ milestones:
     lod: 1
     sources:
       - {ref: d13, title: "OpenAI, Jalapeño's first results show industry-leading speed and efficiency in AI inference (25 Aug 2026)", url: "https://openai.com/index/jalapeno-first-results/"}
-      - {ref: d13, title: "Wayback Machine snapshot 2026-09-11 (live site behind Cloudflare bot-challenge at access time)", url: "https://web.archive.org/web/20260911215502/https://openai.com/index/jalapeno-first-results/"}
   - year: 2026.66
     name: Redwood
     label: Redwood
@@ -163,15 +160,14 @@ milestones:
     sources:
       - {ref: d14, title: "Architect Labs, Introducing Redwood: A frontier AI accelerator designed, verified, and deployed from scratch in two weeks by AI (27 Aug 2026)", url: "https://architectlabs.com/blog/redwood"}
   - year: 2026.70
-    name: Nvidia $99B Portfolio & Anthropic IPO Anchor
-    label: Nvidia $99B · Mega-IPO
-    elev: "$99B · $2T IPO"
-    one_line: "Nvidia investment portfolio expands to $99B; Nvidia in talks to anchor Anthropic's record ~$2T Nasdaq IPO with up to $10B (4–11 Sep 2026)"
+    name: Nvidia $99B AI Portfolio
+    label: Nvidia $99B
+    elev: "$99B portfolio"
+    one_line: "Nvidia AI investment portfolio reaches $99B as chip giant expands its reach (Sep 2026)"
     peak: 0.95
     lod: 2
     sources:
       - {ref: d64, title: "CNBC, Nvidia's investments grow to $99 billion as chip giant expands its reach (4 Sep 2026)", url: "https://www.cnbc.com/2026/09/04/nvidia-ai-investments-99-billion.html"}
-      - {ref: d65, title: "PYMNTS, Anthropic Could Land Nvidia as $10 Billion IPO Investor (13 Sep 2026)", url: "https://www.pymnts.com/acquisitions/2026/anthropic-could-land-nvidia-as-10-billion-ipo-investor/"}
 passes:
   - {name: "CUDA Pass", year: 2008.5, label: "CUDA Pass", spec: "Col"}
   - {name: "ImageNet Saddle", year: 2010.5, label: "ImageNet Saddle", spec: "Saddle"}

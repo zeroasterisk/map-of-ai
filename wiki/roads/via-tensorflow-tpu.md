@@ -9,11 +9,11 @@ road_tier: trunk
 stop_count: 9
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://en.wikipedia.org/wiki/Google_Brain
   title: 'Wikipedia: Google Brain [14]'
@@ -45,7 +45,7 @@ Pure Google systems & custom silicon lineage from Google Brain founding (2011), 
 | 2 | `2012.45` | [the “cat” network](/milestones/cat-2012.md) | [The Corporate Lab Colonies](/provinces/industrial-lab-founders.md) | Le et al.: 10 M YouTube frames on 16,000 cores, unsupervised |
 | 3 | `2012.9` | [DistBelief](/milestones/distbelief-2012.md) | [The Corporate Lab Colonies](/provinces/industrial-lab-founders.md) | Dean et al.: distributed training system, TensorFlow's predecessor |
 | 4 | `2015.86` | [TensorFlow Open-Sourced](/milestones/tensorflow-2015.md) | [The Corporate Lab Colonies](/provinces/industrial-lab-founders.md) | Google open-sources TensorFlow (Nov 2015) under Apache 2.0 for distributed deep learning |
-| 5 | `2016.38` | [Google TPU v1 Unveiled](/milestones/google-tpu-v1-2016.md) | [The Eastern Coast Forts](/provinces/chinese-state-response.md) | Google unveils its custom ASIC Tensor Processing Unit at I/O (May 2016) |
+| 5 | `2016.38` | [Google TPU v1 Unveiled](/milestones/google-tpu-v1-2016.md) | [The Framework Harbour](/provinces/tooling-guild.md) | Google unveils its custom ASIC Tensor Processing Unit at I/O (May 2016) |
 | 6 | `2018.9` | [Google JAX](/milestones/jax-bradbury-2018.md) | [The Megatron Yards](/provinces/systems-infrastructure-axis.md) | Bradbury et al. release JAX: composable Autograd and XLA compilation for accelerators |
 | 7 | `2022.26` | [PaLM · Pathways](/milestones/palm-2022.md) | [The Megatron Yards](/provinces/systems-infrastructure-axis.md) | Chowdhery et al. (5 Apr 2022): 540 B parameters on TPU v4 pods |
 | 8 | `2024.37` | [TPU v5p & Trillium](/milestones/tpu-trillium-2024.md) | [The Compute Hinterland](/provinces/compute-hardware-hinterland.md) | Google Cloud announces 6th-gen Trillium TPU at I/O (14 May 2024) with 4.7× peak compute |

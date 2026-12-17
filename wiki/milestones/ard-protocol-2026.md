@@ -8,11 +8,11 @@ lod: 3
 province_id: agents-tooling-coast
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://agenticresourcediscovery.org
   title: Agentic Resource Discovery Specification [97]
@@ -36,7 +36,7 @@ sources:
 
 ## Downstream Successors (→ East)
 
-- → [Agent Compute Engine](/milestones/agent-compute-engine-2026.md) (`2026.81`) via [The Open Agentic Tooling, Protocols & AAIF Coast Road](/roads/via-agents-protocols.md)
+- → [AAIF Adds 4 Projects](/milestones/aaif-expansion-2026.md) (`2026.81`) via [The Open Agentic Tooling, Protocols & AAIF Coast Road](/roads/via-agents-protocols.md)
 
 ## Primary Citations
 

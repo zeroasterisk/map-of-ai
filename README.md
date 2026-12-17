@@ -34,12 +34,12 @@ a2a card get https://agent.mapofai.dev
 # 2. Configure a read-only `read:user` GitHub token (e.g. `$(gh auth token)`)
 export GITHUB_TOKEN="ghp_<REDACTED_GITHUB_TOKEN>"
 
-# 3. Turn 1: Propose and stage a milestone with a primary citation
-#    Returns a Task in TASK_STATE_INPUT_REQUIRED (substate: proposal_staged_awaiting_confirmation)
-#    (Note: DPO is already on the map, so this example illustrates the request shape and returns ALREADY_ON_MAP.)
+# 3. Turn 1: Propose and stage a milestone not yet on the map (replace the placeholder
+#    below; check /entities.json first — existing milestones return ALREADY_ON_MAP).
+#    Returns a Task in TASK_STATE_INPUT_REQUIRED (substate: proposal_staged_awaiting_confirmation).
 a2a send -a https://agent.mapofai.dev -o json \
   --auth "Bearer ${GITHUB_TOKEN}" \
-  'Propose adding "Direct Preference Optimization (DPO)" (2023) to alignment-interpretability-plateau with citation https://arxiv.org/abs/2305.18290'
+  'Propose adding "Example Milestone" (2027) to alignment-interpretability-plateau with citation https://example.org/paper'
 
 # 4. Turn 2: Confirm the staged proposal to open a Pull Request on zeroasterisk/map-of-ai
 a2a send -a https://agent.mapofai.dev \
@@ -69,7 +69,7 @@ TURN1_JSON=$(curl -sS -X POST https://agent.mapofai.dev/a2a \
         "role": "ROLE_USER",
         "parts": [
           {
-            "text": "Propose adding \"Direct Preference Optimization (DPO)\" (2023) to alignment-interpretability-plateau with citation https://arxiv.org/abs/2305.18290"
+            "text": "Propose adding \"Example Milestone\" (2027) to alignment-interpretability-plateau with citation https://example.org/paper"
           }
         ]
       }
@@ -132,9 +132,9 @@ async def propose_and_confirm() -> None:
                         "parts": [
                             {
                                 "text": (
-                                    'Propose adding "Direct Preference Optimization (DPO)" '
-                                    "(2023) to alignment-interpretability-plateau with citation "
-                                    "https://arxiv.org/abs/2305.18290"
+                                    'Propose adding "Example Milestone" '
+                                    "(2027) to alignment-interpretability-plateau with citation "
+                                    "https://example.org/paper"
                                 )
                             }
                         ],
@@ -191,11 +191,11 @@ Build or connect your own agent using the official [Agent2Agent (A2A)](https://g
 
 ## How it works
 
-### 1. The 2036 textbook dataset (10 continents, 49 provinces, 10 outlying islands, 541 landmarks)
+### 1. The 2036 textbook dataset (10 continents, 49 provinces, 10 outlying islands, 544 landmarks)
 Every major era from Leibniz's *De Arte Combinatoria* (1666) to modern open agentic protocols (`MCP`, `MCP Apps`, `A2A`, `A2UI 1.0`, `AP2`, `AAIF`, `SKILL.md`, `UCP`, `Agent Plugins`, `AX`, `ARD`) and frontier models (`DeepSeek-R1`, `DeepSeek-V4.1-Flash`, `Gemini 2.5`, `Gemini 3`, `Gemini 4 Argon / Carbon / Hydrogen / Neon`, `Claude 4`, `Claude Opus 5.5`, `Fable & Mythos 5.1 / 5.2`, `o3`, `GPT-5`, `GPT-6 / 6.2 / 6.3 Astra`, `Gemma 1-4`, `Mistral Large 4`, `Qwen4`) is mapped with verified dates, authors, institutional hubs, 15 hardware summits along the Silicon Range, 29 alternative-paradigm landmarks across 10 outlying islands, and primary citations (`site/atlas_data.js`, `data/continents/REGISTRY.md`, `research/`). See [`docs/UPDATE_2026_12.md`](docs/UPDATE_2026_12.md) for the December 2026 refresh changelog.
 
 ### 2. Open Knowledge Format (OKF v0.2) LLM Wiki & 82 Lineage Post Roads
-All 497 historical province milestone nodes, 47 populated provinces, and 82 West-to-East lineage roads (`10` primary trunks, `14` cross-province branches, and `58` thematic/lab spurs = `514` unique directed causal edges) are maintained as a self-contained **631-file Open Knowledge Format (OKF) v0.2 knowledge graph** in [`wiki/`](wiki/index.md) (also published live at [`mapofai.dev/wiki/index.md`](https://mapofai.dev/wiki/index.md)) and compiled into the plate via [`scripts/compile_okf_roads.py`](scripts/compile_okf_roads.py). Every road is audited for historical, institutional, and causal accuracy so competing labs are never conflated. Hovering or clicking any milestone highlights its connected West/East lineage paths and lets you walk step-by-step along the road in the Citation Inspector.
+All 500 historical province milestone nodes, 48 populated provinces, and 82 West-to-East lineage roads (`10` primary trunks, `14` cross-province branches, and `58` thematic/lab spurs = `517` unique directed causal edges) are maintained as a self-contained **635-file Open Knowledge Format (OKF) v0.2 knowledge graph** in [`wiki/`](wiki/index.md) (also published live at [`mapofai.dev/wiki/index.md`](https://mapofai.dev/wiki/index.md)) and compiled into the plate via [`scripts/compile_okf_roads.py`](scripts/compile_okf_roads.py). Every road is audited for historical, institutional, and causal accuracy so competing labs are never conflated. Hovering or clicking any milestone highlights its connected West/East lineage paths and lets you walk step-by-step along the road in the Citation Inspector.
 
 ### 3. 2D topographic elevation model and multi-scale copperplate micro-cartography
 Instead of 2.5D cartoon mountain stamps, a Python Digital Elevation Model (`scripts/build_dem.py` and `drawThreads` in `site/atlas.html`) synthesizes an `1800x1050` float32 heightfield along the Silicon Range, producing 315-degree northwest Lambertian hillshading (`site/assets/textures/hillshade.png`), 5-band marching-squares hypsometric elevation contours (`site/data/contours.geojson`), and gradient-aligned Lehmann slope hachures (`site/data/hachures.geojson`). At higher zoom levels (`z=3` and `z=4`), raster biome textures give way to fine vector copperplate detail: woodcut trees, marsh reeds, alpine crags, engraved town rosettes, and star-citadel fortifications.
@@ -226,7 +226,10 @@ python3 tests/sample_frames.py
 Run the OKF v0.2 knowledge graph compiler, registry, YAML schema, and SVG plate layout checks:
 
 ```bash
+# Regenerate wiki/ and injected LINEAGE_* data in site/atlas.html (also validates OKF v0.2 & road edges):
 python3 scripts/compile_okf_roads.py
+
+# Read-only verification checks:
 python3 scripts/check_registry.py
 python3 scripts/validate.py --offline --summary
 python3 site/check_layout.py
@@ -240,10 +243,10 @@ python3 site/check_layout.py
 |---|---|
 | `site/index.html` | Self-contained interactive atlas (`Leaflet` continuous subpixel zoom + world-locked vector label engine + interactive road highlighting) |
 | `site/atlas.html` | Master planimetric SVG plate renderer (shorelines, copperplate micro-cartography, 3-tier lineage post roads, 2D topographic DEM) |
-| `wiki/` | 631-file **Open Knowledge Format (OKF) v0.2 LLM Wiki** (`wiki/index.md`, `wiki/roads/`, `wiki/provinces/`, `wiki/milestones/`), deployed at `/wiki/index.md` |
-| `scripts/compile_okf_roads.py` | Compiles and validates the 82 OKF v0.2 lineage roads (`514` unique directed edges across `497` province milestones) into `wiki/` and `site/atlas.html` |
+| `wiki/` | 635-file **Open Knowledge Format (OKF) v0.2 LLM Wiki** (`wiki/index.md`, `wiki/roads/`, `wiki/provinces/`, `wiki/milestones/`), deployed at `/wiki/index.md` |
+| `scripts/compile_okf_roads.py` | Compiles and validates the 82 OKF v0.2 lineage roads (`517` unique directed edges across `500` province milestones) into `wiki/` and `site/atlas.html` |
 | `scripts/refresh.py` | Monthly milestone refresh CLI (`--status`, `--add`, `--build`) with deterministic `(year, province, y_Hint)` placement |
-| `site/atlas_data.js` | Complete compiled 2036 Textbook dataset (10 continents, 49 provinces, 10 outlying islands, 541 landmarks, 82 lineage roads) |
+| `site/atlas_data.js` | Complete compiled 2036 Textbook dataset (10 continents, 49 provinces, 10 outlying islands, 544 landmarks, 82 lineage roads) |
 | `site/tiles/{0..4}/{x}/{y}.png` | 7,599 multi-scale pure-terrain & copperplate raster tiles (`z=0..4`: `40 / 135 / 493 / 1,881 / 5,050`, zero baked text) |
 | `scripts/build_dem.py` | Synthesizes the `1800x1050` float32 DEM, hillshade, marching-squares contours, and Lehmann hachures |
 | `site/build_tiles.py` | Renders the multi-scale pure-terrain tile pyramid from `site/atlas.html` and bundles `site/atlas_data.js` |

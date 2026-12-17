@@ -8,11 +8,11 @@ lod: 4
 province_id: microworlds-language-basin
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: gemini-4-argon/1.0
+  at: '2026-10-08T20:15:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-10-08T20:15:00Z'
 sources:
 - resource: https://doi.org/10.1016/0010-0285%2872%2990022-9
   title: Schank 1972 [34]

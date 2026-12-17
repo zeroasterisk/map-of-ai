@@ -5,14 +5,14 @@ description: Google unveils its custom ASIC Tensor Processing Unit at I/O (May 2
 milestone_id: google-tpu-v1-2016
 milestone_year: 2016.38
 lod: 3
-province_id: chinese-state-response
+province_id: tooling-guild
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/1704.04760
   title: Jouppi et al., In-Datacenter Performance Analysis of a TPU, ISCA 2017 [49]
@@ -20,7 +20,7 @@ sources:
 
 # Google TPU v1 Unveiled (2016.38)
 
-**Milestone ID**: `google-tpu-v1-2016` · **Year**: `2016.38` · **Altitude LOD**: `3` · **Province**: [The Eastern Coast Forts](/provinces/chinese-state-response.md) · [Back to Milestones Index](/milestones/index.md)
+**Milestone ID**: `google-tpu-v1-2016` · **Year**: `2016.38` · **Altitude LOD**: `3` · **Province**: [The Framework Harbour](/provinces/tooling-guild.md) · [Back to Milestones Index](/milestones/index.md)
 
 > Google unveils its custom ASIC Tensor Processing Unit at I/O (May 2016)
 

@@ -8,11 +8,11 @@ road_tier: branch
 stop_count: 3
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/1603.04467
   title: Abadi et al., TensorFlow, arXiv 1603.04467 [44]
@@ -45,7 +45,7 @@ Vaswani et al. implemented and trained the original 2017 Transformer in TensorFl
 | # | Year | Milestone | Province | One-Line Summary |
 |---|------|-----------|----------|------------------|
 | 1 | `2015.86` | [TensorFlow Open-Sourced](/milestones/tensorflow-2015.md) | [The Corporate Lab Colonies](/provinces/industrial-lab-founders.md) | Google open-sources TensorFlow (Nov 2015) under Apache 2.0 for distributed deep learning |
-| 2 | `2016.38` | [Google TPU v1 Unveiled](/milestones/google-tpu-v1-2016.md) | [The Eastern Coast Forts](/provinces/chinese-state-response.md) | Google unveils its custom ASIC Tensor Processing Unit at I/O (May 2016) |
+| 2 | `2016.38` | [Google TPU v1 Unveiled](/milestones/google-tpu-v1-2016.md) | [The Framework Harbour](/provinces/tooling-guild.md) | Google unveils its custom ASIC Tensor Processing Unit at I/O (May 2016) |
 | 3 | `2017.45` | [Attention Is All You Need](/milestones/attention-is-all-you-need-2017.md) | [The Mixture-of-Experts Delta](/provinces/sparse-moe-engineers.md) | Vaswani et al. (12 Jun 2017): self-attention replaces recurrence — the Transformer; eight Google authors |
 
 ## Directed Road Segments

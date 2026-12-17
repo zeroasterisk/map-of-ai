@@ -8,17 +8,17 @@ lod: 4
 province_id: open-weights-movement
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://github.com/ggml-org/llama.cpp
   title: llama.cpp (GitHub) [30]
 - resource: https://crfm.stanford.edu/2023/03/13/alpaca.html
   title: Stanford CRFM, Alpaca, 13 Mar 2023 [29]
-- resource: https://lmsys.org/blog/2023-30-vicuna/
+- resource: https://www.lmsys.org/blog/2023-03-30-vicuna/
   title: LMSYS, Vicuna, 30 Mar 2023 [30]
 ---
 
@@ -44,4 +44,4 @@ sources:
 
 - [llama.cpp (GitHub) [30]](https://github.com/ggml-org/llama.cpp)
 - [Stanford CRFM, Alpaca, 13 Mar 2023 [29]](https://crfm.stanford.edu/2023/03/13/alpaca.html)
-- [LMSYS, Vicuna, 30 Mar 2023 [30]](https://lmsys.org/blog/2023-30-vicuna/)
+- [LMSYS, Vicuna, 30 Mar 2023 [30]](https://www.lmsys.org/blog/2023-03-30-vicuna/)

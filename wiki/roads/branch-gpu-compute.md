@@ -10,11 +10,11 @@ road_tier: branch
 stop_count: 15
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/1603.04467
   title: Abadi et al., TensorFlow, arXiv 1603.04467 [44]
@@ -43,7 +43,7 @@ Connects TensorFlow (2015) and PyTorch (2017) to the GPU distributed training & 
 | # | Year | Milestone | Province | One-Line Summary |
 |---|------|-----------|----------|------------------|
 | 1 | `2015.86` | [TensorFlow Open-Sourced](/milestones/tensorflow-2015.md) | [The Corporate Lab Colonies](/provinces/industrial-lab-founders.md) | Google open-sources TensorFlow (Nov 2015) under Apache 2.0 for distributed deep learning |
-| 2 | `2017.05` | [PyTorch Released](/milestones/pytorch-2017.md) | [The Eastern Coast Forts](/provinces/chinese-state-response.md) | Paszke, Chintala and FAIR release PyTorch (Jan 2017) with eager autograd execution |
+| 2 | `2017.05` | [PyTorch Released](/milestones/pytorch-2017.md) | [The Framework Harbour](/provinces/tooling-guild.md) | Paszke, Chintala and FAIR release PyTorch (Jan 2017) with eager autograd execution |
 | 3 | `2019.71` | [Megatron-LM](/milestones/megatron-lm-2019.md) | [The Megatron Yards](/provinces/systems-infrastructure-axis.md) | Nvidia (17 Sep 2019): tensor / model parallelism trains an 8.3 B-parameter GPT-2 |
 | 4 | `2019.77` | [ZeRO · DeepSpeed](/milestones/zero-deepspeed-2019.md) | [The Megatron Yards](/provinces/systems-infrastructure-axis.md) | Microsoft (Oct 2019): optimizer-state sharding toward trillion-parameter training |
 | 5 | `2020.12` | [Turing-NLG 17 B](/milestones/turing-nlg-2020.md) | [The Megatron Yards](/provinces/systems-infrastructure-axis.md) | Microsoft (13 Feb 2020): the largest LM yet, trained on the DeepSpeed + Megatron stack |

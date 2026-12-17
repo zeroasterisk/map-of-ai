@@ -1,28 +1,28 @@
 ---
 type: AI Milestone
 title: Anthropic IPO (Nasdaq)
-description: 'Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B in combined proceeds'
+description: 'Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B proceeds incl. $26B placement'
 milestone_id: anthropic-ipo-2026
 milestone_year: 2026.89
 lod: 3
 province_id: closed-frontier-labs
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://www.anthropic.com/news/ipo-close
-  title: Anthropic, Closing of Initial Public Offering, Nov 2026
+  title: Anthropic, Closing of Initial Public Offering and Concurrent Private Placement, 20 Nov 2026
 ---
 
 # Anthropic IPO (Nasdaq) (2026.89)
 
 **Milestone ID**: `anthropic-ipo-2026` · **Year**: `2026.89` · **Altitude LOD**: `3` · **Province**: [The Closed Frontier](/provinces/closed-frontier-labs.md) · [Back to Milestones Index](/milestones/index.md)
 
-> Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B in combined proceeds
+> Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B proceeds incl. $26B placement
 
 ## Lineage Roads Serving This Milestone
 
@@ -38,4 +38,4 @@ sources:
 
 ## Primary Citations
 
-- [Anthropic, Closing of Initial Public Offering, Nov 2026](https://www.anthropic.com/news/ipo-close)
+- [Anthropic, Closing of Initial Public Offering and Concurrent Private Placement, 20 Nov 2026](https://www.anthropic.com/news/ipo-close)

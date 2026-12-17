@@ -5,14 +5,14 @@ description: Paszke, Chintala and FAIR release PyTorch (Jan 2017) with eager aut
 milestone_id: pytorch-2017
 milestone_year: 2017.05
 lod: 3
-province_id: chinese-state-response
+province_id: tooling-guild
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://github.com/pytorch/pytorch/releases/tag/v0.1.6
   title: PyTorch v0.1.6 release, Jan 2017 [52]
@@ -20,7 +20,7 @@ sources:
 
 # PyTorch Released (2017.05)
 
-**Milestone ID**: `pytorch-2017` · **Year**: `2017.05` · **Altitude LOD**: `3` · **Province**: [The Eastern Coast Forts](/provinces/chinese-state-response.md) · [Back to Milestones Index](/milestones/index.md)
+**Milestone ID**: `pytorch-2017` · **Year**: `2017.05` · **Altitude LOD**: `3` · **Province**: [The Framework Harbour](/provinces/tooling-guild.md) · [Back to Milestones Index](/milestones/index.md)
 
 > Paszke, Chintala and FAIR release PyTorch (Jan 2017) with eager autograd execution
 

@@ -9,16 +9,16 @@ road_tier: spur
 stop_count: 4
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://en.wikipedia.org/wiki/Hopper_%28microarchitecture%29
   title: 'Wikipedia: Hopper (microarchitecture) [21]'
-- resource: https://web.archive.org/web/2025/https://openai.com/index/announcing-the-stargate-project/
-  title: OpenAI, Announcing The Stargate Project, 21 Jan 2025 (archived) [104]
+- resource: https://openai.com/index/announcing-the-stargate-project/
+  title: OpenAI, Announcing The Stargate Project, 21 Jan 2025 [104]
 - resource: https://en.wikipedia.org/wiki/Stargate_LLC
   title: 'Wikipedia: Stargate LLC [104]'
 - resource: https://en.wikipedia.org/wiki/Rubin_%28microarchitecture%29

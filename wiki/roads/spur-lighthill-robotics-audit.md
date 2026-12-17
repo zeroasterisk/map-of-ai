@@ -9,15 +9,15 @@ road_tier: spur
 stop_count: 2
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://en.wikipedia.org/wiki/Shakey_the_robot
   title: Nilsson 1984 [21]
-- resource: http://www.chilton-computing.org.uk/inf/tech_rep/lighthill.htm
+- resource: https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/p001.htm
   title: Lighthill 1973 [33]
 ---
 

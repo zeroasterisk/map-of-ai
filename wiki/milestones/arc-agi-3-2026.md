@@ -8,11 +8,11 @@ lod: 3
 province_id: reasoning-test-time-compute
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://arcprize.org/blog/arc-agi-3-launch
   title: ARC Prize, ARC-AGI-3 Launch, 25 Mar 2026

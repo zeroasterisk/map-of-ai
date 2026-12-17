@@ -8,11 +8,11 @@ lod: 3
 province_id: closed-frontier-labs
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: gemini-4-argon/1.0
+  at: '2026-10-08T20:15:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-10-08T20:15:00Z'
 sources:
 - resource: https://www.anthropic.com/news/claude-3-family
   title: Anthropic, Introducing the next generation of Claude, 4 Mar 2024 [46]

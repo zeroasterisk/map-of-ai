@@ -1,7 +1,7 @@
 id: policy-governance-coast
 level: country
 name: The Policy Coast
-subtitle: "Bletchley, the EU AI Act, executive orders, safety institutes and the ip-rights docket, 2023–present"
+subtitle: "Bletchley, the EU AI Act, executive orders, safety institutes and the copyright docket, 2023–present"
 summary: >
   The northern ridge of the coast is governed ground. The Future of Life
   Institute's pause letter (22 March 2023) and the CAIS Statement on AI Risk
@@ -39,7 +39,7 @@ threads: [safety, open-closed]
 neighbours:
   - {id: alignment-interpretability-plateau, relation: borders, note: "the safety institutes evaluate what the labs' scaling policies promise; FLI/CAIS letters sit on the shared border"}
   - {id: closed-frontier-labs, relation: borders, note: "the labs are Bletchley's signatories and NYT v. OpenAI's defendants"}
-  - {id: diffusion-media-district, relation: road, note: "Getty v. Stability and RIAA v. Suno/Udio: the ip-rights docket comes up from the shoreline"}
+  - {id: diffusion-media-district, relation: road, note: "Getty v. Stability and RIAA v. Suno/Udio: the copyright docket comes up from the shoreline"}
   - {id: compute-hardware-hinterland, relation: road, note: "EO 14110's compute thresholds and the BIS export controls make chips a policy instrument"}
   - {id: open-weights-movement, relation: borders, note: "the EU AI Act's GPAI obligations and the OSI's Open Source AI Definition contest what open weights owe"}
 status: sourced

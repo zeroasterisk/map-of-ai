@@ -9,11 +9,11 @@ time_range:
 - 2022
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: gemini-4-argon/1.0
+  at: '2026-10-08T20:15:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-10-08T20:15:00Z'
 sources:
 - resource: https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
   title: Radford et al., GPT-1 paper [5]

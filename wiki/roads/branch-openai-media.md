@@ -8,11 +8,11 @@ road_tier: branch
 stop_count: 8
 status: active
 generated:
-  by: map-of-ai-compiler/1.1
-  at: '2026-12-17T18:00:00Z'
+  by: map-of-ai-compiler/1.2
+  at: '2026-12-17T00:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-12-17T18:00:00Z'
+  at: '2026-12-17T00:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/2005.14165
   title: Brown et al., GPT-3, arXiv 2005.14165 [11]
@@ -20,8 +20,8 @@ sources:
   title: 'Wikipedia: GPT-3 [12]'
 - resource: https://en.wikipedia.org/wiki/Whisper_%28speech_recognition_system%29
   title: 'Wikipedia: Whisper (speech recognition system) [42]'
-- resource: https://web.archive.org/web/2025/https://openai.com/index/sora-2/
-  title: OpenAI, Sora 2 is here, 30 Sep 2025 (archived) [112]
+- resource: https://openai.com/index/sora-2/
+  title: OpenAI, Sora 2 is here, 30 Sep 2025 [112]
 - resource: https://simonwillison.net/2025/Sep/30/sora-2/
   title: Simon Willison, Sora 2, 30 Sep 2025 [112]
 ---

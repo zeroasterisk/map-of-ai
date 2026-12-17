@@ -12,7 +12,11 @@ import sys
 from pathlib import Path
 
 import yaml
-import datetime
+
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent.parent / "scripts")
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+from epoch import load_epoch
 
 BAND_ORDER = ["N1", "N2", "C", "S1", "S2"]
 SUB_BANDS = {"N1a", "N1b", "N2a", "N2b", "Ca", "Cb", "S1a", "S1b", "S2a", "S2b", "S2c"}   # country-layer rows inside the band rows (N1/N2 added for generative-coast, P3-T10)
@@ -51,9 +55,11 @@ def load(p: Path):
 
 def main(data_dir: str, dst: str) -> int:
     root = Path(data_dir)
+    epoch = load_epoch(root / "epoch.json")
+    present = float(epoch["present"])
     conts = sorted((root / "continents").glob("*.yaml"))
     ctry = sorted((root / "countries").glob("*.yaml"))
-    out = {"continents": [load(p) for p in conts], "countries": [load(p) for p in ctry]}
+    out = {"epoch": epoch, "continents": [load(p) for p in conts], "countries": [load(p) for p in ctry]}
     # LOD events (data/events/<continent>.yaml): per-country z1 hint / z2 tag / z3–z4 named events, rendered into the
     # map by atlas.html. Every event must carry >= 1 source (SOURCING.md); years must lie inside the country's span.
     events_n = 0
@@ -69,12 +75,15 @@ def main(data_dir: str, dst: str) -> int:
             for e in spec.get("events") or []:
                 if not e.get("sources"):
                     raise SystemExit(f"{ep}: event {e.get('id')} has no sources")
-                # end: 'present' (open-ended countries) resolves like atlas.html's PRESENT = year + month/12.
-                c_end = c["end"] if isinstance(c["end"], (int, float)) else (datetime.date.today().year + (datetime.date.today().month - 1) / 12)
-                if not (c["start"] - 0.5 <= float(e["year"]) <= c_end + 1):
+                # end: 'present' (open-ended countries) resolves from data/epoch.json with no future overshoot.
+                is_open = not isinstance(c["end"], (int, float))
+                c_end = present if is_open else float(c["end"])
+                hi = present + 0.01 if is_open else c_end + 1.0
+                if not (c["start"] - 0.5 <= float(e["year"]) <= hi):
                     raise SystemExit(f"{ep}: event {e['id']} year {e['year']} outside {cid} span {c['start']}–{c['end']}")
+                # Legacy cap is 16 words (7 pre-2025 entries); new entries via `refresh.py --add` enforce 15 words.
                 if len(str(e.get("one_line", "")).split()) > 16:
-                    raise SystemExit(f"{ep}: event {e['id']} one_line > 15 words")
+                    raise SystemExit(f"{ep}: event {e['id']} one_line > 16 words (legacy max; new entries use 15)")
                 c["events"].append({"id": e["id"], "name": e["name"], "year": float(e["year"]), "lod": int(e.get("lod", 4)),
                                     "one_line": e.get("one_line", ""), "sources": [{"url": s["url"], "title": s.get("title", "")} for s in e["sources"]]})
                 events_n += 1
@@ -101,7 +110,7 @@ def main(data_dir: str, dst: str) -> int:
                 raise SystemExit(f"{t['id']}: milestone {m['name']} has no sources (every thread milestone must cite research/09)")
         threads.append(t)
     out["threads"] = threads
-    out["generated_from"] = f"{len(conts)} continent + {len(ctry)} country YAML files under {data_dir}/" + (f" + {len(threads)} thread(s)" if threads else "")
+    out["generated_from"] = f"{len(conts)} continent + {len(ctry)} country YAML files under {root.name}/" + (f" + {len(threads)} thread(s)" if threads else "")
     Path(dst).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     # entities.js: the same payload as a JS global — the page is static (file:// or Pages) and loads it via <script src>
     Path(dst).with_suffix(".js").write_text("window.ENTITIES = " + json.dumps(out, ensure_ascii=False) + ";\n", encoding="utf-8")

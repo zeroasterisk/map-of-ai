@@ -1,4 +1,4 @@
-# Cartographic Provinces Index (47 Provinces)
+# Cartographic Provinces Index (48 Provinces)
 
 Back to [Bundle Root](/index.md).
 
@@ -32,7 +32,8 @@ Back to [Bundle Root](/index.md).
 - [The Attention Headwaters](/provinces/neural-nlp-sequence-school.md) (`neural-nlp-sequence-school`, 2011–2016, `11` milestones)
 - [The Generative Shoreline](/provinces/deep-generative-shoreline.md) (`deep-generative-shoreline`, 2013–2017, `8` milestones)
 - [The AlphaGo Delta](/provinces/deep-rl-delta.md) (`deep-rl-delta`, 2013–2017, `8` milestones)
-- [The Eastern Coast Forts](/provinces/chinese-state-response.md) (`chinese-state-response`, 2016–2017, `6` milestones)
+- [The Eastern Coast Forts](/provinces/chinese-state-response.md) (`chinese-state-response`, 2016–2017, `4` milestones)
+- [The Framework Harbour](/provinces/tooling-guild.md) (`tooling-guild`, 2016–2017, `2` milestones)
 - [The Human-Feedback Tributaries](/provinces/alignment-critique-tributaries.md) (`alignment-critique-tributaries`, 2017–2022, `8` milestones)
 - [The Mixture-of-Experts Delta](/provinces/sparse-moe-engineers.md) (`sparse-moe-engineers`, 2017–2021, `5` milestones)
 - [The Autoregressive Ridge](/provinces/decoder-generative-school.md) (`decoder-generative-school`, 2018–2022, `11` milestones)
@@ -41,11 +42,11 @@ Back to [Bundle Root](/index.md).
 - [The Eleutherian Commons](/provinces/open-replication-commons.md) (`open-replication-commons`, 2019–2022, `9` milestones)
 - [The Scaling-Law Fault Line](/provinces/scaling-law-empiricists.md) (`scaling-law-empiricists`, 2019–2022, `8` milestones)
 - [The Attention Promontory](/provinces/multimodal-scientific-transformers.md) (`multimodal-scientific-transformers`, 2020–2022, `12` milestones)
-- [The Agents Causeway](/provinces/agents-tooling-coast.md) (`agents-tooling-coast`, 2022–2026, `30` milestones)
+- [The Agents Causeway](/provinces/agents-tooling-coast.md) (`agents-tooling-coast`, 2022–2026, `32` milestones)
 - [The Alignment Plateau](/provinces/alignment-interpretability-plateau.md) (`alignment-interpretability-plateau`, 2022–2026, `14` milestones)
 - [The Closed Frontier](/provinces/closed-frontier-labs.md) (`closed-frontier-labs`, 2022–2026, `46` milestones)
 - [The Compute Hinterland](/provinces/compute-hardware-hinterland.md) (`compute-hardware-hinterland`, 2022–2026, `14` milestones)
 - [The Diffusion Shoreline](/provinces/diffusion-media-district.md) (`diffusion-media-district`, 2022–2026, `20` milestones)
 - [The Open-Weights Commons](/provinces/open-weights-movement.md) (`open-weights-movement`, 2023–2026, `30` milestones)
-- [The Policy Coast](/provinces/policy-governance-coast.md) (`policy-governance-coast`, 2023–2026, `14` milestones)
+- [The Policy Coast](/provinces/policy-governance-coast.md) (`policy-governance-coast`, 2023–2026, `15` milestones)
 - [Reasoning Ridge](/provinces/reasoning-test-time-compute.md) (`reasoning-test-time-compute`, 2024–2026, `16` milestones)
