@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Map of AI — Continent Registry (review prototype)</title>
+<title>Map of AI — The 2036 Textbook Atlas (Planimetric SVG Plate)</title>
 <!-- map-of-ai site build: P3-RENDER v2 (P2-T1-RENDER v11 continent geometry UNCHANGED; 7 spatial countries on sub-band rows Ca/Cb/S1a/S1b/S2a/S2b/S2c, tooling-guild + pretraining-foothills demoted to hover facts; adds the country layer for the Deep Learning Basin pilot: countries are a sub-partition of the parent's own grid cells — every country outer edge is an exact slice of the parent's polyline, so the country set tiles the parent and can never leave it; A1 = faint interior borders + biome provinces, A2 = click a continent → zoom, country labels) -->
 <!-- map-of-ai site build: P2-T1-RENDER v11 (v10 + biome-fill tints solved from the rendered colour, wash .50 band .52 — the v10 bump was invisible because the wash sat over an 80 %-parchment texture. v10: full-height present-day coast N1a–S2b, tints ~2× saturation & wash .30/band .48. v9: ISOCHRONE FRONTIERS: every boundary is x = f(band, year), a diagonal sweep, not a year line + wobble; envelope steps softened into ramps. v8: THE FUNNEL: a global outer envelope — the continent is 2 half-bands wide at 1943 and 9 at its 2024 mouth; asymmetric ragged outer coast; offshore rocks) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,6 +151,47 @@
      zooming into lod1-4 reveals named passes, milestone summits, and real hardware elevation specs */
   html.tilesrc.lod1 .thr-title, html.tilesrc.lod2 .thr-title, html.tilesrc.lod3 .thr-title, html.tilesrc.lod4 .thr-title { display: none; }
   html.tilesrc #labels, html.tilesrc #leaders, html.tilesrc #klabels, html.tilesrc #kleaders, html.tilesrc #khints, html.tilesrc #kevents3, html.tilesrc #kevents4, html.tilesrc #thread-labels { opacity: 0 !important; }
+  /* Scale vector stroke widths inversely at higher tile DPRs (4x / 8x / 16x) so DEM contours,
+     Lehmann hachures, borders, and coastlines stay crisp copperplate hairlines instead of thick bands. */
+  html.tilesrc.lod2 .thr-contour-basal { stroke-width: .26; stroke-dasharray: 1.6 .8; }
+  html.tilesrc.lod2 .thr-contour-mid { stroke-width: .34; }
+  html.tilesrc.lod2 .thr-contour-index { stroke-width: .52; }
+  html.tilesrc.lod2 .thr-peak { stroke-width: .62; }
+  html.tilesrc.lod2 .thr-hachure-nw { stroke-width: .22; }
+  html.tilesrc.lod2 .thr-hachure-se { stroke-width: .34; }
+  html.tilesrc.lod2 .thr-hachure { stroke-width: .28; }
+  html.tilesrc.lod2 .thr-spine { stroke-width: .50; stroke-dasharray: 2.6 1 .7 1; }
+  html.tilesrc.lod2 .thr-cairn { stroke-width: .46; }
+  html.tilesrc.lod2 .thr-pass-mark { stroke-width: .54; }
+  html.tilesrc.lod2 .coast { stroke-width: 1.05; }
+  html.tilesrc.lod2 .continent .border { stroke-width: .62; }
+  html.tilesrc.lod2 .country .cborder { stroke-width: .22; }
+  html.tilesrc.lod3 .thr-contour-basal { stroke-width: .15; stroke-dasharray: 1.1 .55; }
+  html.tilesrc.lod3 .thr-contour-mid { stroke-width: .20; }
+  html.tilesrc.lod3 .thr-contour-index { stroke-width: .30; }
+  html.tilesrc.lod3 .thr-peak { stroke-width: .36; }
+  html.tilesrc.lod3 .thr-hachure-nw { stroke-width: .12; }
+  html.tilesrc.lod3 .thr-hachure-se { stroke-width: .20; }
+  html.tilesrc.lod3 .thr-hachure { stroke-width: .16; }
+  html.tilesrc.lod3 .thr-spine { stroke-width: .28; stroke-dasharray: 1.7 .65 .45 .65; }
+  html.tilesrc.lod3 .thr-cairn { stroke-width: .26; }
+  html.tilesrc.lod3 .thr-pass-mark { stroke-width: .30; }
+  html.tilesrc.lod3 .coast { stroke-width: .62; }
+  html.tilesrc.lod3 .continent .border { stroke-width: .36; }
+  html.tilesrc.lod3 .country .cborder { stroke-width: .14; }
+  html.tilesrc.lod4 .thr-contour-basal { stroke-width: .09; stroke-dasharray: .7 .35; }
+  html.tilesrc.lod4 .thr-contour-mid { stroke-width: .12; }
+  html.tilesrc.lod4 .thr-contour-index { stroke-width: .18; }
+  html.tilesrc.lod4 .thr-peak { stroke-width: .22; }
+  html.tilesrc.lod4 .thr-hachure-nw { stroke-width: .075; }
+  html.tilesrc.lod4 .thr-hachure-se { stroke-width: .12; }
+  html.tilesrc.lod4 .thr-hachure { stroke-width: .10; }
+  html.tilesrc.lod4 .thr-spine { stroke-width: .17; stroke-dasharray: 1.1 .4 .3 .4; }
+  html.tilesrc.lod4 .thr-cairn { stroke-width: .16; }
+  html.tilesrc.lod4 .thr-pass-mark { stroke-width: .18; }
+  html.tilesrc.lod4 .coast { stroke-width: .38; }
+  html.tilesrc.lod4 .continent .border { stroke-width: .22; }
+  html.tilesrc.lod4 .country .cborder { stroke-width: .09; }
 </style>
 <script>if (/[?&]tilesrc=1/.test(location.search)) { const m = /[?&]lod=(\d)/.exec(location.search); document.documentElement.classList.add('tilesrc', 'lod' + (m ? Math.min(4, +m[1]) : 4)); }</script>
 </head>
@@ -161,8 +202,8 @@
   <div class="card" id="card"></div>
 </div>
 <div class="banner">
-  <b>Review prototype — continents, plus one pilot continent's countries;</b> click the Deep Learning Basin to zoom into its countries (click the sea to return).
-  Does the west-to-east ordering and sense of scale feel right? Do the terrains read clearly? Do the countries read as provinces of one landmass?
+  <b>Planimetric SVG plate — 10 continents, 45 spatial provinces, and 10 outlying islands (1666–2026).</b>
+  Click any continent to inspect its provinces (click the sea or press Esc to return), or open the <a href="index.html">interactive atlas</a> for continuous zoom, guided tours, search, and lineage post roads.
 </div>
 <div class="legend" id="legend"></div>
 <details class="list"><summary>View the registry as a table</summary><table id="tbl"></table></details>
@@ -218,7 +259,9 @@ const BANDS = ['N1','N2','C','S1','S2'];
 const BAND_NAME = {N1:'philosophy & foundations', N2:'logic, knowledge, reasoning', C:'language & communication', S1:'planning, search, games', S2:'perception, control, embodiment'};
 
 // ---- X scale: AXES.md §1 piecewise (1943–74 1×, 1974–2006 1.5×, 2006–17 3×, 2017–present 6×); pre-1943 log-compressed archipelago.
-const NOW = new Date(); const PRESENT = NOW.getFullYear() + (NOW.getMonth()) / 12;
+// Pinned catalog epoch (2026-12-17); keep in sync with PRESENT in scripts/build_dem.py so standalone renders,
+// baked raster tiles, and check_layout.py stay deterministic across calendar months.
+const PRESENT = 2026.96;
 const SEG = [[1943,1974,1],[1974,2006,1.5],[2006,2017,3],[2017,PRESENT,6]];
 // ---- Y scale (Y-FUNNEL v12): the vertical extent of the plate is NOT constant either. The five bands keep their order
 // and their relative position everywhere, but the per-band HEIGHT grows with the year the same way the X axis's
@@ -455,7 +498,7 @@ const FRONT = [
   FR({2: 2.6, 3: -1.8}),                                            //  3 1965
   FR({1: 1.5, 2: -0.5, 3: 1.4, 4: 2.8, 5: -1.0, 6: -2.4, 7: -2.9}), //  4 1974
   FR({3: -1.5, 4: 0.3}),                                            //  5 1980
-  FR({4: 2.5, 5: 1.5, 6: 0.5, 7: -0.8, 8: -1.5}),                   //  6 1982
+  FR({4: 2.5, 5: 1.5, 6: 0.5, 7: -0.8, 8: -0.9}),                   //  6 1982 (keep S2b tip >= 1981.0 so it stays clear of the 1980–82 envelope probe)
   FR({1: -2.0, 2: 1.5, 4: -1.5, 5: 1.5}),                           //  7 1988
   FR({2: 1.5, 3: -0.5, 4: -2.0, 5: -1.0, 6: 0.5}),                  //  8 1993
   FR({6: -2.2, 7: 0.3, 8: 1.2}),                                    //  9 1998
@@ -998,7 +1041,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
   minor.forEach(y => el('line', {x1: X(y), x2: X(y), y1: RULER_Y, y2: RULER_Y + 4, class: 'ruler-tick', 'stroke-opacity': .5}));
   const gRuler = el('g', {id: 'ruler-nums'});
   major.sort((a, b) => a - b).forEach(y => { const x = X(y); el('line', {x1: x, x2: x, y1: RULER_Y - 5, y2: RULER_Y + 7, class: 'ruler-tick'}); txt(x, RULER_Y + 22, y, 'ruler-num', gRuler); if (y >= 1943) el('line', {x1: x, x2: x, y1: SY(x, MAP_TOP) - 60, y2: RULER_Y - 8, class: 'graticule'}, gGrat); });
-  txt((X(1943) + X(PRESENT)) / 2, RULER_Y + 42, 'westward is earlier · the scale stretches toward the present (1× · 1½× · 3× · 6× per year) · the east coast is the last completed month', 'ruler-cap');
+  txt((X(1943) + X(PRESENT)) / 2, RULER_Y + 42, 'westward is earlier · the scale stretches toward the present (1× · 1½× · 3× · 6× per year) · the east coast marks the December 2026 epoch', 'ruler-cap');
   txt(PAD_L + ARCH_W / 2, RULER_Y + 42, 'pre-1943: offshore, logarithmic', 'ruler-cap');
 
   // ---- land geometry
@@ -1221,7 +1264,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
       }
       const land = el('path', {d, fill: tint, class: 'cland'}, g);
       el('path', {d, class: 'cborder'}, g);
-      el('path', {d, class: 'kzoom', style: `fill:none;stroke:#3d2e1a;stroke-width:${TILESRC && LOD >= 3 ? (LOD === 4 ? 0.55 : 0.78) : 1.1};stroke-opacity:.9;stroke-dasharray:${TILESRC && LOD >= 3 ? '2.2 1.1' : '3 1.6'};stroke-linejoin:round;pointer-events:none`, display: 'none'}, g);   // A2 only: a readable province line (toggled with #map.zoomed)
+      el('path', {d, class: 'kzoom', style: `fill:none;stroke:#3d2e1a;stroke-width:${TILESRC && LOD >= 3 ? (LOD === 4 ? 0.28 : 0.46) : (TILESRC && LOD === 2 ? 0.72 : 1.1)};stroke-opacity:.88;stroke-dasharray:${TILESRC && LOD >= 3 ? (LOD === 4 ? '1.1 0.55' : '1.8 0.9') : '3 1.6'};stroke-linejoin:round;pointer-events:none`, display: 'none'}, g);   // A2 only: a readable province line (toggled with #map.zoomed)
       g.addEventListener('mouseenter', kCard(k, k.related_facts, `<dt>sub-band</dt><dd>${k.sub_band.join(' + ')} (band ${k.band.join('–')})</dd><dt>biome</dt><dd><span class="sw" style="background:${tint}"></span>${k.biome}</dd><dt>neighbours</dt><dd>${k.neighbours.map(n => `${n.id} <i>(${n.relation})</i>`).join(', ')}</dd>`));
       g.addEventListener('mousemove', moveCard); g.addEventListener('mouseleave', () => card.style.display = 'none');
       // A2 label: name (≤ 60 % of the continent-name size) + subtitle (years stripped) + years, inside the polygon
@@ -1624,7 +1667,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
         const trigR = 1.9;
         const trigD = `M${f1(m._x)},${f1(m._cy - trigR)} L${f1(m._x - trigR * 0.92)},${f1(m._cy + trigR * 0.75)} L${f1(m._x + trigR * 0.92)},${f1(m._cy + trigR * 0.75)} Z`;
         el('path', {d: trigD, class: 'thr-cairn'}, g);
-        el('circle', {cx: f1(m._x), cy: f1(m._cy + 0.15), r: 0.5, class: 'thr-cairn-dot'}, g);
+        el('circle', {cx: f1(m._x), cy: f1(m._cy + 0.15), r: TILESRC && LOD >= 4 ? 0.22 : (TILESRC && LOD === 3 ? 0.34 : 0.5), class: 'thr-cairn-dot'}, g);
       });
 
       // 4. Braided geomorphological watershed divide line along the cordillera crest
@@ -1710,7 +1753,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
   // ---- Canonical Event Coordinate & Cross-Border Lineage Highway Catalog ----
   // Shared by both drawMultiScaleDetail() and window.exportLabels() so every red pin in index.html sits
   // 100.0% dead-center inside its engraved Vauban star-citadel / town rosette and on its road junction.
-  // 1. Ten Continental Trunk Roads (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)
+  // 1. 10 Continental Trunk Roads (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)
   const LINEAGE_TRUNKS = [
     {
         "id": "via-western-symbolic",
@@ -1806,7 +1849,9 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "gpt45-2025",
             "gpt5-2025",
             "gpt51-52-2025",
-            "openai-6-2026"
+            "openai-6-2026",
+            "gpt62-astra-sol-2026",
+            "gpt63-astra-2026"
         ]
     },
     {
@@ -1848,7 +1893,10 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "gemini25-2025",
             "gemini3-2025",
             "gemini31-pro-2026",
-            "gemini4-argon-2026"
+            "gemini4-argon-2026",
+            "gemini4-carbon-2026",
+            "gemini4-hydrogen-2026",
+            "gemini4-neon-2026"
         ]
     },
     {
@@ -1913,7 +1961,9 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "anthropic-late-2025",
             "claude-opus-46-2026",
             "anthropic-fable-51-2026",
-            "claude-opus-55-2026"
+            "claude-opus-55-2026",
+            "claude-fable-52-2026",
+            "anthropic-ipo-2026"
         ]
     },
     {
@@ -1929,10 +1979,13 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "a2ui-protocol-2025",
             "aaif-founded-2025",
             "agent-skills-2025",
+            "mcp-apps-2026",
             "ucp-protocol-2026",
             "agent-plugins-2026",
             "ax-substrate-2026",
-            "ard-protocol-2026"
+            "ard-protocol-2026",
+            "agent-compute-engine-2026",
+            "a2ui-10-2026"
         ]
     },
     {
@@ -1959,7 +2012,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
     }
 ];
 
-  // 2. Fourteen Cross-Province Lineage Branches (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)
+  // 2. 14 Cross-Province Lineage Branches (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)
   const LINEAGE_BRANCHES = [
     {
         "id": "branch-gpu-compute",
@@ -2047,7 +2100,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "deepseek-v2-2024",
             "deepseek-v3-2024",
             "deepseek-r1-2025",
-            "kimi-k2-2025"
+            "deepseek-v41-flash-2026"
         ]
     },
     {
@@ -2060,7 +2113,9 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "sleeper-agents-2024",
             "scaling-monosemanticity-2024",
             "golden-gate-claude-2024",
-            "circuit-tracing-2025"
+            "circuit-tracing-2025",
+            "rsp-v3-2026",
+            "project-glasswing-2026"
         ]
     },
     {
@@ -2088,7 +2143,9 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "imagen3-2024",
             "notebooklm-audio-2024",
             "veo3-2025",
-            "genie3-2025"
+            "genie3-2025",
+            "genie4-2026",
+            "nano-banana-3-2026"
         ]
     },
     {
@@ -2148,12 +2205,13 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "seoul-safety-summit-2024",
             "eo14179-2025",
             "paris-summit-2025",
-            "california-sb53-2025"
+            "california-sb53-2025",
+            "eu-ai-act-2026"
         ]
     }
 ];
 
-  // 3. Fifty-Two Curated Thematic & Lab Spurs (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)
+  // 3. 58 Curated Thematic & Lab Spurs (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)
   const LINEAGE_SPURS = [
     {
         "id": "spur-chip-export-controls",
@@ -2193,7 +2251,9 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "gemini20-flash-2024",
             "a2a-protocol-2025",
             "adk-gemini-cli-2025",
-            "a2ui-protocol-2025"
+            "a2ui-protocol-2025",
+            "agent-compute-engine-2026",
+            "a2ui-10-2026"
         ]
     },
     {
@@ -2340,7 +2400,8 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "wu-dao-2021",
             "ernie3-2021",
             "qwen25-2024",
-            "qwen3-2025"
+            "qwen3-2025",
+            "qwen4-2026"
         ]
     },
     {
@@ -2715,11 +2776,12 @@ fetch('registry.json').then(r => r.json()).then(data => {
     },
     {
         "id": "spur-mistral-open",
-        "name": "The Mistral 7B & Mixtral European Open-Weights Spur",
+        "name": "The Mistral 7B, Mixtral & Mistral Large 4 European Open-Weights Spur",
         "stops": [
             "llama-leak-2023",
             "mistral7b-2023",
-            "mixtral-2023"
+            "mixtral-2023",
+            "mistral-large-4-2026"
         ]
     },
     {
@@ -2766,7 +2828,32 @@ fetch('registry.json').then(r => r.json()).then(data => {
             "mmlu-2020",
             "big-bench-2022",
             "arc-prize-2024",
-            "o1-2024"
+            "o1-2024",
+            "arc-agi-3-2026"
+        ]
+    },
+    {
+        "id": "spur-moonshot-kimi",
+        "name": "The Moonshot AI Kimi Open-Weight MoE Spur",
+        "stops": [
+            "kimi-k2-2025",
+            "kimi-k31-pro-2026"
+        ]
+    },
+    {
+        "id": "spur-meta-muse",
+        "name": "The Meta Llama-to-Muse Frontier Spur",
+        "stops": [
+            "llama4-2025",
+            "meta-muse-wonder-2026"
+        ]
+    },
+    {
+        "id": "spur-anthropic-formal-math",
+        "name": "The Anthropic Formal Mathematics in Lean Spur",
+        "stops": [
+            "claude-opus-46-2026",
+            "fermat-lean-2026"
         ]
     }
 ];
@@ -3193,14 +3280,14 @@ fetch('registry.json').then(r => r.json()).then(data => {
   txt(tix, RULER_Y - 46, 'TERRA', 'ocean-label', null, {'font-size': 9.5, 'letter-spacing': 3});
   txt(tix, RULER_Y - 32, 'INCOGNITA', 'ocean-label', null, {'font-size': 9.5, 'letter-spacing': 3});
   // v7 marginal note under the eastern ruler: the east is an exponential explosion; this altitude cannot resolve it
-  txt(X(2019.2), RULER_Y + 56, 'eastward the land grows denser than this scale can resolve — detail here awaits the country & city layers (forthcoming)', 'ruler-cap', null, {'font-style': 'italic'});
+  txt(X(2019.2), RULER_Y + 56, 'eastward the frontier grows denser — zoom to Altitudes 3–4 in the interactive atlas for individual milestones & lineage roads', 'ruler-cap', null, {'font-style': 'italic'});
 
   // title cartouche (generated frame as an image; the words are vector text) in the northern sea
   const CH = 172, CW = CH * 803 / 565, ccx = X(2004.5), ccy = 4 + CH / 2;
   img('assets/textures/cartouche.png', ccx - CW / 2, ccy - CH / 2, CW, CH, null, {id: 'cartouche', 'pointer-events': 'none'});
   txt(ccx, ccy - 4, 'MAP OF AI', 'title', null, {'font-size': 17});
-  txt(ccx, ccy + 11, 'continent registry', 'title-sub', null, {'font-size': 9.5});
-  txt(ccx, ccy + 23, 'review prototype', 'title-sub', null, {'font-size': 9.5});
+  txt(ccx, ccy + 11, 'the 2036 textbook atlas', 'title-sub', null, {'font-size': 9.5});
+  txt(ccx, ccy + 23, '1666 – 2026', 'title-sub', null, {'font-size': 9.5});
   // compass rose (generated image, no letters) in the bottom-right margin
   const cw = 78, ch = cw * 530 / 600, cx = W - PAD_R / 2, cy = RULER_Y + 22;
   img('assets/textures/compass.png', cx - cw / 2, cy - ch / 2, cw, ch, null, {id: 'compass', 'pointer-events': 'none'});
@@ -3259,6 +3346,7 @@ fetch('registry.json').then(r => r.json()).then(data => {
     const roads = {
       trunks: cat.trunks,
       branches: cat.branches,
+      spurs: cat.spurs,
       segments: cat.roadSegments
     };
     const islands = ROCKS.map((rk, idx) => {

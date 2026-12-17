@@ -39,8 +39,9 @@ MAP_MID = (MAP_TOP + MAP_BOT) / 2.0
 Y_OFF = 165.0
 SPINE_AMP = 46.0
 
-NOW = dt.date.today()
-PRESENT = NOW.year + (NOW.month - 1) / 12.0
+# Pinned catalog epoch (2026-12-17); keep in sync with PRESENT in site/atlas.html
+# so standalone renders, baked DEMs, and check_layout.py stay deterministic across months.
+PRESENT = 2026.96
 SEG = [(1943.0, 1974.0, 1.0), (1974.0, 2006.0, 1.5), (2006.0, 2017.0, 3.0), (2017.0, PRESENT, 6.0)]
 YSEG = [(2017.0, 1.0), (2022.0, 1.1), (2024.0, 1.3), (2025.2, 1.6), (PRESENT, 2.0)]
 
