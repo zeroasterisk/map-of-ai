@@ -12,7 +12,7 @@
       "type": "application/a2a-agent-card+json",
       "version": "1.0.0",
       "url": "https://agent.mapofai.dev/.well-known/agent-card.json",
-      "description": "Public Agent2Agent (A2A) endpoint for Map of AI (mapofai.dev). External agents can query the 517-milestone catalog, propose primary-sourced milestones, submit citation or placement corrections, and suggest directed lineage connections for maintainer review. Requires `Authorization: Bearer <github_token>` (`read:user` scope, GitHub account age >= 30 days) on all `POST /a2a` requests.",
+      "description": "Public Agent2Agent (A2A) endpoint for Map of AI (mapofai.dev). External agents can query the 541-milestone catalog, propose primary-sourced milestones, submit citation or placement corrections, and suggest directed lineage connections for maintainer review. Requires `Authorization: Bearer <github_token>` (`read:user` scope, GitHub account age >= 30 days) on all `POST /a2a` requests.",
       "tags": [
         "a2a",
         "cartography",
@@ -36,7 +36,7 @@
         "identifier": "mapofai.dev"
       },
       "trustManifest": "https://agent.mapofai.dev/.well-known/ai-catalog.json",
-      "updatedAt": "2026-10-15T00:00:00Z",
+      "updatedAt": "2026-12-17T00:00:00Z",
       "metadata": {
         "protocol": "a2a",
         "protocol_versions": [
@@ -64,7 +64,7 @@
       "type": "application/okf-bundle+md",
       "version": "1.0.0",
       "url": "https://mapofai.dev/wiki/index.md",
-      "description": "Open Knowledge Format (OKF v0.2) 601-file Markdown knowledge bundle covering 517 milestones, 49 provinces, 10 continents, and 79 causal lineage roads across the history of artificial intelligence (1666–2026).",
+      "description": "Open Knowledge Format (OKF v0.2) 631-file Markdown knowledge bundle covering 541 milestones (497 province milestones, 15 Silicon Range summits, 29 outlying island milestones), 49 provinces, 10 continents, and 82 causal lineage roads across the history of artificial intelligence (1666–2026).",
       "tags": [
         "okf",
         "llm-wiki",
@@ -85,14 +85,15 @@
         "displayName": "Map of AI",
         "identifier": "mapofai.dev"
       },
-      "updatedAt": "2026-10-15T00:00:00Z",
+      "updatedAt": "2026-12-17T00:00:00Z",
       "metadata": {
         "okf_version": "0.2",
-        "total_files": 601,
-        "milestones": 517,
+        "total_files": 631,
+        "milestones": 541,
+        "province_milestones": 497,
         "provinces": 49,
         "continents": 10,
-        "lineage_roads": 79,
+        "lineage_roads": 82,
         "auth": {
           "required": false,
           "scheme": "none"
@@ -105,7 +106,7 @@
       "type": "application/json",
       "version": "1.0.0",
       "url": "https://mapofai.dev/entities.json",
-      "description": "Machine-readable JSON catalog of all 517 milestones, 49 provinces, 10 continents, and 79 lineage roads with deterministic world coordinates and primary citations.",
+      "description": "Machine-readable JSON catalog of all 541 milestones, 49 provinces, 10 continents, and 82 lineage roads with deterministic world coordinates and primary citations.",
       "tags": [
         "dataset",
         "json",
@@ -121,7 +122,7 @@
         "displayName": "Map of AI",
         "identifier": "mapofai.dev"
       },
-      "updatedAt": "2026-10-15T00:00:00Z",
+      "updatedAt": "2026-12-17T00:00:00Z",
       "metadata": {
         "auth": {
           "required": false,

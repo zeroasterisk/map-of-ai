@@ -13,6 +13,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map of AI — The 2036 Textbook Atlas</title>
+<meta name="description" content="Interactive antique-cartographic map of AI research history (1666–2026): 10 continents, 49 provinces, 10 outlying islands, 541 primary-sourced milestones, and 82 audited lineage post roads.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Map of AI">
+<meta property="og:title" content="Map of AI — The 2036 Textbook Atlas">
+<meta property="og:description" content="Explore 1666–2026 AI history across 10 continents, 49 provinces, 541 primary-sourced milestones, and 82 audited lineage post roads.">
+<meta property="og:url" content="https://mapofai.dev/">
+<meta property="og:image" content="https://mapofai.dev/assets/screenshots/map-of-ai-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Map of AI — The 2036 Textbook Atlas">
+<meta name="twitter:description" content="Explore 1666–2026 AI history across 10 continents, 49 provinces, 541 primary-sourced milestones, and 82 audited lineage post roads.">
+<meta name="twitter:image" content="https://mapofai.dev/assets/screenshots/map-of-ai-og.png">
 <!-- map-of-ai site build: LEAFLET v4 — GOOGLE-MAPS-GRADE CONTINUOUS CURSOR-LOCKED ZOOM & WORLD-ANCHORED VECTOR ENGINE.
      Subpixel floating-point tile & overlay transforms, zero-latency velocity-proportional wheel/trackpad zoom,
      pan-invariant world-coordinate label & pin layer inside .leaflet-map-pane, 5 semantic Altitudes (z0..z4),
@@ -61,7 +74,7 @@
     border-bottom: 1px solid var(--border-dark);
     box-shadow: 0 2px 8px rgba(45, 30, 10, 0.18);
     z-index: 1100;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
   .brand {
     display: flex;
@@ -87,7 +100,8 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
   }
   .alt-btn {
     appearance: none;
@@ -125,6 +139,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    flex-shrink: 0;
   }
   .tour-select {
     border: 1px solid #9c8864;
@@ -134,7 +149,7 @@
     padding: 3px 7px;
     border-radius: 2px;
     cursor: pointer;
-    max-width: 190px;
+    max-width: 185px;
   }
   .search-wrap {
     position: relative;
@@ -146,7 +161,7 @@
     font: 12px/1.2 Lora, Georgia, serif;
     padding: 3px 8px;
     border-radius: 2px;
-    width: 155px;
+    width: 170px;
   }
   .search-input:focus {
     outline: 1px solid var(--accent);
@@ -281,7 +296,9 @@
     font-family: Cinzel, Georgia, serif;
     font-weight: 700;
     color: #22160a;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
+    line-height: 1.08;
+    white-space: pre;
     text-transform: uppercase;
     text-shadow: 0 0 2px #f6ecd6, 0 0 4px #f6ecd6, 0 0 7px #f6ecd6, 0 0 11px rgba(246, 236, 214, 0.98), 0 1px 2px rgba(246, 236, 214, 0.96);
   }
@@ -681,11 +698,34 @@
   }
   a { color: #6b4f2a; }
 
+  @media (max-width: 1580px) {
+    .brand-sub { display: none; }
+  }
+  @media (max-width: 1360px) {
+    .topbar { gap: 6px; padding: 5px 10px; }
+    .alt-btn { padding: 3px 6px; font-size: 11px; }
+    .tour-select { max-width: 165px; font-size: 11.5px; }
+    .search-input { width: 150px; }
+  }
+  @media (max-width: 1080px) {
+    .topbar { flex-wrap: wrap; }
+    .alt-bar { flex-wrap: wrap; }
+  }
   @media (max-width: 640px) {
-    .topbar { padding: 3px 6px; gap: 4px; }
-    .brand-sub, .tools-bar, footer { display: none; }
-    .brand-title { font-size: 11.5px; }
-    .alt-btn { padding: 2px 5px; font-size: 10px; }
+    .topbar { padding: 4px 6px; gap: 4px; flex-wrap: wrap; }
+    .brand { order: 1; }
+    .brand-sub, .tour-select, footer { display: none; }
+    .brand-title { font-size: 11.5px; letter-spacing: 0.8px; }
+    .tools-bar { order: 2; flex: 1 1 auto; justify-content: flex-end; gap: 4px; min-width: 0; }
+    .search-wrap { flex: 1 1 110px; max-width: 190px; min-width: 0; }
+    .search-input { width: 100%; font-size: 11px; padding: 2px 6px; }
+    .search-results { width: min(300px, calc(100vw - 12px)); right: -54px; }
+    .req-long { display: none; }
+    .alt-bar { order: 3; width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 2px; }
+    .alt-bar .alt-btn { flex: 1 1 0; padding: 2px 3px; font-size: 9.5px; text-align: center; }
+    .alt-btn b { font-size: 9.5px; }
+    .alt-prefix { display: none; }
+    .cname { font-size: 9px !important; letter-spacing: 0.03em; }
     .hud { font-size: 9.5px; padding: 1px 5px; top: 4px; right: 4px; }
   }
 </style>
@@ -694,29 +734,29 @@
 <div class="topbar">
   <div class="brand">
     <span class="brand-title">MAP OF AI</span>
-    <span class="brand-sub">The 2036 Textbook Atlas · 10 Continents · 49 Provinces · 10 Outlying Isles · 517 Milestones</span>
+    <span class="brand-sub" id="brand-sub">The 2036 Textbook Atlas · 10 Continents · 49 Provinces · 10 Outlying Isles · 541 Milestones</span>
   </div>
   <div class="alt-bar" id="alt-bar">
-    <button class="alt-btn" data-alt="0" data-z="0.0" title="Macro Continents &amp; Oceans"><b>Alt 0</b> World</button>
-    <button class="alt-btn" data-alt="1" data-z="1.5" title="Paradigms, Biomes &amp; Cordillera"><b>Alt 1</b> Regions</button>
-    <button class="alt-btn" data-alt="2" data-z="2.5" title="49 Countries &amp; Schools of Thought"><b>Alt 2</b> Provinces</button>
-    <button class="alt-btn" data-alt="3" data-z="3.5" title="Headline Breakthroughs &amp; Passes"><b>Alt 3</b> Syllabus</button>
-    <button class="alt-btn" data-alt="4" data-z="4.0" title="Full Archival Papers &amp; Specs"><b>Alt 4</b> Archive</button>
+    <button class="alt-btn" data-alt="0" data-z="0.0" type="button" title="Macro Continents &amp; Oceans"><b><span class="alt-prefix">Alt </span>0</b> World</button>
+    <button class="alt-btn" data-alt="1" data-z="1.5" type="button" title="Paradigms, Biomes &amp; Cordillera"><b><span class="alt-prefix">Alt </span>1</b> Regions</button>
+    <button class="alt-btn" data-alt="2" data-z="2.5" type="button" title="49 Countries &amp; Schools of Thought"><b><span class="alt-prefix">Alt </span>2</b> Provinces</button>
+    <button class="alt-btn" data-alt="3" data-z="3.5" type="button" title="Headline Breakthroughs &amp; Passes"><b><span class="alt-prefix">Alt </span>3</b> Syllabus</button>
+    <button class="alt-btn" data-alt="4" data-z="4.0" type="button" title="Full Archival Papers &amp; Specs"><b><span class="alt-prefix">Alt </span>4</b> Archive</button>
   </div>
   <div class="tools-bar">
     <select class="tour-select" id="tour-select" aria-label="Guided 2036 Textbook Tours">
       <option value="">Guided Textbook Tours…</option>
-      <option value="gemini-agents">1. Road to Gemini 4 &amp; Agents</option>
+      <option value="gemini-agents">1. Road to 2026 Frontier &amp; Agents</option>
       <option value="great-divide">2. Symbolic vs. Connectionist Divide</option>
       <option value="silicon-cordillera">3. The Silicon Cordillera (Compute)</option>
       <option value="outlying-isles">4. Outlying Islands &amp; Fringe Cul-de-Sacs</option>
       <option value="lineage-highways">5. The Great Lineage Post Roads</option>
     </select>
     <div class="search-wrap">
-      <input type="search" id="search-input" class="search-input" placeholder="Search 600+ entities (/)" autocomplete="off">
+      <input type="search" id="search-input" class="search-input" placeholder="Search atlas (/)" autocomplete="off">
       <div class="search-results" id="search-results"></div>
     </div>
-    <button class="alt-btn req-btn" id="about-btn" type="button" title="About this Atlas &amp; How to Propose Changes via A2A">About / Request Change</button>
+    <button class="alt-btn req-btn" id="about-btn" type="button" title="About this Atlas &amp; How to Propose Changes via A2A">About<span class="req-long"> / Request Change</span></button>
   </div>
 </div>
 
@@ -743,8 +783,8 @@
       <button class="about-close" id="about-close" type="button" aria-label="Close">Close ×</button>
     </div>
     <div class="about-sec-title">About the 2036 Textbook Atlas</div>
-    <p class="about-p">
-      <b>Map of AI</b> maps the history of artificial intelligence research (1666 to 2026) across 10 continents, 49 provinces, 10 outlying islands, 517 primary-sourced milestones, and 79 causal lineage post roads. West is old, East is now; North encodes formal and symbolic logic, and South encodes statistical, connectionist, and embodied learning.
+    <p class="about-p" id="about-summary">
+      <b>Map of AI</b> maps the history of artificial intelligence research (1666 to 2026) across 10 continents, 49 provinces, 10 outlying islands, 541 primary-sourced milestones, and 82 causal lineage post roads. West is old, East is now; North encodes formal and symbolic logic, and South encodes statistical, connectionist, and embodied learning.
     </p>
     <div class="about-sec-title">Want a Change Made? Have Your Agent Ask My Agent</div>
     <p class="about-p">
@@ -754,6 +794,7 @@
       <div><b>A2A Agent Host:</b> <a href="https://agent.mapofai.dev" target="_blank" rel="noopener"><code>https://agent.mapofai.dev</code></a></div>
       <div><b>A2A Agent Card:</b> <a href="https://agent.mapofai.dev/.well-known/agent-card.json" target="_blank" rel="noopener"><code>https://agent.mapofai.dev/.well-known/agent-card.json</code></a></div>
       <div><b>AI Catalog &amp; ARD Discovery:</b> <a href="/.well-known/ai-catalog.json" target="_blank" rel="noopener"><code>/.well-known/ai-catalog.json</code></a></div>
+      <div><b>OKF v0.2 LLM Wiki:</b> <a href="/wiki/index.md" target="_blank" rel="noopener"><code>/wiki/index.md</code></a> · <b>Source:</b> <a href="https://github.com/zeroasterisk/map-of-ai" target="_blank" rel="noopener"><code>github.com/zeroasterisk/map-of-ai</code></a></div>
       <div><b>A2A JSON-RPC Endpoint:</b> <code>https://agent.mapofai.dev/a2a</code> (A2A v1.0 &amp; v0.3)</div>
       <div><b>Required Auth Header:</b> <code>Authorization: Bearer ghp_&lt;REDACTED_GITHUB_TOKEN&gt;</code> (<code>read:user</code> scope)</div>
     </div>
@@ -768,7 +809,7 @@
 </div>
 
 <div class="card" id="card"></div>
-<footer id="foot">Map of AI · 2036 Textbook Edition · <span id="stats"></span> · <a href="#request-change" id="foot-about-link">About / Request Change (A2A)</a> · <a href="atlas.html">Planimetric SVG Plate (atlas.html)</a> · <a href="static-map.html?level=2&px=1000&py=450&r=1">Tile Inspector</a></footer>
+<footer id="foot">Map of AI · 2036 Textbook Edition · <span id="stats"></span> · <a href="#request-change" id="foot-about-link">About / Request Change (A2A)</a> · <a href="/wiki/index.md" target="_blank" rel="noopener">OKF Wiki</a> · <a href="https://github.com/zeroasterisk/map-of-ai" target="_blank" rel="noopener">GitHub</a> · <a href="atlas.html">SVG Plate</a> · <a href="static-map.html?level=2&px=1000&py=450&r=1">Tile Inspector</a></footer>
 
 <script src="atlas_data.js"></script>
 <script>
@@ -888,28 +929,40 @@ const num = k => { const v = parseFloat(Q.get(k)); return Q.has(k) && Number.isF
 
 // Verified interior geometric anchors for all 10 Continents (strictly inside each continent's landmass)
 const CONTINENT_ANCHORS = {
-  'antecedent-isles':       [96.0, 415.0],
-  'cybernetic-shore':       [208.0, 566.0],
+  'antecedent-isles':       [102.0, 415.0],
+  'cybernetic-shore':       [210.0, 566.0],
   'symbolic-heartland':     [358.0, 505.0],
-  'winter-steppes':         [555.0, 426.0],
-  'expert-systems-plateau': [586.0, 491.0],
+  'winter-steppes':         [555.0, 418.0],
+  'expert-systems-plateau': [592.0, 498.0],
   'connectionist-revival':  [628.0, 646.0],
-  'statistical-isthmus':    [786.0, 496.0],
+  'statistical-isthmus':    [792.0, 496.0],
   'deep-learning-basin':    [985.0, 618.0],
-  'transformer-plateau':    [1255.0, 482.0],
+  'transformer-plateau':    [1255.0, 478.0],
   'generative-coast':       [1505.0, 465.0]
+};
+const CONTINENT_LABELS = {
+  'antecedent-isles':       'Antecedent\nIsles',
+  'cybernetic-shore':       'Cybernetic\nShore',
+  'symbolic-heartland':     'Symbolic\nHeartland',
+  'winter-steppes':         'Winter\nSteppes',
+  'expert-systems-plateau': 'Expert Systems\nPlateau',
+  'connectionist-revival':  'Connectionist\nRevival',
+  'statistical-isthmus':    'Statistical\nIsthmus',
+  'deep-learning-basin':    'Deep Learning\nBasin',
+  'transformer-plateau':    'Transformer\nPlateau',
+  'generative-coast':       'Generative\nCoast'
 };
 
 const TOURS = {
   'gemini-agents': {
-    name: 'The Road to Gemini 4 Argon & Autonomous Agents',
+    name: 'The Road to the 2026 Frontier & Autonomous Agents',
     steps: [
       {x: 212, y: 558, z: 1.5, title: '1943–1956 · The Cybernetic Shore', body: 'McCulloch-Pitts threshold neurons (1943), Turing’s Imitation Game (1950), and Shannon’s Theseus maze mouse lay the mathematical foundations of mind as computation.'},
       {x: 628, y: 646, z: 2.2, title: '1986 · Backpropagation & Rumelhart-Hinton-Williams', body: 'In the Connectionist Revival, distributed representations and multi-layer error backpropagation restore gradient learning across hidden layers.'},
       {x: 985, y: 560, z: 2.5, title: '2012–2016 · Deep Learning Basin & AlphaGo', body: 'AlexNet (2012) ignites GPU scaling along the Silicon Range, culminating in ResNets and AlphaGo’s Monte Carlo tree search + deep value networks (2016).'},
       {x: 1255, y: 482, z: 2.8, title: '2017–2020 · The Transformer Plateau', body: 'Vaswani et al.’s "Attention Is All You Need" (2017) replaces recurrence with parallel self-attention, unlocking BERT, GPT-3, and Chinchilla scaling laws.'},
-      {x: 1515, y: 465, z: 3.5, title: '2024–2026 · Frontier Launches (Gemini 4 Argon, Opus 5.5, GPT-6)', body: 'US frontier labs converge on unified reasoning-and-multimodal architectures: Gemini 4 Argon, Anthropic Fable 5.1 & Claude Opus 5.5, OpenAI GPT-6, and open-weight Gemma.'},
-      {x: 1525, y: 695, z: 3.6, title: '2024–2026 · The Agentic Stack (MCP, A2A, A2UI, AP2, UCP, ARD, Skills, Plugins, AX & AAIF)', body: 'MCP, A2A, A2UI, AP2, UCP, ARD, Agent Skills & Plugins, Jev, AX + Agent Substrate, and the Linux Foundation AAIF standardize interoperable autonomous software engineering.'}
+      {x: 1525, y: 455, z: 3.5, title: '2024–2026 · Frontier Launches (Gemini 4, Fable 5.2, GPT-6.3)', body: 'Frontier labs ship rapidly across late 2026: Gemini 4 (Argon, Carbon, Hydrogen, Neon), Claude Opus 5.5 & Fable/Mythos 5.2, GPT-6 through 6.3 Astra, and Meta Muse Wonder alongside open-weight Gemma 4, Mistral Large 4, DeepSeek-V4.1-Flash, and Qwen4.'},
+      {x: 1520, y: 610, z: 3.6, title: '2024–2026 · The Agentic Stack (MCP, A2A, A2UI 1.0, Skills, Plugins & AAIF)', body: 'MCP, MCP Apps, A2A, AP2, UCP, A2UI 1.0, ARD, Agent Skills & Plugins, AX + Agent Substrate, Agent Compute Engine, and the Linux Foundation AAIF standardize interoperable autonomous agents.'}
     ]
   },
   'great-divide': {
@@ -919,17 +972,17 @@ const TOURS = {
       {x: 330, y: 624, z: 2.5, title: '1958–1969 · The Perceptron Strip & Minsky-Papert', body: 'Rosenblatt’s Mark I Perceptron demonstrates hardware weight learning, before Minsky & Papert’s Perceptrons (1969) exposes single-layer XOR limits.'},
       {x: 555, y: 455, z: 2.0, title: '1973–1987 · Winter Steppes & Expert Systems Plateau', body: 'The Lighthill Report freezes funding across the Winter Steppes, while knowledge engineers build MYCIN, R1/XCON, and the Fifth Generation Prolog initiative.'},
       {x: 786, y: 496, z: 2.2, title: '1995–2010 · The Statistical Isthmus', body: 'Vapnik’s SVMs, Pearl’s Bayesian networks, and Sutton & Barto’s reinforcement learning replace brittle hand-coded rules with probabilistic inference.'},
-      {x: 1455, y: 315, z: 3.2, title: '2024–2026 · AlphaProof, AlphaGeometry & Synthesis', body: 'At the eastern frontier, neuro-symbolic reasoning unites neural intuition with formal Lean theorem verification, closing the 70-year divide.'}
+      {x: 1530, y: 375, z: 3.2, title: '2024–2026 · AlphaProof, AlphaGeometry & Fermat in Lean', body: 'At the eastern frontier, neuro-symbolic reasoning unites neural intuition with formal Lean theorem verification, alongside interactive benchmarks like ARC-AGI-3.'}
     ]
   },
   'silicon-cordillera': {
     name: 'The Silicon Cordillera: 11 Orders of Magnitude of Compute',
     steps: [
       {x: 96, y: 415, z: 1.5, title: '1666–1942 · Antecedent Isles & Babbage’s Engine', body: 'Mechanical stepped reckoners, Jacquard punched cards, and Babbage & Lovelace’s Analytical Engine establish programmable machinery.'},
-      {x: 590, y: 515, z: 2.5, title: '1985–1997 · Connection Machine CM-1 & Deep Blue', body: 'Danny Hillis’s 65,536-processor hypercube and IBM’s 480-chip custom VLSI chess engine mark the early peaks of the Silicon Range.'},
-      {x: 925, y: 520, z: 3.0, title: '2006–2012 · CUDA Pass & GTX 580 (AlexNet)', body: 'NVIDIA’s CUDA (2006) opens the mountain pass from graphics shaders to general matrix math, enabling 2x GTX 580 GPUs to train AlexNet.'},
-      {x: 1135, y: 510, z: 3.2, title: '2015–2017 · Google TPU v1 & Volta Tensor Cores', body: 'Systolic-array matrix units (TPU v1, 92 TOPS INT8) and NVIDIA V100 Tensor Cores (125 TFLOPS FP16) purpose-build silicon for deep learning.'},
-      {x: 1465, y: 505, z: 3.5, title: '2022–2026 · H100, TPU v5p & Blackwell B200', body: 'Transformer Engine FP8/FP4 scaling and high-bandwidth optical pod interconnects push single-rack compute into the multi-exaFLOP regime.'}
+      {x: 715, y: 580, z: 2.4, title: '1985–1997 · Connection Machine CM-1 & Deep Blue', body: 'Danny Hillis’s 65,536-processor hypercube and IBM’s 480-chip custom VLSI chess engine mark the early peaks of the Silicon Range.'},
+      {x: 925, y: 675, z: 3.0, title: '2006–2012 · CUDA Pass & GTX 580 (AlexNet)', body: 'NVIDIA’s CUDA (2006) opens the mountain pass from graphics shaders to general matrix math, enabling 2x GTX 580 GPUs to train AlexNet.'},
+      {x: 1106, y: 663, z: 3.2, title: '2015–2017 · Google TPU v1 & Volta Tensor Cores', body: 'Systolic-array matrix units (TPU v1, 92 TOPS INT8) and NVIDIA V100 Tensor Cores (125 TFLOPS FP16) purpose-build silicon for deep learning.'},
+      {x: 1495, y: 745, z: 3.2, title: '2022–2026 · H100, Blackwell, TPU Ironwood & Vera Rubin', body: 'FP8/FP4 Transformer Engines, 7th-gen TPU Ironwood, HBM4 Vera Rubin racks, and custom inference silicon push cluster compute into the multi-exaFLOP regime.'}
     ]
   },
   'outlying-isles': {
@@ -947,10 +1000,10 @@ const TOURS = {
     name: 'The Great Lineage Post Roads: OpenAI, TensorFlow & PyTorch',
     steps: [
       {x: 1066.9, y: 612.5, z: 4.5, title: '2015–2017 · The Deep Learning Gateway (OpenAI, TensorFlow, TPU v1 & PyTorch)', body: 'From OpenAI Founded (2015) and TensorFlow Open-Sourced (2015), primary post roads cross East into Google TPU v1 (2016), PyTorch (2017), and OpenAI Gym (2016).'},
-      {x: 1122.0, y: 592.0, z: 3.8, title: '2017 · The Transformer Junction (Attention Is All You Need)', body: 'Roads from TensorFlow/TPU and PyTorch converge on Vaswani et al.’s Attention Is All You Need (2017), splitting East into the GPT and BERT/T5/Gemini trunks.'},
+      {x: 1131.5, y: 585.6, z: 3.8, title: '2017 · The Transformer Junction (Attention Is All You Need)', body: 'Roads from TensorFlow/TPU and PyTorch converge on Vaswani et al.’s Attention Is All You Need (2017), splitting East into the GPT and BERT/T5/Gemini trunks.'},
       {x: 1255.0, y: 482.0, z: 3.4, title: '2018–2020 · Via OpenAI & Via Transformer (GPT-1 → GPT-3 & BERT → T5)', body: 'Via OpenAI marches East through GPT-1 (2018), GPT-2 (2019), and GPT-3 (2020), while Via Transformer traces BERT (2018), T5 (2019), and Vision Transformer (2020).'},
       {x: 1415.0, y: 435.0, z: 3.6, title: '2022–2024 · InstructGPT, ChatGPT, GPT-4 & Gemini 1.5 Pro', body: 'The OpenAI Gym/PPO/RLHF branch merges into InstructGPT and ChatGPT (2022), continuing East through GPT-4, DevDay, GPT-4o, and Gemini 1.5 Pro.'},
-      {x: 1560.0, y: 495.0, z: 3.6, title: '2025–2026 · The Eastern Frontier (Gemini 4 Argon, Opus 5.5, OpenAI 6 & Gemma 4)', body: 'All major lineage highways reach the 2026 Eastern Coast: Gemini 4 Argon, Claude Opus 5.5, OpenAI 6, Gemma 4, and the AAIF Agentic Protocol Causeway.'}
+      {x: 1555.0, y: 455.0, z: 3.5, title: '2025–2026 · The Eastern Frontier (Gemini 4 Neon, Fable 5.2, GPT-6.3 & A2UI 1.0)', body: 'All major lineage highways reach the December 2026 coast: Gemini 4 Neon, Claude Opus 5.5 & Fable 5.2, GPT-6.3 Astra, Gemma 4, Mistral Large 4, DeepSeek-V4.1-Flash, Qwen4, and the AAIF Agentic Protocol Causeway.'}
     ]
   }
 };
@@ -980,9 +1033,10 @@ loadAtlasData().then(([meta, LB, AN, ENT]) => {
 
   // Disable Leaflet's built-in debounced/snapped scrollWheelZoom & CSS zoomAnimation;
   // we drive all zooms with our subpixel-locked cursor-anchored controller and rAF animator.
+  const isNarrowViewport = () => window.innerWidth <= 640;
   const map = L.map('map', {
     crs: L.CRS.Simple,
-    minZoom: -1.0,
+    minZoom: isNarrowViewport() ? -2.2 : -1.0,
     maxZoom: ZMAX + 1.0,
     zoomSnap: 0,
     zoomDelta: 0.5,
@@ -1242,15 +1296,15 @@ loadAtlasData().then(([meta, LB, AN, ENT]) => {
           setTimeout(() => { a.textContent = 'copy link'; a.classList.remove('done'); }, 1600);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(shareHref).then(() => done(true), () => done(fallbackCopyText(shareHref) || true));
+          navigator.clipboard.writeText(shareHref).then(() => done(true), () => done(fallbackCopyText(shareHref)));
         } else {
-          done(fallbackCopyText(shareHref) || true);
+          done(fallbackCopyText(shareHref));
         }
       });
       return bar;
     }
   });
-  new Copy({position: 'bottomright'}).addTo(map);
+  new Copy({position: 'topleft'}).addTo(map);
 
   // ---- Interactive Vector Polygon Hit Target Overlay ----
   const svg = document.createElementNS(NS, 'svg');
@@ -1518,13 +1572,17 @@ loadAtlasData().then(([meta, LB, AN, ENT]) => {
     } else if (item.kind === 'island-event') {
       const e = item.data;
       highlightRoadsForEvent(null, true);
+      const srcs = (e.sources || []).map(s => {
+        const label = s.ref || s.label || s.title || 'Archival Source';
+        return s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${label}</a>` : label;
+      }).join(' · ');
       inspector.innerHTML = `
         <button class="inspector-close" onclick="window.__closeInspector()">×</button>
         <div class="inspector-badge">Outlying Island Milestone · Fringe Experiment</div>
         <h3>${e.name} (${Math.floor(e.year)})</h3>
         <div class="sub">Outlying Island: ${e.island_name || 'Offshore Atoll'}</div>
         <p>${e.one_line || ''}</p>
-        <p style="font-size:11.5px;color:#5a4a32;"><b>Primary Citation:</b> ${e.ref || '2036 Canonical Registry'}</p>`;
+        <p style="font-size:11.5px;color:#5a4a32;"><b>Primary Citation:</b> ${srcs || e.ref || '2036 Canonical Registry'}</p>`;
     } else if (item.kind === 'event' || item.kind === 'milestone') {
       const e = item.data;
       highlightRoadsForEvent(e.id || null, true);
@@ -1700,16 +1758,16 @@ loadAtlasData().then(([meta, LB, AN, ENT]) => {
       id: `cont-${b.id}`,
       x: b.cx,
       y: b.cy,
-      minZ: -1.5,
+      minZ: -3.0,
       maxZ: 2.15,
       subMinZ: 0.35,
       priority: 10 + idx,
       isArea: true,
       titleCls: 'cname',
-      titleText: b.name,
-      titleFs: 13.5,
+      titleText: CONTINENT_LABELS[b.id] || b.name,
+      titleFs: 12.0,
       subText: cleanSub ? `${cleanSub} (${b.span})` : b.span,
-      subFs: 10.5,
+      subFs: 10.0,
       onClick: () => openInspector({kind: 'continent', data: b})
     });
   });
@@ -1720,7 +1778,7 @@ loadAtlasData().then(([meta, LB, AN, ENT]) => {
       id: `thr-title-${T.id || tidx}`,
       x: T.cx || 1065,
       y: T.cy || 518,
-      minZ: -1.5,
+      minZ: -3.0,
       maxZ: 1.9,
       subMinZ: 99,
       priority: 25 + tidx,
@@ -2396,20 +2454,22 @@ loadAtlasData().then(([meta, LB, AN, ENT]) => {
     }
     activeVisibleItems = Array.from(nextVisibleSet);
 
-    // Update Altitude Bar & HUD
-    const lz = Math.max(0, Math.min(ZMAX, Math.round(z)));
+    // Update Altitude Bar & HUD (unified altitude thresholds)
+    const lz = z < 0.8 ? 0 : z < 2.0 ? 1 : z < 3.1 ? 2 : z < 3.8 ? 3 : 4;
     const altNames = ['World Continents', 'Regional Biomes & Ranges', 'Provinces & Schools', '2036 Syllabus Milestones', 'Archival Micro-Plate'];
     hud.textContent = `Altitude ${lz} (${altNames[lz] || 'Archive'}) · zoom ${z.toFixed(2)} · ${curLabels} active labels`;
 
-    document.querySelectorAll('.alt-btn').forEach(btn => {
-      const isAct = (btn.dataset.alt === '0' && z < 0.8) ||
-                    (btn.dataset.alt === '1' && z >= 0.8 && z < 2.0) ||
-                    (btn.dataset.alt === '2' && z >= 2.0 && z < 3.1) ||
-                    (btn.dataset.alt === '3' && z >= 3.1 && z < 3.8) ||
-                    (btn.dataset.alt === '4' && z >= 3.8);
+    document.querySelectorAll('#alt-bar .alt-btn[data-alt]').forEach(btn => {
+      const isAct = Number(btn.dataset.alt) === lz;
       btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', String(isAct));
     });
   };
+
+  map.on('resize', () => {
+    const targetMin = isNarrowViewport() ? -2.2 : -1.0;
+    if (map.getMinZoom() !== targetMin) map.setMinZoom(targetMin);
+  });
 
   // Run synchronously on every move, zoom, viewreset, and resize event so labels are NEVER out of sync
   map.on('move zoom viewreset moveend zoomend resize', () => {
@@ -2427,9 +2487,10 @@ loadAtlasData().then(([meta, LB, AN, ENT]) => {
   });
 
   // ---- 5-Altitude Switcher Buttons ----
-  document.querySelectorAll('.alt-btn').forEach(btn => {
+  document.querySelectorAll('#alt-bar .alt-btn[data-z]').forEach(btn => {
     btn.addEventListener('click', () => {
       const targetZ = parseFloat(btn.dataset.z);
+      if (!Number.isFinite(targetZ)) return;
       const c = map.getCenter();
       smoothCameraTo(c.lng, -c.lat, targetZ, 260);
     });
@@ -2601,11 +2662,14 @@ loadAtlasData().then(([meta, LB, AN, ENT]) => {
   if (aboutCopyBtn) {
     aboutCopyBtn.addEventListener('click', () => {
       const promptText = document.getElementById('about-prompt-text').textContent;
+      const done = ok => {
+        aboutCopyBtn.textContent = ok ? 'Copied!' : 'Copy failed';
+        setTimeout(() => { aboutCopyBtn.textContent = 'Copy Prompt'; }, 1600);
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(promptText).then(() => {
-          aboutCopyBtn.textContent = 'Copied!';
-          setTimeout(() => { aboutCopyBtn.textContent = 'Copy Prompt'; }, 1600);
-        }).catch(() => {});
+        navigator.clipboard.writeText(promptText).then(() => done(true), () => done(fallbackCopyText(promptText)));
+      } else {
+        done(fallbackCopyText(promptText));
       }
     });
   }
@@ -2627,6 +2691,24 @@ loadAtlasData().then(([meta, LB, AN, ENT]) => {
 
   window.MAP = map;
   window.__ATLAS = { map, P, worldItems, renderViewportLabels, smoothCameraTo };
+  const nCont = blocks.length;
+  const nProv = (ENT.countries && ENT.countries.length) || countries.length;
+  const nIsl = islands.length;
+  const nThreadMs = threads.reduce((acc, T) => acc + (T.milestones ? T.milestones.length : 0), 0);
+  const nIslMs = islands.reduce((acc, isl) => acc + (isl.events ? isl.events.length : 0), 0);
+  const nMs = events.length + nThreadMs + nIslMs;
+  const roadData = LB.roads || {};
+  const nRoads = roadData.spurs
+    ? (roadData.trunks || []).length + (roadData.branches || []).length + roadData.spurs.length
+    : new Set((roadData.segments || []).map(s => s.roadId).filter(Boolean)).size;
+  const brandSubEl = document.getElementById('brand-sub');
+  if (brandSubEl && nMs > 0) {
+    brandSubEl.textContent = `The 2036 Textbook Atlas · ${nCont} Continents · ${nProv} Provinces · ${nIsl} Outlying Isles · ${nMs} Milestones`;
+  }
+  const aboutSummaryEl = document.getElementById('about-summary');
+  if (aboutSummaryEl && nMs > 0) {
+    aboutSummaryEl.innerHTML = `<b>Map of AI</b> maps the history of artificial intelligence research (1666 to 2026) across ${nCont} continents, ${nProv} provinces, ${nIsl} outlying islands, ${nMs} primary-sourced milestones, and ${nRoads || 82} causal lineage post roads. West is old, East is now; North encodes formal and symbolic logic, and South encodes statistical, connectionist, and embodied learning.`;
+  }
   document.getElementById('stats').textContent = `tiles z0–z${ZMAX} (${Object.values(meta.counts).map(c => c.tiles).join(' / ')} per level), ${(meta.bytes / 1048576).toFixed(0)} MB`;
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
