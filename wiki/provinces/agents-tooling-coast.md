@@ -9,11 +9,11 @@ time_range:
 - 2026
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://api.github.com/repos/langchain-ai/langchain
   title: LangChain repository metadata (GitHub API) [77]
@@ -66,7 +66,10 @@ sources:
 - `2025.94` — [AAIF Created](/milestones/aaif-founded-2025.md): Linux Foundation creates Agentic AI Foundation (9 Dec 2025) governing MCP, A2A, and Skills
 - `2025.97` — [Agent Skills (SKILL.md)](/milestones/agent-skills-2025.md): Agent Skills specification standardizes portable SKILL.md procedural knowledge packages across agents
 - `2026.03` — [Claude Cowork](/milestones/cowork-2026.md): Claude Cowork (12 Jan 2026): Claude Code's agent loop for non-coding knowledge work
+- `2026.07` — [MCP Apps](/milestones/mcp-apps-2026.md): MCP Apps (26 Jan 2026) standardizes interactive UI extensions inside Model Context Protocol hosts
 - `2026.08` — [UCP Protocol](/milestones/ucp-protocol-2026.md): Universal Commerce Protocol (UCP) standardizes merchant discovery and agentic checkout flows
 - `2026.18` — [Agent Plugins](/milestones/agent-plugins-2026.md): Agent Plugins v1.0 bundles skills, MCP servers, subagents, and hooks into portable manifests
 - `2026.33` — [AX + Agent Substrate](/milestones/ax-substrate-2026.md): Open-source AX actor runtime and Agent Substrate wake hibernated container sandboxes in under 200ms
 - `2026.44` — [ARD Discovery](/milestones/ard-protocol-2026.md): Agentic Resource Discovery (ARD) unifies .well-known/ai-catalog.json discovery for agents, MCPs, and skills
+- `2026.81` — [Agent Compute Engine](/milestones/agent-compute-engine-2026.md): Google Cloud launches Agent Compute Engine (22 Oct 2026) with expanded agent governance
+- `2026.86` — [A2UI 1.0](/milestones/a2ui-10-2026.md): A2UI 1.0 ships (11 Nov 2026), stabilizing declarative agent-to-UI rendering across clients

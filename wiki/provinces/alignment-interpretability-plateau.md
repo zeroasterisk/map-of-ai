@@ -6,14 +6,14 @@ province_id: alignment-interpretability-plateau
 continent_id: generative-coast
 time_range:
 - 2022
-- 2025
+- 2026
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/2212.08073
   title: Bai et al., Constitutional AI, arXiv 2212.08073 [26]
@@ -23,7 +23,7 @@ sources:
 
 # The Alignment Plateau
 
-**Province ID**: `alignment-interpretability-plateau` · **Continent**: `generative-coast` · **Active Era**: `2022–2025` · [Back to Provinces Index](/provinces/index.md)
+**Province ID**: `alignment-interpretability-plateau` · **Continent**: `generative-coast` · **Active Era**: `2022–2026` · [Back to Provinces Index](/provinces/index.md)
 
 
 
@@ -50,3 +50,5 @@ sources:
 - `2024.66` — [Gemma Scope SAEs](/milestones/gemma-scope-2024.md): Google DeepMind open-sources Gemma Scope (Aug 2024): sparse autoencoders across all Gemma 2 layers
 - `2024.97` — [Deliberative Alignment](/milestones/deliberative-alignment-2024.md): Guan et al. (Dec 2024) train reasoning models to explicitly reason over safety specifications
 - `2025.24` — [Attribution Graphs](/milestones/circuit-tracing-2025.md): Anthropic traces multi-step internal reasoning circuits in Claude 3.5 Haiku (Mar 2025)
+- `2026.15` — [Anthropic RSP v3.0](/milestones/rsp-v3-2026.md): Anthropic publishes Responsible Scaling Policy v3.0 (24 Feb 2026) updating frontier safety governance
+- `2026.27` — [Project Glasswing](/milestones/project-glasswing-2026.md): Anthropic launches Project Glasswing (7 Apr 2026), coalition using frontier models for cyber defense

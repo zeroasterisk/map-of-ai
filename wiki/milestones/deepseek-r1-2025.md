@@ -8,11 +8,11 @@ lod: 3
 province_id: reasoning-test-time-compute
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/2501.12948
   title: DeepSeek-R1, arXiv 2501.12948 [11]
@@ -36,7 +36,7 @@ sources:
 
 ## Downstream Successors (→ East)
 
-- → [Kimi K2](/milestones/kimi-k2-2025.md) (`2025.55`) via [The DeepSeek MoE, GRPO & R1 Reasoning Road](/roads/branch-deepseek-moe.md)
+- → [DeepSeek-V4.1-Flash](/milestones/deepseek-v41-flash-2026.md) (`2026.8`) via [The DeepSeek MoE, GRPO & R1 Reasoning Road](/roads/branch-deepseek-moe.md)
 
 ## Primary Citations
 

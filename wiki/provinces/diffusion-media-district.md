@@ -6,14 +6,14 @@ province_id: diffusion-media-district
 continent_id: generative-coast
 time_range:
 - 2022
-- 2025
+- 2026
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://en.wikipedia.org/wiki/DALL-E
   title: 'Wikipedia: DALL-E [7]'
@@ -23,7 +23,7 @@ sources:
 
 # The Diffusion Shoreline
 
-**Province ID**: `diffusion-media-district` · **Continent**: `generative-coast` · **Active Era**: `2022–2025` · [Back to Provinces Index](/provinces/index.md)
+**Province ID**: `diffusion-media-district` · **Continent**: `generative-coast` · **Active Era**: `2022–2026` · [Back to Provinces Index](/provinces/index.md)
 
 
 
@@ -57,3 +57,5 @@ sources:
 - `2025.38` — [Veo 3](/milestones/veo3-2025.md): Google's Veo 3 (20 May 2025) generates high-definition video with synchronized native audio
 - `2025.6` — [Genie 3](/milestones/genie3-2025.md): Genie 3 (5 Aug 2025): a real-time interactive 3D world model
 - `2025.75` — [Sora 2](/milestones/sora2-2025.md): OpenAI launches Sora 2 (30 Sep 2025) with synchronized audio and physics-aware video synthesis
+- `2026.82` — [Genie 4](/milestones/genie4-2026.md): Google DeepMind introduces Genie 4 (27 Oct 2026), next-generation interactive world model
+- `2026.94` — [Nano Banana 3](/milestones/nano-banana-3-2026.md): Google DeepMind releases Nano Banana 3 (8 Dec 2026) for high-fidelity image generation

@@ -8,11 +8,11 @@ lod: 4
 province_id: agents-tooling-coast
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://en.wikipedia.org/wiki/Gemini_Robotics
   title: 'Wikipedia: Gemini Robotics [58]'

@@ -4,36 +4,40 @@ title: The OpenAI Post Road (Lab to GPT & Frontier Models)
 description: Pure OpenAI institutional and autoregressive GPT model lineage from OpenAI's December 2015 founding through GPT-1
   (2018), GPT-2 (2019), OpenAI LP (2019), GPT-3 (2020), Codex/Copilot (2021), InstructGPT (2022), ChatGPT (2022), GPT-3.5
   Turbo API (2023), GPT-4 (2023), GPT-4 Turbo / DevDay (2023), GPT-4o (2024), GPT-4o mini (2024), GPT-4.5 (2025), GPT-5 (2025),
-  GPT-5.1/5.2 (2025), and OpenAI 6 / GPT-6 (2026).
+  GPT-5.1/5.2 (2025), GPT-6 Astra (Sep 2026), GPT-6.2 Astra & Sol (Nov 2026), and GPT-6.3 Astra (Dec 2026).
 road_id: via-openai
 road_tier: trunk
-stop_count: 18
+stop_count: 20
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://en.wikipedia.org/wiki/OpenAI
   title: 'Wikipedia: OpenAI [45]'
-- resource: https://en.wikipedia.org/wiki/ChatGPT
-  title: OpenAI, Introducing ChatGPT and Whisper APIs, 1 Mar 2023 [1]
+- resource: https://arxiv.org/abs/2303.08774
+  title: GPT-4 Technical Report, arXiv 2303.08774 [31]
+- resource: https://en.wikipedia.org/wiki/GPT-4
+  title: 'Wikipedia: GPT-4 [3]'
+- resource: https://openai.com/index/introducing-gpt-6-3-astra/
+  title: OpenAI, Introducing GPT-6.3 Astra, 11 Dec 2026
 ---
 
 # The OpenAI Post Road (Lab to GPT & Frontier Models)
 
-**Road ID**: `via-openai` · **Hierarchy Class**: `trunk` · **Stops**: `18` · [Back to Roads Index](/roads/index.md)
+**Road ID**: `via-openai` · **Hierarchy Class**: `trunk` · **Stops**: `20` · [Back to Roads Index](/roads/index.md)
 
 ## Historical & Architectural Rationale
 
-Pure OpenAI institutional and autoregressive GPT model lineage from OpenAI's December 2015 founding through GPT-1 (2018), GPT-2 (2019), OpenAI LP (2019), GPT-3 (2020), Codex/Copilot (2021), InstructGPT (2022), ChatGPT (2022), GPT-3.5 Turbo API (2023), GPT-4 (2023), GPT-4 Turbo / DevDay (2023), GPT-4o (2024), GPT-4o mini (2024), GPT-4.5 (2025), GPT-5 (2025), GPT-5.1/5.2 (2025), and OpenAI 6 / GPT-6 (2026).
+Pure OpenAI institutional and autoregressive GPT model lineage from OpenAI's December 2015 founding through GPT-1 (2018), GPT-2 (2019), OpenAI LP (2019), GPT-3 (2020), Codex/Copilot (2021), InstructGPT (2022), ChatGPT (2022), GPT-3.5 Turbo API (2023), GPT-4 (2023), GPT-4 Turbo / DevDay (2023), GPT-4o (2024), GPT-4o mini (2024), GPT-4.5 (2025), GPT-5 (2025), GPT-5.1/5.2 (2025), GPT-6 Astra (Sep 2026), GPT-6.2 Astra & Sol (Nov 2026), and GPT-6.3 Astra (Dec 2026).
 
 ## 3-Test Knowledge Graph Audit
 
 - **Lawyer Test**: 100% single-organization OpenAI lineage; unbundles Claude 1 from `gpt4-2023` and eliminates the false nearest-neighbor spur from `gpt4o-2024` to Google DeepMind's `nobel-2024`.
-- **Reddit Test**: Contains exclusively OpenAI flagship models and platform releases in exact release order (`gpt4o -> gpt4o-mini -> gpt45 -> gpt5 -> gpt51-52 -> openai-6`).
+- **Reddit Test**: Contains exclusively OpenAI flagship models and platform releases in exact release order (`gpt4o -> gpt4o-mini -> gpt45 -> gpt5 -> gpt51-52 -> openai-6 -> gpt62-astra-sol -> gpt63-astra`).
 - **Individuals Involved Test**: OpenAI researchers and external laureates (Hassabis, Jumper, Hinton) are never falsely cross-linked across competing labs.
 
 ## Ordered Milestone Stops (West → East)
@@ -57,7 +61,9 @@ Pure OpenAI institutional and autoregressive GPT model lineage from OpenAI's Dec
 | 15 | `2025.16` | [GPT-4.5 Orion](/milestones/gpt45-2025.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | OpenAI previews GPT-4.5 Orion (27 Feb 2025): its final giant non-chain-of-thought model |
 | 16 | `2025.6` | [GPT-5](/milestones/gpt5-2025.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | GPT-5 (7 Aug 2025) unifies GPT-4o and o3-series reasoning behind one adaptive router |
 | 17 | `2025.92` | [GPT-5.1 · 5.2](/milestones/gpt51-52-2025.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | OpenAI shifts to rapid point releases: GPT-5.1 (12 Nov) and GPT-5.2 (11 Dec 2025) |
-| 18 | `2026.54` | [OpenAI 6 (GPT-6)](/milestones/openai-6-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | OpenAI launches OpenAI 6 (Jul 2026), unifying world modeling with multi-agent deliberation |
+| 18 | `2026.67` | [OpenAI GPT-6 (Astra)](/milestones/openai-6-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | OpenAI previews GPT-6 Astra (3 Sep 2026); broader GPT-6 family rolls out Sep–Oct |
+| 19 | `2026.88` | [GPT-6.2 Astra · Sol](/milestones/gpt62-astra-sol-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | OpenAI introduces GPT-6.2 Astra and Sol (17 Nov 2026) advancing reasoning and coding |
+| 20 | `2026.95` | [GPT-6.3 Astra](/milestones/gpt63-astra-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | OpenAI releases GPT-6.3 Astra (11 Dec 2026) for complex reasoning and software tasks |
 
 ## Directed Road Segments
 
@@ -77,4 +83,6 @@ Pure OpenAI institutional and autoregressive GPT model lineage from OpenAI's Dec
 - [GPT-4o mini](/milestones/gpt4o-mini-2024.md) (`2024.55`) → [GPT-4.5 Orion](/milestones/gpt45-2025.md) (`2025.16`)
 - [GPT-4.5 Orion](/milestones/gpt45-2025.md) (`2025.16`) → [GPT-5](/milestones/gpt5-2025.md) (`2025.6`)
 - [GPT-5](/milestones/gpt5-2025.md) (`2025.6`) → [GPT-5.1 · 5.2](/milestones/gpt51-52-2025.md) (`2025.92`)
-- [GPT-5.1 · 5.2](/milestones/gpt51-52-2025.md) (`2025.92`) → [OpenAI 6 (GPT-6)](/milestones/openai-6-2026.md) (`2026.54`)
+- [GPT-5.1 · 5.2](/milestones/gpt51-52-2025.md) (`2025.92`) → [OpenAI GPT-6 (Astra)](/milestones/openai-6-2026.md) (`2026.67`)
+- [OpenAI GPT-6 (Astra)](/milestones/openai-6-2026.md) (`2026.67`) → [GPT-6.2 Astra · Sol](/milestones/gpt62-astra-sol-2026.md) (`2026.88`)
+- [GPT-6.2 Astra · Sol](/milestones/gpt62-astra-sol-2026.md) (`2026.88`) → [GPT-6.3 Astra](/milestones/gpt63-astra-2026.md) (`2026.95`)

@@ -9,11 +9,11 @@ time_range:
 - 2016
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://jmlr.org/papers/v12/collobert11a.html
   title: Collobert et al., JMLR 2011 [87]

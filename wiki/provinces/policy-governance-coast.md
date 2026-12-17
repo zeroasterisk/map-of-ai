@@ -6,14 +6,14 @@ province_id: policy-governance-coast
 continent_id: generative-coast
 time_range:
 - 2023
-- 2025
+- 2026
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://www.nist.gov/itl/ai-risk-management-framework
   title: NIST AI Risk Management Framework 1.0, Jan 2023 [42]
@@ -25,7 +25,7 @@ sources:
 
 # The Policy Coast
 
-**Province ID**: `policy-governance-coast` · **Continent**: `generative-coast` · **Active Era**: `2023–2025` · [Back to Provinces Index](/provinces/index.md)
+**Province ID**: `policy-governance-coast` · **Continent**: `generative-coast` · **Active Era**: `2023–2026` · [Back to Provinces Index](/provinces/index.md)
 
 
 
@@ -50,3 +50,4 @@ sources:
 - `2025.06` — [EO 14179](/milestones/eo14179-2025.md): EO 14179 (23 Jan 2025) rescinds 14110: US policy pivots from safety to build-out
 - `2025.11` — [Paris Action Summit](/milestones/paris-summit-2025.md): Heads of state convene at Paris AI Action Summit (10–11 Feb 2025)
 - `2025.74` — [California SB 53 Act](/milestones/california-sb53-2025.md): California enacts SB 53 (Sep 2025): transparency and whistleblower protections for frontier AI
+- `2026.59` — [EU AI Act (Art. 50)](/milestones/eu-ai-act-2026.md): EU AI Act transparency and general application rules take effect (2 Aug 2026)

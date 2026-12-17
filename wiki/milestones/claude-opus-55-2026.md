@@ -1,28 +1,28 @@
 ---
 type: AI Milestone
 title: Claude Opus 5.5
-description: Anthropic releases Claude Opus 5.5 (Aug 2026) for autonomous multi-repo software engineering
+description: Anthropic releases Claude Opus 5.5 (22 Sep 2026) for autonomous multi-repo software engineering
 milestone_id: claude-opus-55-2026
-milestone_year: 2026.64
+milestone_year: 2026.73
 lod: 3
 province_id: closed-frontier-labs
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
-- resource: https://www.anthropic.com/news
-  title: Anthropic Newsroom, Claude Opus 5.5, Aug 2026 [113]
+- resource: https://www.anthropic.com/claude-opus-5-5
+  title: Anthropic, Claude Opus 5.5, 22 Sep 2026
 ---
 
-# Claude Opus 5.5 (2026.64)
+# Claude Opus 5.5 (2026.73)
 
-**Milestone ID**: `claude-opus-55-2026` · **Year**: `2026.64` · **Altitude LOD**: `3` · **Province**: [The Closed Frontier](/provinces/closed-frontier-labs.md) · [Back to Milestones Index](/milestones/index.md)
+**Milestone ID**: `claude-opus-55-2026` · **Year**: `2026.73` · **Altitude LOD**: `3` · **Province**: [The Closed Frontier](/provinces/closed-frontier-labs.md) · [Back to Milestones Index](/milestones/index.md)
 
-> Anthropic releases Claude Opus 5.5 (Aug 2026) for autonomous multi-repo software engineering
+> Anthropic releases Claude Opus 5.5 (22 Sep 2026) for autonomous multi-repo software engineering
 
 ## Lineage Roads Serving This Milestone
 
@@ -30,12 +30,12 @@ sources:
 
 ## Upstream Predecessors (← West)
 
-- ← [Anthropic Fable 5.1](/milestones/anthropic-fable-51-2026.md) (`2026.44`) via [The Scaling Laws, Constitutional AI & Anthropic Claude Ridge Road](/roads/via-anthropic-alignment.md)
+- ← [Fable 5.1 · Mythos 5.1](/milestones/anthropic-fable-51-2026.md) (`2026.67`) via [The Scaling Laws, Constitutional AI & Anthropic Claude Ridge Road](/roads/via-anthropic-alignment.md)
 
 ## Downstream Successors (→ East)
 
-- *Eastern frontier terminus (latest milestone on this road).* 
+- → [Fable 5.2 · Mythos 5.2](/milestones/claude-fable-52-2026.md) (`2026.86`) via [The Scaling Laws, Constitutional AI & Anthropic Claude Ridge Road](/roads/via-anthropic-alignment.md)
 
 ## Primary Citations
 
-- [Anthropic Newsroom, Claude Opus 5.5, Aug 2026 [113]](https://www.anthropic.com/news)
+- [Anthropic, Claude Opus 5.5, 22 Sep 2026](https://www.anthropic.com/claude-opus-5-5)

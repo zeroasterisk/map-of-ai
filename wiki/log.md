@@ -1,5 +1,12 @@
 # Knowledge Bundle Operational Log
 
+## [2026-12-17] refresh | December 2026 Catalog Refresh, Citation Fixes & Road Split
+
+- **Actor**: `map-of-ai-compiler/1.1` (verified by `human:zeroasterisk`)
+- **Scope**: Added `22` primary-sourced 2026 milestones across `generative-coast` (bringing province milestones to `497` across `47` provinces), corrected dates and canonical URLs for 4 Sep–Oct 2026 frontier releases (`anthropic-fable-51-2026`, `openai-6-2026`, `claude-opus-55-2026`, `gemini4-argon-2026`), and fixed the broken `agent-plugins-2026` specification link (`github.com/agentplugins/agent-plugins-spec`).
+- **Lineage Changes**: Split `kimi-k2-2025` off `branch-deepseek-moe` onto its own single-lab `spur-moonshot-kimi`, added `spur-meta-muse` and `spur-anthropic-formal-math`, and wired all `22` new milestones onto audited roads (`82` total roads: `10` trunks, `14` branches, `58` spurs; `514` unique directed edges; `100%` milestone coverage; `0` chronological reversals; `0` vertical spur slashes).
+- **Compiler Fixes**: Replaced stale hardcoded road/milestone counts (`76`/`52`/`475`) with dynamic counts, removed the hardcoded `Ten` comment assumption in the `atlas.html` injector, and added `--strict-coords` bootstrap support for unplaced new milestones prior to tile rebuilds.
+
 ## [2026-10-08] audit | Full 3-Test Road Knowledge Graph Audit & OKF v0.2 Reconstruction
 
 - **Actor**: `gemini-4-argon/1.0` (verified by `human:zeroasterisk`)

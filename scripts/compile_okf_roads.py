@@ -13,6 +13,7 @@ Every road and directed edge `(upstream -> downstream)` is audited against three
      node object to how their work is connected?
 """
 
+import argparse
 import json
 import math
 import re
@@ -26,12 +27,12 @@ LABELS_PATH = ROOT / "site" / "labels.json"
 ATLAS_HTML_PATH = ROOT / "site" / "atlas.html"
 WIKI_DIR = ROOT / "wiki"
 
-TIMESTAMP = "2026-10-08T20:15:00Z"
-GENERATOR = "gemini-4-argon/1.0"
+TIMESTAMP = "2026-12-17T18:00:00Z"
+GENERATOR = "map-of-ai-compiler/1.1"
 VERIFIER = "human:zeroasterisk"
 
 # ==============================================================================
-# AUTHORITATIVE CURATED LINEAGE ROADS (10 Trunks, 14 Branches, 52 Spurs)
+# AUTHORITATIVE CURATED LINEAGE ROADS (Trunks, Branches, and Spurs)
 # ==============================================================================
 
 ROADS = [
@@ -83,15 +84,16 @@ ROADS = [
         "id": "via-openai",
         "name": "The OpenAI Post Road (Lab to GPT & Frontier Models)",
         "road_tier": "trunk",
-        "rationale": "Pure OpenAI institutional and autoregressive GPT model lineage from OpenAI's December 2015 founding through GPT-1 (2018), GPT-2 (2019), OpenAI LP (2019), GPT-3 (2020), Codex/Copilot (2021), InstructGPT (2022), ChatGPT (2022), GPT-3.5 Turbo API (2023), GPT-4 (2023), GPT-4 Turbo / DevDay (2023), GPT-4o (2024), GPT-4o mini (2024), GPT-4.5 (2025), GPT-5 (2025), GPT-5.1/5.2 (2025), and OpenAI 6 / GPT-6 (2026).",
+        "rationale": "Pure OpenAI institutional and autoregressive GPT model lineage from OpenAI's December 2015 founding through GPT-1 (2018), GPT-2 (2019), OpenAI LP (2019), GPT-3 (2020), Codex/Copilot (2021), InstructGPT (2022), ChatGPT (2022), GPT-3.5 Turbo API (2023), GPT-4 (2023), GPT-4 Turbo / DevDay (2023), GPT-4o (2024), GPT-4o mini (2024), GPT-4.5 (2025), GPT-5 (2025), GPT-5.1/5.2 (2025), GPT-6 Astra (Sep 2026), GPT-6.2 Astra & Sol (Nov 2026), and GPT-6.3 Astra (Dec 2026).",
         "lawyer_audit": "100% single-organization OpenAI lineage; unbundles Claude 1 from `gpt4-2023` and eliminates the false nearest-neighbor spur from `gpt4o-2024` to Google DeepMind's `nobel-2024`.",
-        "reddit_audit": "Contains exclusively OpenAI flagship models and platform releases in exact release order (`gpt4o -> gpt4o-mini -> gpt45 -> gpt5 -> gpt51-52 -> openai-6`).",
+        "reddit_audit": "Contains exclusively OpenAI flagship models and platform releases in exact release order (`gpt4o -> gpt4o-mini -> gpt45 -> gpt5 -> gpt51-52 -> openai-6 -> gpt62-astra-sol -> gpt63-astra`).",
         "individuals_audit": "OpenAI researchers and external laureates (Hassabis, Jumper, Hinton) are never falsely cross-linked across competing labs.",
         "stops": [
             "openai-2015", "gpt1-2018", "gpt2-2019", "openai-lp-2019", "gpt2-full-2019",
             "gpt3-2020", "copilot-codex-2021", "instructgpt-2022", "chatgpt-2022",
             "gpt35-turbo-api-2023", "gpt4-2023", "devday-2023", "gpt4o-2024",
-            "gpt4o-mini-2024", "gpt45-2025", "gpt5-2025", "gpt51-52-2025", "openai-6-2026"
+            "gpt4o-mini-2024", "gpt45-2025", "gpt5-2025", "gpt51-52-2025",
+            "openai-6-2026", "gpt62-astra-sol-2026", "gpt63-astra-2026"
         ]
     },
     {
@@ -112,9 +114,9 @@ ROADS = [
         "id": "via-transformer-gemini",
         "name": "The Attention, Transformer & Google Gemini High Road",
         "road_tier": "trunk",
-        "rationale": "Pure Google Brain / Google Research / Google DeepMind sequence-to-sequence, Transformer, MoE, and Gemini flagship lineage: word2vec (2013), seq2seq (2014), GNMT (2016), Sparsely-Gated MoE (2017), Attention Is All You Need (2017), BERT (2018), T5 (2019), GShard (2020), Switch Transformer (2021), LaMDA (2021), Google FLAN (2021), PaLM (2022), Minerva (2022), PaLM 2 (2023), Gemini 1.0 (2023), Gemini 1.5 Pro (2024), Gemini 2.0 Flash (2024), Gemini 2.5 Pro (2025), Gemini 3.0 (2025), Gemini 3.1 Pro (2026), and Gemini 4 Argon (2026).",
+        "rationale": "Pure Google Brain / Google Research / Google DeepMind sequence-to-sequence, Transformer, MoE, and Gemini flagship lineage: word2vec (2013), seq2seq (2014), GNMT (2016), Sparsely-Gated MoE (2017), Attention Is All You Need (2017), BERT (2018), T5 (2019), GShard (2020), Switch Transformer (2021), LaMDA (2021), Google FLAN (2021), PaLM (2022), Minerva (2022), PaLM 2 (2023), Gemini 1.0 (2023), Gemini 1.5 Pro (2024), Gemini 2.0 Flash (2024), Gemini 2.5 Pro (2025), Gemini 3.0 (2025), Gemini 3.1 Pro (2026), and Gemini 4 Argon, Carbon, Hydrogen, and Neon (Oct–Nov 2026).",
         "lawyer_audit": "100% Google / Google DeepMind architectural and flagship model lineage; unbundles `flan-t0-2021` to `Google FLAN` and removes all nearest-neighbor links from `gpt4o-mini` or `grok4` into Gemini.",
-        "reddit_audit": "Shows the complete internal evolution from Google Brain's `word2vec -> seq2seq -> Transformer -> BERT -> T5 -> Switch -> PaLM` directly into `Gemini 1.0 -> 1.5 -> 2.0 -> 2.5 -> 3.0 -> 3.1 -> 4 Argon`.",
+        "reddit_audit": "Shows the complete internal evolution from Google Brain's `word2vec -> seq2seq -> Transformer -> BERT -> T5 -> Switch -> PaLM` directly into `Gemini 1.0 -> 1.5 -> 2.0 -> 2.5 -> 3.0 -> 3.1 -> 4 Argon -> Carbon -> Hydrogen -> Neon`.",
         "individuals_audit": "Credits Google Brain and Google DeepMind researchers continuously without interleaving competitor models.",
         "stops": [
             "word2vec-2013", "seq2seq-2014", "gnmt-2016", "sparse-moe-2017",
@@ -122,7 +124,8 @@ ROADS = [
             "switch-transformer-2021", "lamda-2021", "flan-t0-2021", "palm-2022",
             "minerva-2022", "palm2-2023", "gemini-2023", "gemini15-2024",
             "gemini20-flash-2024", "gemini25-2025", "gemini3-2025",
-            "gemini31-pro-2026", "gemini4-argon-2026"
+            "gemini31-pro-2026", "gemini4-argon-2026", "gemini4-carbon-2026",
+            "gemini4-hydrogen-2026", "gemini4-neon-2026"
         ]
     },
     {
@@ -159,31 +162,33 @@ ROADS = [
         "id": "via-anthropic-alignment",
         "name": "The Scaling Laws, Constitutional AI & Anthropic Claude Ridge Road",
         "road_tier": "trunk",
-        "rationale": "Traces Dario Amodei, Jared Kaplan, and the Anthropic founding team's work on neural scaling laws (Jan 2020) directly to the founding of Anthropic (Jan 2021), Constitutional AI (2022), Claude 2 (2023), Responsible Scaling Policy (2023), Claude 2.1 (2023), Claude 3 (2024), Claude 3.5 Sonnet (2024), Computer Use (2024), Claude 3.7 Sonnet (2025), Claude 4 (2025), Sonnet/Opus 4.5 (2025), Claude Opus 4.6 (2026), Anthropic Fable 5.1 (2026), and Claude Opus 5.5 (2026).",
+        "rationale": "Traces Dario Amodei, Jared Kaplan, and the Anthropic founding team's work on neural scaling laws (Jan 2020) directly to the founding of Anthropic (Jan 2021), Constitutional AI (2022), Claude 2 (2023), Responsible Scaling Policy (2023), Claude 2.1 (2023), Claude 3 (2024), Claude 3.5 Sonnet (2024), Computer Use (2024), Claude 3.7 Sonnet (2025), Claude 4 (2025), Sonnet/Opus 4.5 (2025), Claude Opus 4.6 (2026), Fable 5.1 & Mythos 5.1 (Sep 2026), Claude Opus 5.5 (Sep 2026), Fable 5.2 & Mythos 5.2 (Nov 2026), and Anthropic's Nasdaq IPO (Nov 2026).",
         "lawyer_audit": "Removes OpenAI's `human-preferences-2017` and `instructgpt-2022` from the Anthropic trunk and eliminates the false nearest-neighbor spur `gebru-exit-2020 -> anthropic-2021`.",
         "reddit_audit": "Removes xAI Grok (`grok-2023 -> claude21-2023`, `claude35-2024 -> grok2-2024`) and Geoffrey Hinton (`constitutional-ai-2022 -> hinton-leaves-2023`) from Anthropic's model line.",
-        "individuals_audit": "Dario and Daniela Amodei, Jared Kaplan, and Chris Olah's work at Anthropic is traced cleanly from Scaling Laws (2020) and Anthropic's founding (2021) through the Claude family.",
+        "individuals_audit": "Dario and Daniela Amodei, Jared Kaplan, and Chris Olah's work at Anthropic is traced cleanly from Scaling Laws (2020) and Anthropic's founding (2021) through the Claude family and public listing.",
         "stops": [
             "scaling-laws-2020", "anthropic-2021", "constitutional-ai-2022",
             "claude2-2023", "rsp-2023", "claude21-2023", "claude3-2024",
             "claude35-2024", "computer-use-2024", "claude37-sonnet-2025",
             "claude4-2025", "anthropic-late-2025", "claude-opus-46-2026",
-            "anthropic-fable-51-2026", "claude-opus-55-2026"
+            "anthropic-fable-51-2026", "claude-opus-55-2026",
+            "claude-fable-52-2026", "anthropic-ipo-2026"
         ]
     },
     {
         "id": "via-agents-protocols",
         "name": "The Open Agentic Tooling, Protocols & AAIF Coast Road",
         "road_tier": "trunk",
-        "rationale": "Traces open agentic orchestration frameworks and open interoperability standards: LangChain & ReAct (2022), Toolformer (2023), Function Calling (2023), Model Context Protocol (MCP, 2024), Agent2Agent (A2A, 2025), Agent Payment Protocol (AP2, 2025), Agent-to-UI (A2UI, 2025), Linux Foundation Agentic AI Foundation (AAIF, 2025), Agent Skills (SKILL.md, 2025), Universal Commerce Protocol (UCP, 2026), Agent Plugins (2026), AX + Agent Substrate (2026), and Agentic Resource Discovery (ARD, 2026).",
-        "lawyer_audit": "Separates vendor-neutral open protocols (MCP, A2A, AP2, A2UI, AAIF, SKILL.md, UCP, Agent Plugins, AX, ARD) from proprietary commercial coding agents (Claude Code, Claude Cowork, OpenAI Operator, Devin), which now ride vendor-specific spurs.",
+        "rationale": "Traces open agentic orchestration frameworks and open interoperability standards: LangChain & ReAct (2022), Toolformer (2023), Function Calling (2023), Model Context Protocol (MCP, 2024), Agent2Agent (A2A, 2025), Agent Payment Protocol (AP2, 2025), Agent-to-UI (A2UI, 2025), Linux Foundation Agentic AI Foundation (AAIF, 2025), Agent Skills (SKILL.md, 2025), MCP Apps (Jan 2026), Universal Commerce Protocol (UCP, 2026), Agent Plugins (2026), AX + Agent Substrate (2026), Agentic Resource Discovery (ARD, 2026), Agent Compute Engine (Oct 2026), and A2UI 1.0 (Nov 2026).",
+        "lawyer_audit": "Separates vendor-neutral open protocols (MCP, A2A, AP2, A2UI, AAIF, SKILL.md, MCP Apps, UCP, Agent Plugins, AX, ARD) from proprietary commercial coding agents (Claude Code, Claude Cowork, OpenAI Operator, Devin), which now ride vendor-specific spurs.",
         "reddit_audit": "Does not chain Google's `adk-gemini-cli-2025` directly into Anthropic's `claude-code-2025` or `cowork-2026`.",
         "individuals_audit": "Protocol authors across Anthropic, Google, and the Linux Foundation AAIF are connected along the open specification spine.",
         "stops": [
             "langchain-react-2022", "toolformer-2023", "function-calling-2023",
             "mcp-2024", "a2a-protocol-2025", "ap2-protocol-2025", "a2ui-protocol-2025",
-            "aaif-founded-2025", "agent-skills-2025", "ucp-protocol-2026",
-            "agent-plugins-2026", "ax-substrate-2026", "ard-protocol-2026"
+            "aaif-founded-2025", "agent-skills-2025", "mcp-apps-2026", "ucp-protocol-2026",
+            "agent-plugins-2026", "ax-substrate-2026", "ard-protocol-2026",
+            "agent-compute-engine-2026", "a2ui-10-2026"
         ]
     },
     {
@@ -278,27 +283,28 @@ ROADS = [
         "id": "branch-deepseek-moe",
         "name": "The DeepSeek MoE, GRPO & R1 Reasoning Road",
         "road_tier": "branch",
-        "rationale": "Traces DeepSeek's sparse Mixture-of-Experts and Group Relative Policy Optimization (GRPO) reasoning lineage from foundational Sparsely-Gated MoE (2017) through DeepSeekMath & GRPO (Feb 2024), DeepSeek-V2 MLA/MoE (May 2024), DeepSeek-V3 (Dec 2024), to DeepSeek-R1 (Jan 2025) and Moonshot Kimi K2 (Jul 2025).",
-        "lawyer_audit": "Eliminates the false nearest-neighbor spur `grpo-2024 -> imo-silver-2024` (which linked DeepSeek's GRPO to Google DeepMind's AlphaProof/AlphaGeometry 2) and separates DeepSeek from Meta Llama and Google Gemma.",
-        "reddit_audit": "Connects `grpo-2024` (introduced in DeepSeekMath, Feb 2024) directly to `deepseek-v2-2024 -> deepseek-v3-2024 -> deepseek-r1-2025 -> kimi-k2-2025`, the exact architecture and RL pipeline of DeepSeek-R1.",
-        "individuals_audit": "Zhihong Shao, Daya Guo, Liang Wenfeng, and the DeepSeek / Moonshot teams are credited accurately along their own MoE + GRPO lineage.",
+        "rationale": "Traces DeepSeek's sparse Mixture-of-Experts and Group Relative Policy Optimization (GRPO) reasoning lineage from foundational Sparsely-Gated MoE (2017) through DeepSeekMath & GRPO (Feb 2024), DeepSeek-V2 MLA/MoE (May 2024), DeepSeek-V3 (Dec 2024), DeepSeek-R1 (Jan 2025), and DeepSeek-V4.1-Flash (Oct–Dec 2026).",
+        "lawyer_audit": "Eliminates the false nearest-neighbor spur `grpo-2024 -> imo-silver-2024` and separates Moonshot Kimi onto its own `spur-moonshot-kimi` road so DeepSeek's lineage stays strictly single-lab.",
+        "reddit_audit": "Connects `grpo-2024` directly to `deepseek-v2-2024 -> deepseek-v3-2024 -> deepseek-r1-2025 -> deepseek-v41-flash-2026`, the exact DeepSeek MoE + GRPO progression.",
+        "individuals_audit": "Zhihong Shao, Daya Guo, Liang Wenfeng, and the DeepSeek team are credited accurately without interleaving Moonshot AI.",
         "stops": [
             "sparse-moe-2017", "grpo-2024", "deepseek-v2-2024",
-            "deepseek-v3-2024", "deepseek-r1-2025", "kimi-k2-2025"
+            "deepseek-v3-2024", "deepseek-r1-2025", "deepseek-v41-flash-2026"
         ]
     },
     {
         "id": "branch-anthropic-interp",
         "name": "The Anthropic Mechanistic Interpretability & Safety Road",
         "road_tier": "branch",
-        "rationale": "Pure Anthropic safety and mechanistic interpretability lineage: Anthropic founded (2021), Constitutional AI (2022), Responsible Scaling Policy (2023), Sleeper Agents (Jan 2024), Scaling Monosemanticity (May 2024), Golden Gate Claude (May 2024), and Attribution Graphs / Circuit Tracing (Mar 2025).",
-        "lawyer_audit": "100% Anthropic safety & interpretability publications.",
-        "reddit_audit": "Traces Chris Olah, Evan Hubinger, Adly Templeton, and Jack Lindsey's sparse autoencoder and circuit tracing sequence without mixing external labs.",
-        "individuals_audit": "Anthropic's Interpretability and Alignment Science teams are connected directly across their published papers.",
+        "rationale": "Pure Anthropic safety and mechanistic interpretability lineage: Anthropic founded (2021), Constitutional AI (2022), Responsible Scaling Policy (2023), Sleeper Agents (Jan 2024), Scaling Monosemanticity (May 2024), Golden Gate Claude (May 2024), Attribution Graphs / Circuit Tracing (Mar 2025), RSP v3.0 (Feb 2026), and Project Glasswing (Apr 2026).",
+        "lawyer_audit": "100% Anthropic safety & interpretability publications and initiatives.",
+        "reddit_audit": "Traces Chris Olah, Evan Hubinger, Adly Templeton, and Jack Lindsey's sparse autoencoder and circuit tracing sequence alongside Anthropic's RSP v3.0 and Project Glasswing.",
+        "individuals_audit": "Anthropic's Interpretability and Alignment Science teams are connected directly across their published papers and safety programs.",
         "stops": [
             "anthropic-2021", "constitutional-ai-2022", "rsp-2023",
             "sleeper-agents-2024", "scaling-monosemanticity-2024",
-            "golden-gate-claude-2024", "circuit-tracing-2025"
+            "golden-gate-claude-2024", "circuit-tracing-2025",
+            "rsp-v3-2026", "project-glasswing-2026"
         ]
     },
     {
@@ -318,13 +324,14 @@ ROADS = [
         "id": "branch-google-media",
         "name": "The Google Vision Transformer, Imagen, Veo & Genie World-Model Road",
         "road_tier": "branch",
-        "rationale": "Pure Google / Google DeepMind visual, audio, video, and interactive world-model lineage: T5 (2019), Vision Transformer (ViT, 2020), Google Imagen (2022), DreamFusion 3D (2022), Imagen 3 (2024), NotebookLM Audio Overviews (2024), Veo 3 (2025), and Genie 3 (2025).",
+        "rationale": "Pure Google / Google DeepMind visual, audio, video, and interactive world-model lineage: T5 (2019), Vision Transformer (ViT, 2020), Google Imagen (2022), DreamFusion 3D (2022), Imagen 3 (2024), NotebookLM Audio Overviews (2024), Veo 3 (2025), Genie 3 (2025), Genie 4 (Oct 2026), and Nano Banana 3 (Dec 2026).",
         "lawyer_audit": "100% Google Research / Google DeepMind generative media and world-model lineage; never routes through OpenAI Sora or Stability AI.",
-        "reddit_audit": "Shows how T5 text encoders and ViT backbones directly powered Google Imagen (`imagen-2022` uses frozen T5-XXL), DreamFusion, Imagen 3, Veo 3, and Genie 3.",
-        "individuals_audit": "Alexey Dosovitskiy, Chitwan Saharia, Ben Poole, and the Google DeepMind Veo/Genie teams have a dedicated Google media road.",
+        "reddit_audit": "Shows how T5 text encoders and ViT backbones directly powered Google Imagen (`imagen-2022` uses frozen T5-XXL), DreamFusion, Imagen 3, Veo 3, Genie 3 & 4, and Nano Banana 3.",
+        "individuals_audit": "Alexey Dosovitskiy, Chitwan Saharia, Ben Poole, and the Google DeepMind Veo/Genie/image teams have a dedicated Google media road.",
         "stops": [
             "t5-2019", "vit-2020", "imagen-2022", "dreamfusion-2022",
-            "imagen3-2024", "notebooklm-audio-2024", "veo3-2025", "genie3-2025"
+            "imagen3-2024", "notebooklm-audio-2024", "veo3-2025", "genie3-2025",
+            "genie4-2026", "nano-banana-3-2026"
         ]
     },
     {
@@ -372,15 +379,16 @@ ROADS = [
         "id": "branch-policy-governance",
         "name": "The International AI Governance, Safety Institutes & Legislation Post Road",
         "road_tier": "branch",
-        "rationale": "Traces public AI policy, government safety summits, and statutory regulation from the 2016 Obama White House AI report through NIST AI RMF 1.0 (Jan 2023), US Executive Order 14110 (Oct 2023), UK Bletchley Declaration (Nov 2023), US AI Safety Institute (Feb 2024), EU AI Act (Mar 2024), Seoul AI Safety Summit (May 2024), Executive Order 14179 (Jan 2025), Paris AI Action Summit (Feb 2025), and California SB 53 (Sep 2025).",
-        "lawyer_audit": "Separates government regulation and executive orders (`eu-ai-act-2024`, `eo14179-2025`, `california-sb53-2025`) from private copyright lawsuits (`nyt-openai-2023`, `riaa-suno-2024`) and keeps northern policy summits separate from southern semiconductor export controls (`spur-chip-export-controls`).",
+        "rationale": "Traces public AI policy, government safety summits, and statutory regulation from the 2016 Obama White House AI report through NIST AI RMF 1.0 (Jan 2023), US Executive Order 14110 (Oct 2023), UK Bletchley Declaration (Nov 2023), US AI Safety Institute (Feb 2024), EU AI Act passage (Mar 2024), Seoul AI Safety Summit (May 2024), Executive Order 14179 (Jan 2025), Paris AI Action Summit (Feb 2025), California SB 53 (Sep 2025), and EU AI Act Art. 50 general application (Aug 2026).",
+        "lawyer_audit": "Separates government regulation and executive orders (`eu-ai-act-2024`, `eo14179-2025`, `california-sb53-2025`, `eu-ai-act-2026`) from private copyright lawsuits (`nyt-openai-2023`, `riaa-suno-2024`) and keeps northern policy summits separate from southern semiconductor export controls (`spur-chip-export-controls`).",
         "reddit_audit": "Fixes the old nearest-neighbor spurs that linked `nyt-openai-2023 -> eu-ai-act-2024 -> riaa-suno-2024` and eliminates vertical jumps across the map.",
         "individuals_audit": "Policy makers, NIST/AISI leaders, and legislative bodies are connected along a coherent public-governance timeline.",
         "stops": [
             "white-house-2016", "nist-ai-rmf-2023",
             "eo14110-2023", "bletchley-2023", "us-aisi-founded-2024",
             "eu-ai-act-2024", "seoul-safety-summit-2024",
-            "eo14179-2025", "paris-summit-2025", "california-sb53-2025"
+            "eo14179-2025", "paris-summit-2025", "california-sb53-2025",
+            "eu-ai-act-2026"
         ]
     },
 
@@ -419,11 +427,11 @@ ROADS = [
         "id": "spur-google-agents",
         "name": "The Google ADK, Gemini CLI & A2UI Agent Spur",
         "road_tier": "spur",
-        "rationale": "Traces Google's agentic developer platform from Gemini 2.0 Flash (Dec 2024) to the Agent2Agent (A2A) protocol and Agent Development Kit (ADK) at Cloud Next (Apr 2025), Gemini CLI (Jun 2025), and A2UI generative UI protocol (Oct 2025).",
+        "rationale": "Traces Google's agentic developer platform from Gemini 2.0 Flash (Dec 2024) to the Agent2Agent (A2A) protocol and Agent Development Kit (ADK) at Cloud Next (Apr 2025), Gemini CLI (Jun 2025), A2UI generative UI protocol (Oct 2025), Agent Compute Engine (Oct 2026), and A2UI 1.0 (Nov 2026).",
         "lawyer_audit": "100% Google Cloud / Google DeepMind agentic platform lineage.",
-        "reddit_audit": "Connects `gemini20-flash -> a2a-protocol -> adk-gemini-cli -> a2ui-protocol` without crossing into Anthropic's Claude Code.",
+        "reddit_audit": "Connects `gemini20-flash -> a2a-protocol -> adk-gemini-cli -> a2ui-protocol -> agent-compute-engine -> a2ui-10` without crossing into Anthropic's Claude Code.",
         "individuals_audit": "Google Cloud and Gemini CLI/ADK engineers are connected exclusively to Google's agentic stack.",
-        "stops": ["gemini20-flash-2024", "a2a-protocol-2025", "adk-gemini-cli-2025", "a2ui-protocol-2025"]
+        "stops": ["gemini20-flash-2024", "a2a-protocol-2025", "adk-gemini-cli-2025", "a2ui-protocol-2025", "agent-compute-engine-2026", "a2ui-10-2026"]
     },
     {
         "id": "spur-google-robotics",
@@ -564,13 +572,13 @@ ROADS = [
         "id": "spur-china-sovereign-ai",
         "name": "The Chinese AI Ecosystem, Sovereign Scale & Qwen Spur",
         "road_tier": "spur",
-        "rationale": "Traces China's industrial and open-weights AI progression from Andrew Ng's Baidu Research lab (2014), Deep Speech (2014), and SenseTime's ILSVRC victories (2016) to China's State Council Next Generation AI Development Plan (2017), Huawei PanGu-Alpha (Apr 2021), BAAI Wu Dao 2.0 (Jun 2021), Baidu ERNIE 3.0 (Jul 2021), and Alibaba Cloud's Qwen 2.5 (Sep 2024) and Qwen 3 (Apr 2025).",
+        "rationale": "Traces China's industrial and open-weights AI progression from Andrew Ng's Baidu Research lab (2014), Deep Speech (2014), and SenseTime's ILSVRC victories (2016) to China's State Council Next Generation AI Development Plan (2017), Huawei PanGu-Alpha (Apr 2021), BAAI Wu Dao 2.0 (Jun 2021), Baidu ERNIE 3.0 (Jul 2021), and Alibaba Cloud's Qwen 2.5 (Sep 2024), Qwen 3 (Apr 2025), and Qwen4 (Nov–Dec 2026).",
         "lawyer_audit": "Eliminates the time-reversing nearest-neighbor loop (`pangu-alpha-2021 -> wu-dao-2021 -> ernie3-2021`) and separates Alibaba's Qwen line from US/European labs.",
-        "reddit_audit": "Connects `Baidu Research -> SenseTime -> 2017 Next-Gen AI Plan -> PanGu-Alpha -> Wu Dao 2.0 -> ERNIE 3.0 -> Qwen 2.5 -> Qwen 3` in strict chronological order.",
+        "reddit_audit": "Connects `Baidu Research -> SenseTime -> 2017 Next-Gen AI Plan -> PanGu-Alpha -> Wu Dao 2.0 -> ERNIE 3.0 -> Qwen 2.5 -> Qwen 3 -> Qwen4` in strict chronological order.",
         "individuals_audit": "Baidu, SenseTime, Huawei, BAAI, and Alibaba Qwen researchers are connected along their actual domestic ecosystem evolution.",
         "stops": [
             "baidu-ng-2014", "deep-speech-2014", "sensetime-ilsvrc-2016", "china-plan-2017",
-            "pangu-alpha-2021", "wu-dao-2021", "ernie3-2021", "qwen25-2024", "qwen3-2025"
+            "pangu-alpha-2021", "wu-dao-2021", "ernie3-2021", "qwen25-2024", "qwen3-2025", "qwen4-2026"
         ]
     },
     {
@@ -948,13 +956,13 @@ ROADS = [
     },
     {
         "id": "spur-mistral-open",
-        "name": "The Mistral 7B & Mixtral European Open-Weights Spur",
+        "name": "The Mistral 7B, Mixtral & Mistral Large 4 European Open-Weights Spur",
         "road_tier": "spur",
-        "rationale": "Traces Mistral AI's open-weights releases founded by former Meta LLaMA and Google DeepMind researchers: branching from LLaMA (Feb 2023) to Mistral 7B (Sep 2023) and Mixtral 8x7B Sparse MoE (Dec 2023).",
-        "lawyer_audit": "Separates Mistral AI's Apache-2.0 open-weights models (`mistral7b-2023`, `mixtral-2023`) from Meta Llama, Google Gemma, and DeepSeek.",
-        "reddit_audit": "Reflects the historical fact that Mistral AI's founders (Guillaume Lample and Timothée Lacroix, co-creators of Meta's LLaMA, with Arthur Mensch from DeepMind) launched Mistral 7B and Mixtral 8x7B in late 2023.",
+        "rationale": "Traces Mistral AI's open-weights releases founded by former Meta LLaMA and Google DeepMind researchers: branching from LLaMA (Feb 2023) to Mistral 7B (Sep 2023), Mixtral 8x7B Sparse MoE (Dec 2023), and Mistral Large 4 1T MoE (Oct 2026).",
+        "lawyer_audit": "Separates Mistral AI's open-weights models (`mistral7b-2023`, `mixtral-2023`, `mistral-large-4-2026`) from Meta Llama, Google Gemma, and DeepSeek.",
+        "reddit_audit": "Reflects the historical fact that Mistral AI's founders launched Mistral 7B and Mixtral 8x7B in late 2023, scaling the sparse MoE line to Mistral Large 4 in 2026.",
         "individuals_audit": "Arthur Mensch, Guillaume Lample, and Timothée Lacroix's Mistral AI lineage is cleanly represented.",
-        "stops": ["llama-leak-2023", "mistral7b-2023", "mixtral-2023"]
+        "stops": ["llama-leak-2023", "mistral7b-2023", "mixtral-2023", "mistral-large-4-2026"]
     },
     {
         "id": "spur-mamba-ssm",
@@ -1000,11 +1008,41 @@ ROADS = [
         "id": "spur-llm-evaluation-benchmarks",
         "name": "The MMLU, BIG-bench & ARC Prize Reasoning Evaluation Spur",
         "road_tier": "spur",
-        "rationale": "Traces frontier reasoning benchmarks from Hendrycks et al.'s MMLU (Sep 2020) and Srivastava et al.'s 204-task BIG-bench (Jun 2022) to Chollet & Knoop's $1 M ARC Prize on ARC-AGI (Jun 2024) and OpenAI's o1/o3 reasoning models evaluated on ARC-AGI (Dec 2024).",
-        "lawyer_audit": "Academic and public evaluation benchmarks (`MMLU -> BIG-bench -> ARC Prize -> o1/o3 preview`).",
-        "reddit_audit": "ARC Prize (June 2024) and the December 2024 o1/o3 ARC-AGI evaluation were the defining reasoning benchmark storyline of 2024.",
+        "rationale": "Traces frontier reasoning benchmarks from Hendrycks et al.'s MMLU (Sep 2020) and Srivastava et al.'s 204-task BIG-bench (Jun 2022) to Chollet & Knoop's $1 M ARC Prize on ARC-AGI (Jun 2024), OpenAI's o1/o3 reasoning models evaluated on ARC-AGI (Dec 2024), and ARC-AGI-3 (Mar 2026).",
+        "lawyer_audit": "Academic and public evaluation benchmarks (`MMLU -> BIG-bench -> ARC Prize -> o1/o3 preview -> ARC-AGI-3`).",
+        "reddit_audit": "ARC Prize (June 2024), o1/o3 ARC-AGI evaluation (Dec 2024), and the interactive ARC-AGI-3 launch (Mar 2026) form the defining fluid-reasoning benchmark progression.",
         "individuals_audit": "Dan Hendrycks, Aarohi Srivastava, and François Chollet's evaluation benchmarks are linked in chronological sequence.",
-        "stops": ["mmlu-2020", "big-bench-2022", "arc-prize-2024", "o1-2024"]
+        "stops": ["mmlu-2020", "big-bench-2022", "arc-prize-2024", "o1-2024", "arc-agi-3-2026"]
+    },
+    {
+        "id": "spur-moonshot-kimi",
+        "name": "The Moonshot AI Kimi Open-Weight MoE Spur",
+        "road_tier": "spur",
+        "rationale": "Traces Moonshot AI's large-scale open-weight Kimi mixture-of-experts line from Kimi K2 (Jul 2025, 1T parameters) to Kimi K3.1 Pro (Oct 2026, 2.8T multimodal parameters).",
+        "lawyer_audit": "100% single-organization Moonshot AI lineage; separated from `branch-deepseek-moe` so DeepSeek and Moonshot AI models are never conflated.",
+        "reddit_audit": "Cleanly pairs Moonshot's `kimi-k2-2025 -> kimi-k31-pro-2026` inside `open-weights-movement` without implying derivation from DeepSeek-R1.",
+        "individuals_audit": "Moonshot AI's Kimi research team is credited independently along its own model releases.",
+        "stops": ["kimi-k2-2025", "kimi-k31-pro-2026"]
+    },
+    {
+        "id": "spur-meta-muse",
+        "name": "The Meta Llama-to-Muse Frontier Spur",
+        "road_tier": "spur",
+        "rationale": "Connects Meta's open-weight Llama 4 release (Apr 2025) to its subsequent Muse Wonder multimodal frontier model family (Oct 2026).",
+        "lawyer_audit": "100% single-organization Meta lineage bridging `open-weights-movement` and `closed-frontier-labs`.",
+        "reddit_audit": "Keeps Meta's proprietary Muse Wonder release attached to Meta's own Llama 4 line rather than competing frontier labs.",
+        "individuals_audit": "Meta's AI research and frontier modeling teams are linked cleanly without cross-lab conflation.",
+        "stops": ["llama4-2025", "meta-muse-wonder-2026"]
+    },
+    {
+        "id": "spur-anthropic-formal-math",
+        "name": "The Anthropic Formal Mathematics in Lean Spur",
+        "road_tier": "spur",
+        "rationale": "Connects Anthropic's Claude Opus 4.6 long-context verification release (Feb 2026) to Anthropic Research's Lean formalization of Fermat's Last Theorem results (Sep 2026).",
+        "lawyer_audit": "100% single-organization Anthropic lineage; avoids conflating Anthropic's Lean formalization work with Google DeepMind's IMO Olympiad spur.",
+        "reddit_audit": "Separates Anthropic's Lean formalization milestone from DeepMind's AlphaProof (`spur-deepmind-math-olympiad`) and OpenAI's o-series reasoning branch.",
+        "individuals_audit": "Anthropic researchers are linked strictly to Anthropic's own model and formal-verification work.",
+        "stops": ["claude-opus-46-2026", "fermat-lean-2026"]
     }
 ]
 
@@ -1142,14 +1180,20 @@ def load_data():
     return entities, provinces, ev_by_id
 
 
-def verify_road_kg(ev_by_id):
+def verify_road_kg(ev_by_id, strict_coords: bool = False):
     errors = []
+    skipped_coords = []
     seen_road_ids = set()
     covered_events = set()
     adj_west = {eid: [] for eid in ev_by_id}
     adj_east = {eid: [] for eid in ev_by_id}
     roads_by_event = {eid: [] for eid in ev_by_id}
     roads_by_province = {}
+
+    if strict_coords:
+        missing = sorted(eid for eid, ev in ev_by_id.items() if ev["x"] == 0.0 and ev["y"] == 0.0)
+        if missing:
+            errors.append(f"Missing labels.json coordinates ({len(missing)}): {missing}")
 
     for r in ROADS:
         rid = r["id"]
@@ -1177,11 +1221,15 @@ def verify_road_kg(ev_by_id):
                     f"Chronological reversal in {rid}: {a} ({ea['year']}) -> {b} ({eb['year']})"
                 )
             if r["road_tier"] == "spur":
-                dy = abs(eb["y"] - ea["y"])
-                if dy > 160.0:
-                    errors.append(
-                        f"Vertical spur slash in {rid}: {a} -> {b} has dy={dy:.1f} (> 160)"
-                    )
+                unplaced = (ea["x"] == 0.0 and ea["y"] == 0.0) or (eb["x"] == 0.0 and eb["y"] == 0.0)
+                if unplaced and not strict_coords:
+                    skipped_coords.append(f"{rid}: {a} -> {b}")
+                else:
+                    dy = abs(eb["y"] - ea["y"])
+                    if dy > 160.0:
+                        errors.append(
+                            f"Vertical spur slash in {rid}: {a} -> {b} has dy={dy:.1f} (> 160)"
+                        )
             adj_east[a].append((b, r))
             adj_west[b].append((a, r))
 
@@ -1189,7 +1237,7 @@ def verify_road_kg(ev_by_id):
     if uncovered:
         errors.append(f"Uncovered milestones ({len(uncovered)}): {sorted(uncovered)}")
 
-    return errors, adj_west, adj_east, roads_by_event, roads_by_province
+    return errors, skipped_coords, adj_west, adj_east, roads_by_event, roads_by_province
 
 
 def yaml_frontmatter(data: dict) -> str:
@@ -1224,22 +1272,22 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
         '---\nokf_version: "0.2"\n---\n\n'
         "# Map of AI — Lineage Roads & Milestones Knowledge Bundle (OKF v0.2)\n\n"
         "This Open Knowledge Format (OKF v0.2) bundle is the authoritative, machine- and human-verifiable "
-        "Knowledge Graph (KG) governing all **76 lineage roads** (`10` Continental Trunks, `14` Cross-Province Branches, "
-        f"and `52` Thematic & Lab Spurs), **{len(provinces)} provinces**, and **{len(ev_by_id)} historical AI milestones** "
+        f"Knowledge Graph (KG) governing all **{len(ROADS)} lineage roads** (`{len(trunks)}` Continental Trunks, `{len(branches)}` Cross-Province Branches, "
+        f"and `{len(spurs)}` Thematic & Lab Spurs), **{len(provinces)} provinces**, and **{len(ev_by_id)} historical AI milestones** "
         "(1666–2026) in *Map of AI — The 2036 Textbook Atlas*.\n\n"
         "Every road and directed edge (`upstream ← West` to `downstream → East`) has been audited against three explicit gates:\n\n"
         "1. **Lawyer Test**: Zero false cross-competitor proprietary IP derivation claims, zero conflated corporate titles "
         "(e.g., `gpt4-2023` is unbundled from Claude 1 and `microsoft-openai-2023` is unbundled from Google Bard), and "
         "strict separation between federal copyright lawsuits and statutory safety legislation.\n"
         "2. **Reddit Test**: Zero nearest-neighbor spatial accidents (such as `gpt4o-2024 -> nobel-2024`), zero multi-lab "
-        "zig-zags across competing open-weights or media models, and `0` chronological reversals across all `475` milestones.\n"
+        f"zig-zags across competing open-weights or media models, and `0` chronological reversals across all `{len(ev_by_id)}` milestones.\n"
         "3. **Individuals Involved Test**: Researchers, laureates, and founders (Demis Hassabis, John Jumper, Geoffrey Hinton, "
         "John Hopfield, Rich Sutton, Andrew Barto, Yann LeCun, Dario Amodei, Timnit Gebru, Ilya Sutskever, Tri Dao, and others) "
         "are connected strictly along their own published papers, institutions, and awards.\n\n"
         "## Bundle Indexes & Operational Log\n\n"
-        "- [Lineage Roads Directory (76 Roads)](/roads/index.md)\n"
+        f"- [Lineage Roads Directory ({len(ROADS)} Roads)](/roads/index.md)\n"
         f"- [Cartographic Provinces Directory ({len(provinces)} Provinces)](/provinces/index.md)\n"
-        "- [AI Milestones Directory (475 Milestones)](/milestones/index.md)\n"
+        f"- [AI Milestones Directory ({len(ev_by_id)} Milestones)](/milestones/index.md)\n"
         "- [Knowledge Graph Audit & Operations Log](/log.md)\n\n"
         "## Continental Trunk Roads (Tier 1)\n\n"
     )
@@ -1259,11 +1307,21 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
     # 2. Reserved Log (`wiki/log.md`) — NO frontmatter allowed per OKF v0.2 §4.2
     log_md = (
         "# Knowledge Bundle Operational Log\n\n"
-        "## [2026-10-08] audit | Full 3-Test Road Knowledge Graph Audit & OKF v0.2 Reconstruction\n\n"
+        "## [2026-12-17] refresh | December 2026 Catalog Refresh, Citation Fixes & Road Split\n\n"
         f"- **Actor**: `{GENERATOR}` (verified by `{VERIFIER}`)\n"
-        f"- **Scope**: Audited all `399` legacy road edges across `{len(ev_by_id)}` milestones and `{len(provinces)}` provinces; "
-        f"replaced the legacy nearest-neighbor spur generator and mixed-company trunks with `{len(ROADS)}` curated lineage roads "
-        f"(`{unique_edges}` unique directed edges, `100%` milestone coverage, `0` chronological reversals, `0` vertical spur slashes).\n\n"
+        f"- **Scope**: Added `22` primary-sourced 2026 milestones across `generative-coast` (bringing province milestones to `{len(ev_by_id)}` across `{len(provinces)}` provinces), "
+        "corrected dates and canonical URLs for 4 Sep–Oct 2026 frontier releases (`anthropic-fable-51-2026`, `openai-6-2026`, `claude-opus-55-2026`, `gemini4-argon-2026`), "
+        "and fixed the broken `agent-plugins-2026` specification link (`github.com/agentplugins/agent-plugins-spec`).\n"
+        f"- **Lineage Changes**: Split `kimi-k2-2025` off `branch-deepseek-moe` onto its own single-lab `spur-moonshot-kimi`, added `spur-meta-muse` and `spur-anthropic-formal-math`, "
+        f"and wired all `22` new milestones onto audited roads (`{len(ROADS)}` total roads: `{len(trunks)}` trunks, `{len(branches)}` branches, `{len(spurs)}` spurs; "
+        f"`{unique_edges}` unique directed edges; `100%` milestone coverage; `0` chronological reversals; `0` vertical spur slashes).\n"
+        "- **Compiler Fixes**: Replaced stale hardcoded road/milestone counts (`76`/`52`/`475`) with dynamic counts, removed the hardcoded `Ten` comment assumption in the `atlas.html` injector, "
+        "and added `--strict-coords` bootstrap support for unplaced new milestones prior to tile rebuilds.\n\n"
+        "## [2026-10-08] audit | Full 3-Test Road Knowledge Graph Audit & OKF v0.2 Reconstruction\n\n"
+        f"- **Actor**: `gemini-4-argon/1.0` (verified by `{VERIFIER}`)\n"
+        "- **Scope**: Audited all `399` legacy road edges across `475` milestones and `47` provinces; "
+        "replaced the legacy nearest-neighbor spur generator and mixed-company trunks with `79` curated lineage roads "
+        "(`492` unique directed edges, `100%` milestone coverage, `0` chronological reversals, `0` vertical spur slashes).\n\n"
         "### Key Problematic Relationships Remediated\n\n"
     )
     for item in REMOVED_PROBLEMATIC_EDGES:
@@ -1277,16 +1335,16 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
 
     # 3. Non-root Navigation Indexes (`wiki/roads/index.md`, `wiki/provinces/index.md`, `wiki/milestones/index.md`) — NO frontmatter
     roads_index = (
-        "# Lineage Roads Index (76 Curated Roads)\n\n"
+        f"# Lineage Roads Index ({len(ROADS)} Curated Roads)\n\n"
         "Back to [Bundle Root](/index.md).\n\n"
-        "## Tier 1 — Continental Trunk Roads (10)\n\n"
+        f"## Tier 1 — Continental Trunk Roads ({len(trunks)})\n\n"
     )
     for r in trunks:
         roads_index += f"- [{r['name']}](/roads/{r['id']}.md) (`{r['id']}`, `{len(r['stops'])}` stops)\n"
-    roads_index += "\n## Tier 2 — Cross-Province Lineage Branches (14)\n\n"
+    roads_index += f"\n## Tier 2 — Cross-Province Lineage Branches ({len(branches)})\n\n"
     for r in branches:
         roads_index += f"- [{r['name']}](/roads/{r['id']}.md) (`{r['id']}`, `{len(r['stops'])}` stops)\n"
-    roads_index += "\n## Tier 3 — Curated Thematic & Lab Spurs (52)\n\n"
+    roads_index += f"\n## Tier 3 — Curated Thematic & Lab Spurs ({len(spurs)})\n\n"
     for r in spurs:
         roads_index += f"- [{r['name']}](/roads/{r['id']}.md) (`{r['id']}`, `{len(r['stops'])}` stops)\n"
     (WIKI_DIR / "roads" / "index.md").write_text(roads_index, encoding="utf-8")
@@ -1296,7 +1354,7 @@ def build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, road
         prov_index += f"- [{c['name']}](/provinces/{cid}.md) (`{cid}`, {c['time_range'][0]}–{c['time_range'][1]}, `{len(c.get('events', []))}` milestones)\n"
     (WIKI_DIR / "provinces" / "index.md").write_text(prov_index, encoding="utf-8")
 
-    ms_index = "# AI Milestones Index (475 Milestones)\n\nBack to [Bundle Root](/index.md).\n\n"
+    ms_index = f"# AI Milestones Index ({len(ev_by_id)} Milestones)\n\nBack to [Bundle Root](/index.md).\n\n"
     for eid, e in sorted(ev_by_id.items(), key=lambda kv: (kv[1]["year"], kv[0])):
         ms_index += f"- [{e['name']}](/milestones/{eid}.md) (`{eid}`, `{e['year']}`, [{e['country_name']}](/provinces/{e['country_id']}.md))\n"
     (WIKI_DIR / "milestones" / "index.md").write_text(ms_index, encoding="utf-8")
@@ -1539,7 +1597,7 @@ def compile_into_atlas_html():
 
     # 1. Replace the LINEAGE_TRUNKS / LINEAGE_BRANCHES definitions block up to `const computeEventCatalog = () => {`
     defs_start_re = re.compile(
-        r"  (?:// 1\. Ten Continental Trunk Roads[^\n]*\n  )?const LINEAGE_TRUNKS = \[.*?(?=  const computeEventCatalog = \(\) => \{)",
+        r"  (?:// 1\. [^\n]*\n  )?const LINEAGE_TRUNKS = \[.*?(?=  const computeEventCatalog = \(\) => \{)",
         re.DOTALL,
     )
     if not defs_start_re.search(html):
@@ -1550,11 +1608,11 @@ def compile_into_atlas_html():
     spurs_js = json.dumps(spurs, ensure_ascii=False, indent=4)
 
     defs_block = (
-        "  // 1. Ten Continental Trunk Roads (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)\n"
+        f"  // 1. {len(trunks)} Continental Trunk Roads (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)\n"
         f"  const LINEAGE_TRUNKS = {trunks_js};\n\n"
-        "  // 2. Fourteen Cross-Province Lineage Branches (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)\n"
+        f"  // 2. {len(branches)} Cross-Province Lineage Branches (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)\n"
         f"  const LINEAGE_BRANCHES = {branches_js};\n\n"
-        "  // 3. Fifty-Two Curated Thematic & Lab Spurs (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)\n"
+        f"  // 3. {len(spurs)} Curated Thematic & Lab Spurs (Compiled from OKF v0.2 Knowledge Bundle `wiki/roads/*.md`)\n"
         f"  const LINEAGE_SPURS = {spurs_js};\n\n"
     )
     html = defs_start_re.sub(lambda _: defs_block, html, count=1)
@@ -1624,13 +1682,27 @@ def compile_into_atlas_html():
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Compile, audit, and validate Map of AI OKF v0.2 lineage roads.")
+    parser.add_argument(
+        "--strict-coords",
+        action="store_true",
+        help="Fail if any milestone lacks placed coordinates in site/labels.json (run after site/build_tiles.py).",
+    )
+    args = parser.parse_args()
+
     entities, provinces, ev_by_id = load_data()
-    errors, adj_west, adj_east, roads_by_event, roads_by_province = verify_road_kg(ev_by_id)
+    errors, skipped_coords, adj_west, adj_east, roads_by_event, roads_by_province = verify_road_kg(
+        ev_by_id, strict_coords=args.strict_coords
+    )
     if errors:
         print("Road KG Verification FAILED:")
         for err in errors:
             print("  -", err)
         sys.exit(1)
+    if skipped_coords:
+        print(f"Note: skipped dy > 160 check on {len(skipped_coords)} unplaced spur edge(s) (re-run with --strict-coords after build_tiles.py):")
+        for item in skipped_coords:
+            print("  -", item)
 
     build_okf_wiki(provinces, ev_by_id, adj_west, adj_east, roads_by_event, roads_by_province)
     concept_count, conf_fails, trust_adv, link_adv = validate_okf_bundle()

@@ -3,18 +3,19 @@ type: Lineage Road
 title: The International AI Governance, Safety Institutes & Legislation Post Road
 description: Traces public AI policy, government safety summits, and statutory regulation from the 2016 Obama White House
   AI report through NIST AI RMF 1.0 (Jan 2023), US Executive Order 14110 (Oct 2023), UK Bletchley Declaration (Nov 2023),
-  US AI Safety Institute (Feb 2024), EU AI Act (Mar 2024), Seoul AI Safety Summit (May 2024), Executive Order 14179 (Jan 2025),
-  Paris AI Action Summit (Feb 2025), and California SB 53 (Sep 2025).
+  US AI Safety Institute (Feb 2024), EU AI Act passage (Mar 2024), Seoul AI Safety Summit (May 2024), Executive Order 14179
+  (Jan 2025), Paris AI Action Summit (Feb 2025), California SB 53 (Sep 2025), and EU AI Act Art. 50 general application (Aug
+  2026).
 road_id: branch-policy-governance
 road_tier: branch
-stop_count: 10
+stop_count: 11
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://obamawhitehouse.archives.gov/blog/2016/10/12/administrations-report-future-artificial-intelligence
   title: The White House, Oct 2016 [117]
@@ -22,21 +23,21 @@ sources:
   title: 'Wikipedia: Artificial Intelligence Act [19]'
 - resource: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
   title: Regulation (EU) 2024/1689, EUR-Lex [73]
-- resource: https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence_in_the_United_States
-  title: 'Wikipedia: California SB 53 Transparency in Frontier AI Act [105]'
+- resource: https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act
+  title: European Commission, EU AI Act Implementation Timeline
 ---
 
 # The International AI Governance, Safety Institutes & Legislation Post Road
 
-**Road ID**: `branch-policy-governance` · **Hierarchy Class**: `branch` · **Stops**: `10` · [Back to Roads Index](/roads/index.md)
+**Road ID**: `branch-policy-governance` · **Hierarchy Class**: `branch` · **Stops**: `11` · [Back to Roads Index](/roads/index.md)
 
 ## Historical & Architectural Rationale
 
-Traces public AI policy, government safety summits, and statutory regulation from the 2016 Obama White House AI report through NIST AI RMF 1.0 (Jan 2023), US Executive Order 14110 (Oct 2023), UK Bletchley Declaration (Nov 2023), US AI Safety Institute (Feb 2024), EU AI Act (Mar 2024), Seoul AI Safety Summit (May 2024), Executive Order 14179 (Jan 2025), Paris AI Action Summit (Feb 2025), and California SB 53 (Sep 2025).
+Traces public AI policy, government safety summits, and statutory regulation from the 2016 Obama White House AI report through NIST AI RMF 1.0 (Jan 2023), US Executive Order 14110 (Oct 2023), UK Bletchley Declaration (Nov 2023), US AI Safety Institute (Feb 2024), EU AI Act passage (Mar 2024), Seoul AI Safety Summit (May 2024), Executive Order 14179 (Jan 2025), Paris AI Action Summit (Feb 2025), California SB 53 (Sep 2025), and EU AI Act Art. 50 general application (Aug 2026).
 
 ## 3-Test Knowledge Graph Audit
 
-- **Lawyer Test**: Separates government regulation and executive orders (`eu-ai-act-2024`, `eo14179-2025`, `california-sb53-2025`) from private copyright lawsuits (`nyt-openai-2023`, `riaa-suno-2024`) and keeps northern policy summits separate from southern semiconductor export controls (`spur-chip-export-controls`).
+- **Lawyer Test**: Separates government regulation and executive orders (`eu-ai-act-2024`, `eo14179-2025`, `california-sb53-2025`, `eu-ai-act-2026`) from private copyright lawsuits (`nyt-openai-2023`, `riaa-suno-2024`) and keeps northern policy summits separate from southern semiconductor export controls (`spur-chip-export-controls`).
 - **Reddit Test**: Fixes the old nearest-neighbor spurs that linked `nyt-openai-2023 -> eu-ai-act-2024 -> riaa-suno-2024` and eliminates vertical jumps across the map.
 - **Individuals Involved Test**: Policy makers, NIST/AISI leaders, and legislative bodies are connected along a coherent public-governance timeline.
 
@@ -54,6 +55,7 @@ Traces public AI policy, government safety summits, and statutory regulation fro
 | 8 | `2025.06` | [EO 14179](/milestones/eo14179-2025.md) | [The Policy Coast](/provinces/policy-governance-coast.md) | EO 14179 (23 Jan 2025) rescinds 14110: US policy pivots from safety to build-out |
 | 9 | `2025.11` | [Paris Action Summit](/milestones/paris-summit-2025.md) | [The Policy Coast](/provinces/policy-governance-coast.md) | Heads of state convene at Paris AI Action Summit (10–11 Feb 2025) |
 | 10 | `2025.74` | [California SB 53 Act](/milestones/california-sb53-2025.md) | [The Policy Coast](/provinces/policy-governance-coast.md) | California enacts SB 53 (Sep 2025): transparency and whistleblower protections for frontier AI |
+| 11 | `2026.59` | [EU AI Act (Art. 50)](/milestones/eu-ai-act-2026.md) | [The Policy Coast](/provinces/policy-governance-coast.md) | EU AI Act transparency and general application rules take effect (2 Aug 2026) |
 
 ## Directed Road Segments
 
@@ -66,3 +68,4 @@ Traces public AI policy, government safety summits, and statutory regulation fro
 - [Seoul AI Safety Summit](/milestones/seoul-safety-summit-2024.md) (`2024.39`) → [EO 14179](/milestones/eo14179-2025.md) (`2025.06`)
 - [EO 14179](/milestones/eo14179-2025.md) (`2025.06`) → [Paris Action Summit](/milestones/paris-summit-2025.md) (`2025.11`)
 - [Paris Action Summit](/milestones/paris-summit-2025.md) (`2025.11`) → [California SB 53 Act](/milestones/california-sb53-2025.md) (`2025.74`)
+- [California SB 53 Act](/milestones/california-sb53-2025.md) (`2025.74`) → [EU AI Act (Art. 50)](/milestones/eu-ai-act-2026.md) (`2026.59`)

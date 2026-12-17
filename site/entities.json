@@ -288,7 +288,7 @@
    "related_facts": [],
    "file": "data/countries/agents-tooling-coast.yaml",
    "hint": "ReAct · MCP · A2A · AAIF",
-   "tag": "ReAct → MCP → A2A → AP2/UCP → A2UI → Jev → Skills & Plugins → AAIF",
+   "tag": "ReAct → MCP → A2A → AP2/UCP → MCP Apps → A2UI 1.0 → AAIF",
    "events": [
     {
      "id": "langchain-react-2022",
@@ -638,6 +638,19 @@
      ]
     },
     {
+     "id": "mcp-apps-2026",
+     "name": "MCP Apps",
+     "year": 2026.07,
+     "lod": 4,
+     "one_line": "MCP Apps (26 Jan 2026) standardizes interactive UI extensions inside Model Context Protocol hosts",
+     "sources": [
+      {
+       "url": "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/",
+       "title": "Model Context Protocol Blog, MCP Apps, 26 Jan 2026"
+      }
+     ]
+    },
+    {
      "id": "ucp-protocol-2026",
      "name": "UCP Protocol",
      "year": 2026.08,
@@ -658,8 +671,8 @@
      "one_line": "Agent Plugins v1.0 bundles skills, MCP servers, subagents, and hooks into portable manifests",
      "sources": [
       {
-       "url": "https://github.com/google/agent-plugins",
-       "title": "Agent Plugins Specification (github.com/google/agent-plugins) [97]"
+       "url": "https://github.com/agentplugins/agent-plugins-spec",
+       "title": "Agent Plugins Specification (github.com/agentplugins/agent-plugins-spec) [97]"
       }
      ]
     },
@@ -694,6 +707,32 @@
       {
        "url": "https://developers.googleblog.com/announcing-the-agentic-resource-discovery-specification/",
        "title": "Google Developers Blog, Announcing ARD [97]"
+      }
+     ]
+    },
+    {
+     "id": "agent-compute-engine-2026",
+     "name": "Agent Compute Engine",
+     "year": 2026.81,
+     "lod": 4,
+     "one_line": "Google Cloud launches Agent Compute Engine (22 Oct 2026) with expanded agent governance",
+     "sources": [
+      {
+       "url": "https://cloud.google.com/blog/topics/ai-infrastructure/introducing-agent-compute-engine-and-expanded-agent-governance",
+       "title": "Google Cloud, Introducing Agent Compute Engine, 22 Oct 2026"
+      }
+     ]
+    },
+    {
+     "id": "a2ui-10-2026",
+     "name": "A2UI 1.0",
+     "year": 2026.86,
+     "lod": 3,
+     "one_line": "A2UI 1.0 ships (11 Nov 2026), stabilizing declarative agent-to-UI rendering across clients",
+     "sources": [
+      {
+       "url": "https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/",
+       "title": "Google Developers Blog, A2UI 1.0, 11 Nov 2026"
       }
      ]
     }
@@ -895,7 +934,7 @@
    "related_facts": [],
    "file": "data/countries/alignment-interpretability-plateau.yaml",
    "hint": "Constitutional AI · DPO · SAEs",
-   "tag": "Constitutional AI → DPO → RSP → Monosemanticity → Gemma Scope",
+   "tag": "Constitutional AI → DPO → RSP v3.0 → SAEs → Project Glasswing",
    "events": [
     {
      "id": "constitutional-ai-2022",
@@ -1050,6 +1089,32 @@
       {
        "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
        "title": "Anthropic, On the Biology of a Large Language Model, Mar 2025 [88]"
+      }
+     ]
+    },
+    {
+     "id": "rsp-v3-2026",
+     "name": "Anthropic RSP v3.0",
+     "year": 2026.15,
+     "lod": 4,
+     "one_line": "Anthropic publishes Responsible Scaling Policy v3.0 (24 Feb 2026) updating frontier safety governance",
+     "sources": [
+      {
+       "url": "https://www.anthropic.com/news/responsible-scaling-policy-v3",
+       "title": "Anthropic, Responsible Scaling Policy v3.0, 24 Feb 2026"
+      }
+     ]
+    },
+    {
+     "id": "project-glasswing-2026",
+     "name": "Project Glasswing",
+     "year": 2026.27,
+     "lod": 3,
+     "one_line": "Anthropic launches Project Glasswing (7 Apr 2026), coalition using frontier models for cyber defense",
+     "sources": [
+      {
+       "url": "https://www.anthropic.com/glasswing",
+       "title": "Anthropic, Project Glasswing, 7 Apr 2026"
       }
      ]
     }
@@ -1374,7 +1439,7 @@
    "related_facts": [],
    "file": "data/countries/closed-frontier-labs.yaml",
    "hint": "ChatGPT · GPT-4 · Gemini · Claude",
-   "tag": "ChatGPT → GPT-4 → Gemini → Claude 3.5 → GPT-5 → Gemini 4 Argon",
+   "tag": "ChatGPT → GPT-4 → Gemini → Claude → GPT-6 → Gemini 4",
    "events": [
     {
      "id": "chatgpt-2022",
@@ -1852,53 +1917,169 @@
     },
     {
      "id": "anthropic-fable-51-2026",
-     "name": "Anthropic Fable 5.1",
-     "year": 2026.44,
+     "name": "Fable 5.1 · Mythos 5.1",
+     "year": 2026.67,
      "lod": 3,
-     "one_line": "Anthropic launches Fable 5.1 (Jun 2026) for fast synthesis and steerable reasoning",
+     "one_line": "Anthropic launches Fable 5.1 and Mythos 5.1 (1 Sep 2026) across two safeguard tiers",
      "sources": [
       {
-       "url": "https://www.anthropic.com/news",
-       "title": "Anthropic Newsroom, Fable 5.1 launch, 2026 [113]"
+       "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+       "title": "Anthropic, Claude Fable and Mythos 5.1, 1 Sep 2026"
       }
      ]
     },
     {
      "id": "openai-6-2026",
-     "name": "OpenAI 6 (GPT-6)",
-     "year": 2026.54,
+     "name": "OpenAI GPT-6 (Astra)",
+     "year": 2026.67,
      "lod": 3,
-     "one_line": "OpenAI launches OpenAI 6 (Jul 2026), unifying world modeling with multi-agent deliberation",
+     "one_line": "OpenAI previews GPT-6 Astra (3 Sep 2026); broader GPT-6 family rolls out Sep–Oct",
      "sources": [
       {
-       "url": "https://en.wikipedia.org/wiki/OpenAI",
-       "title": "Wikipedia: OpenAI [65]"
+       "url": "https://en.wikipedia.org/wiki/GPT-6",
+       "title": "Wikipedia: GPT-6"
       }
      ]
     },
     {
      "id": "claude-opus-55-2026",
      "name": "Claude Opus 5.5",
-     "year": 2026.64,
+     "year": 2026.73,
      "lod": 3,
-     "one_line": "Anthropic releases Claude Opus 5.5 (Aug 2026) for autonomous multi-repo software engineering",
+     "one_line": "Anthropic releases Claude Opus 5.5 (22 Sep 2026) for autonomous multi-repo software engineering",
      "sources": [
       {
-       "url": "https://www.anthropic.com/news",
-       "title": "Anthropic Newsroom, Claude Opus 5.5, Aug 2026 [113]"
+       "url": "https://www.anthropic.com/claude-opus-5-5",
+       "title": "Anthropic, Claude Opus 5.5, 22 Sep 2026"
       }
      ]
     },
     {
      "id": "gemini4-argon-2026",
      "name": "Gemini 4 Argon",
-     "year": 2026.72,
+     "year": 2026.78,
      "lod": 3,
-     "one_line": "Google DeepMind ships Gemini 4 Argon (Sep 2026): first-principles engineering, visuals, and agents",
+     "one_line": "Gemini 4 Argon (preview 30 Sep, GA 13 Oct 2026): 1M unified context",
      "sources": [
       {
-       "url": "https://deepmind.google/technologies/gemini/",
-       "title": "Google DeepMind, Gemini 4 Argon, Sep 2026 [115]"
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+       "title": "Google, Introducing Gemini 4 Argon, 30 Sep 2026"
+      },
+      {
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+       "title": "Google, Gemini 4 Argon GA, 13 Oct 2026"
+      }
+     ]
+    },
+    {
+     "id": "meta-muse-wonder-2026",
+     "name": "Meta Muse Wonder",
+     "year": 2026.78,
+     "lod": 4,
+     "one_line": "Meta introduces its Muse Wonder multimodal frontier model family (12 Oct 2026)",
+     "sources": [
+      {
+       "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
+       "title": "Meta, Introducing Muse Wonder Models, 12 Oct 2026"
+      }
+     ]
+    },
+    {
+     "id": "claude-fable-52-2026",
+     "name": "Fable 5.2 · Mythos 5.2",
+     "year": 2026.86,
+     "lod": 3,
+     "one_line": "Anthropic ships Fable 5.2 and Mythos 5.2 (9 Nov 2026) across two tiers",
+     "sources": [
+      {
+       "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+       "title": "Anthropic, Claude Fable and Mythos 5.2, 9 Nov 2026"
+      }
+     ]
+    },
+    {
+     "id": "gemini4-carbon-2026",
+     "name": "Gemini 4 Carbon",
+     "year": 2026.86,
+     "lod": 3,
+     "one_line": "Google DeepMind launches Gemini 4 Carbon (10 Nov 2026) across the Gemini 4 lineup",
+     "sources": [
+      {
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+       "title": "Google, Gemini 4 Carbon now available, 10 Nov 2026"
+      }
+     ]
+    },
+    {
+     "id": "gemini4-hydrogen-2026",
+     "name": "Gemini 4 Hydrogen",
+     "year": 2026.87,
+     "lod": 4,
+     "one_line": "Google launches Gemini 4 Hydrogen (12 Nov 2026) for fast, low-cost developer workloads",
+     "sources": [
+      {
+       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-hydrogen/",
+       "title": "Google, Build with Gemini 4 Hydrogen, 12 Nov 2026"
+      },
+      {
+       "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+       "title": "Google DeepMind, Gemini 4 Hydrogen Model Card"
+      }
+     ]
+    },
+    {
+     "id": "gpt62-astra-sol-2026",
+     "name": "GPT-6.2 Astra · Sol",
+     "year": 2026.88,
+     "lod": 4,
+     "one_line": "OpenAI introduces GPT-6.2 Astra and Sol (17 Nov 2026) advancing reasoning and coding",
+     "sources": [
+      {
+       "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+       "title": "OpenAI, Introducing GPT-6.2 Astra and Sol, 17 Nov 2026"
+      }
+     ]
+    },
+    {
+     "id": "gemini4-neon-2026",
+     "name": "Gemini 4 Neon",
+     "year": 2026.88,
+     "lod": 3,
+     "one_line": "Google DeepMind launches Gemini 4 Neon (18 Nov 2026) expanding the Gemini 4 family",
+     "sources": [
+      {
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+       "title": "Google, Introducing Gemini 4 Neon, 18 Nov 2026"
+      },
+      {
+       "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+       "title": "Google DeepMind, Gemini 4 Neon Model Card"
+      }
+     ]
+    },
+    {
+     "id": "anthropic-ipo-2026",
+     "name": "Anthropic IPO (Nasdaq)",
+     "year": 2026.89,
+     "lod": 3,
+     "one_line": "Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B in combined proceeds",
+     "sources": [
+      {
+       "url": "https://www.anthropic.com/news/ipo-close",
+       "title": "Anthropic, Closing of Initial Public Offering, Nov 2026"
+      }
+     ]
+    },
+    {
+     "id": "gpt63-astra-2026",
+     "name": "GPT-6.3 Astra",
+     "year": 2026.95,
+     "lod": 3,
+     "one_line": "OpenAI releases GPT-6.3 Astra (11 Dec 2026) for complex reasoning and software tasks",
+     "sources": [
+      {
+       "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+       "title": "OpenAI, Introducing GPT-6.3 Astra, 11 Dec 2026"
       }
      ]
     }
@@ -2921,7 +3102,7 @@
    "related_facts": [],
    "file": "data/countries/diffusion-media-district.yaml",
    "hint": "DALL-E 2 · Stable Diffusion · Sora · Veo 3",
-   "tag": "DALL-E 2 → Stable Diffusion → 3D Gaussian Splatting → Sora → Veo 3",
+   "tag": "DALL-E 2 → Stable Diffusion → Sora → Veo 3 → Genie 4 → Nano Banana 3",
    "events": [
     {
      "id": "dalle2-2022",
@@ -3174,6 +3355,36 @@
       {
        "url": "https://simonwillison.net/2025/Sep/30/sora-2/",
        "title": "Simon Willison, Sora 2, 30 Sep 2025 [112]"
+      }
+     ]
+    },
+    {
+     "id": "genie4-2026",
+     "name": "Genie 4",
+     "year": 2026.82,
+     "lod": 3,
+     "one_line": "Google DeepMind introduces Genie 4 (27 Oct 2026), next-generation interactive world model",
+     "sources": [
+      {
+       "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/introducing-genie-4/",
+       "title": "Google DeepMind, Introducing Genie 4, 27 Oct 2026"
+      }
+     ]
+    },
+    {
+     "id": "nano-banana-3-2026",
+     "name": "Nano Banana 3",
+     "year": 2026.94,
+     "lod": 4,
+     "one_line": "Google DeepMind releases Nano Banana 3 (8 Dec 2026) for high-fidelity image generation",
+     "sources": [
+      {
+       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+       "title": "Google, Nano Banana 3, 8 Dec 2026"
+      },
+      {
+       "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+       "title": "Google DeepMind, Nano Banana 3 Model Card"
       }
      ]
     }
@@ -6036,7 +6247,7 @@
    "related_facts": [],
    "file": "data/countries/open-weights-movement.yaml",
    "hint": "LLaMA · Gemma · DeepSeek · Qwen",
-   "tag": "LLaMA leak → Llama 2/3 → Gemma 1–4 → Mistral → DeepSeek → Qwen",
+   "tag": "LLaMA → Llama 4 → Gemma 4 → Mistral Large 4 → DeepSeek → Qwen4",
    "events": [
     {
      "id": "llama-leak-2023",
@@ -6431,6 +6642,70 @@
        "title": "GoogleCloudPlatform/dgem: Decision Gemma (GitHub) [116]"
       }
      ]
+    },
+    {
+     "id": "mistral-large-4-2026",
+     "name": "Mistral Large 4",
+     "year": 2026.79,
+     "lod": 3,
+     "one_line": "Mistral releases Mistral Large 4 (Oct 2026): open-weight 1T MoE, 52B active parameters",
+     "sources": [
+      {
+       "url": "https://docs.mistral.ai/models/mistral-large-4-0",
+       "title": "Mistral AI Docs, Mistral Large 4.0"
+      },
+      {
+       "url": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+       "title": "Hugging Face: mistralai/Mistral-Large-4-1T-A52B"
+      }
+     ]
+    },
+    {
+     "id": "deepseek-v41-flash-2026",
+     "name": "DeepSeek-V4.1-Flash",
+     "year": 2026.8,
+     "lod": 3,
+     "one_line": "DeepSeek releases DeepSeek-V4.1-Flash (Oct–Dec 2026): 763B-parameter open-weight multimodal MoE model",
+     "sources": [
+      {
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+       "title": "Hugging Face: deepseek-ai/DeepSeek-V4.1-Flash"
+      },
+      {
+       "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+       "title": "Hugging Face: deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      }
+     ]
+    },
+    {
+     "id": "kimi-k31-pro-2026",
+     "name": "Kimi K3.1 Pro",
+     "year": 2026.81,
+     "lod": 4,
+     "one_line": "Moonshot releases Kimi K3.1 Pro (23 Oct 2026): 2.8T-parameter multimodal open-weight model",
+     "sources": [
+      {
+       "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+       "title": "Hugging Face: moonshotai/Kimi-K3.1-Pro"
+      }
+     ]
+    },
+    {
+     "id": "qwen4-2026",
+     "name": "Qwen4",
+     "year": 2026.88,
+     "lod": 3,
+     "one_line": "Alibaba launches Qwen4-Max and open-weight Qwen4-35B-A3B hybrid-attention model (Nov–Dec 2026)",
+     "sources": [
+      {
+       "url": "https://www.alibabagroup.com/en-US/document-2060139246777270272",
+       "title": "Alibaba Group, Qwen4 launch, Nov 2026"
+      },
+      {
+       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+       "title": "Hugging Face: Qwen/Qwen4-35B-A3B"
+      }
+     ]
     }
    ]
   },
@@ -6754,7 +7029,7 @@
    "related_facts": [],
    "file": "data/countries/policy-governance-coast.yaml",
    "hint": "Pause letter · Bletchley · EU AI Act",
-   "tag": "Pause letter → EO 14110 → Bletchley → EU AI Act → Paris Summit",
+   "tag": "Pause letter → Bletchley → EU AI Act → SB 53 → Art. 50",
    "events": [
     {
      "id": "nist-ai-rmf-2023",
@@ -6952,6 +7227,19 @@
        "title": "Wikipedia: California SB 53 Transparency in Frontier AI Act [105]"
       }
      ]
+    },
+    {
+     "id": "eu-ai-act-2026",
+     "name": "EU AI Act (Art. 50)",
+     "year": 2026.59,
+     "lod": 3,
+     "one_line": "EU AI Act transparency and general application rules take effect (2 Aug 2026)",
+     "sources": [
+      {
+       "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act",
+       "title": "European Commission, EU AI Act Implementation Timeline"
+      }
+     ]
     }
    ]
   },
@@ -7104,7 +7392,7 @@
    "related_facts": [],
    "file": "data/countries/reasoning-test-time-compute.yaml",
    "hint": "o1 · DeepSeek-R1 · Gemini Deep Think",
-   "tag": "o1 → DeepSeek-R1 → Gemini 2.5 → o3 → AlphaEvolve → IMO gold",
+   "tag": "o1 → DeepSeek-R1 → o3 → IMO gold → ARC-AGI-3 → Fermat in Lean",
    "events": [
     {
      "id": "alphageometry-2024",
@@ -7297,6 +7585,32 @@
       {
        "url": "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/",
        "title": "Google DeepMind, Gemini Deep Think achieves IMO gold, 21 Jul 2025 [93]"
+      }
+     ]
+    },
+    {
+     "id": "arc-agi-3-2026",
+     "name": "ARC-AGI-3",
+     "year": 2026.23,
+     "lod": 3,
+     "one_line": "ARC Prize launches ARC-AGI-3 (25 Mar 2026), interactive reasoning benchmark for frontier agents",
+     "sources": [
+      {
+       "url": "https://arcprize.org/blog/arc-agi-3-launch",
+       "title": "ARC Prize, ARC-AGI-3 Launch, 25 Mar 2026"
+      }
+     ]
+    },
+    {
+     "id": "fermat-lean-2026",
+     "name": "Fermat in Lean",
+     "year": 2026.68,
+     "lod": 3,
+     "one_line": "Anthropic research advances formalizing Fermat's Last Theorem in Lean (4 Sep 2026)",
+     "sources": [
+      {
+       "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+       "title": "Anthropic Research, Formalizing Fermat's Last Theorem, 4 Sep 2026"
       }
      ]
     }

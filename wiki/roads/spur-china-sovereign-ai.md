@@ -3,39 +3,41 @@ type: Lineage Road
 title: The Chinese AI Ecosystem, Sovereign Scale & Qwen Spur
 description: Traces China's industrial and open-weights AI progression from Andrew Ng's Baidu Research lab (2014), Deep Speech
   (2014), and SenseTime's ILSVRC victories (2016) to China's State Council Next Generation AI Development Plan (2017), Huawei
-  PanGu-Alpha (Apr 2021), BAAI Wu Dao 2.0 (Jun 2021), Baidu ERNIE 3.0 (Jul 2021), and Alibaba Cloud's Qwen 2.5 (Sep 2024)
-  and Qwen 3 (Apr 2025).
+  PanGu-Alpha (Apr 2021), BAAI Wu Dao 2.0 (Jun 2021), Baidu ERNIE 3.0 (Jul 2021), and Alibaba Cloud's Qwen 2.5 (Sep 2024),
+  Qwen 3 (Apr 2025), and Qwen4 (Nov–Dec 2026).
 road_id: spur-china-sovereign-ai
 road_tier: spur
-stop_count: 9
+stop_count: 10
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://en.wikipedia.org/wiki/Baidu
   title: 'Wikipedia: Baidu [94]'
-- resource: https://arxiv.org/abs/2104.12369
-  title: Zeng et al., PanGu-α, arXiv 2104.12369 [75]
-- resource: https://en.wikipedia.org/wiki/Qwen
-  title: 'Wikipedia: Qwen [60]'
+- resource: https://en.wikipedia.org/wiki/Wu_Dao
+  title: 'Wikipedia: Wu Dao [74]'
+- resource: https://www.alibabagroup.com/en-US/document-2060139246777270272
+  title: Alibaba Group, Qwen4 launch, Nov 2026
+- resource: https://huggingface.co/Qwen/Qwen4-35B-A3B
+  title: 'Hugging Face: Qwen/Qwen4-35B-A3B'
 ---
 
 # The Chinese AI Ecosystem, Sovereign Scale & Qwen Spur
 
-**Road ID**: `spur-china-sovereign-ai` · **Hierarchy Class**: `spur` · **Stops**: `9` · [Back to Roads Index](/roads/index.md)
+**Road ID**: `spur-china-sovereign-ai` · **Hierarchy Class**: `spur` · **Stops**: `10` · [Back to Roads Index](/roads/index.md)
 
 ## Historical & Architectural Rationale
 
-Traces China's industrial and open-weights AI progression from Andrew Ng's Baidu Research lab (2014), Deep Speech (2014), and SenseTime's ILSVRC victories (2016) to China's State Council Next Generation AI Development Plan (2017), Huawei PanGu-Alpha (Apr 2021), BAAI Wu Dao 2.0 (Jun 2021), Baidu ERNIE 3.0 (Jul 2021), and Alibaba Cloud's Qwen 2.5 (Sep 2024) and Qwen 3 (Apr 2025).
+Traces China's industrial and open-weights AI progression from Andrew Ng's Baidu Research lab (2014), Deep Speech (2014), and SenseTime's ILSVRC victories (2016) to China's State Council Next Generation AI Development Plan (2017), Huawei PanGu-Alpha (Apr 2021), BAAI Wu Dao 2.0 (Jun 2021), Baidu ERNIE 3.0 (Jul 2021), and Alibaba Cloud's Qwen 2.5 (Sep 2024), Qwen 3 (Apr 2025), and Qwen4 (Nov–Dec 2026).
 
 ## 3-Test Knowledge Graph Audit
 
 - **Lawyer Test**: Eliminates the time-reversing nearest-neighbor loop (`pangu-alpha-2021 -> wu-dao-2021 -> ernie3-2021`) and separates Alibaba's Qwen line from US/European labs.
-- **Reddit Test**: Connects `Baidu Research -> SenseTime -> 2017 Next-Gen AI Plan -> PanGu-Alpha -> Wu Dao 2.0 -> ERNIE 3.0 -> Qwen 2.5 -> Qwen 3` in strict chronological order.
+- **Reddit Test**: Connects `Baidu Research -> SenseTime -> 2017 Next-Gen AI Plan -> PanGu-Alpha -> Wu Dao 2.0 -> ERNIE 3.0 -> Qwen 2.5 -> Qwen 3 -> Qwen4` in strict chronological order.
 - **Individuals Involved Test**: Baidu, SenseTime, Huawei, BAAI, and Alibaba Qwen researchers are connected along their actual domestic ecosystem evolution.
 
 ## Ordered Milestone Stops (West → East)
@@ -51,6 +53,7 @@ Traces China's industrial and open-weights AI progression from Andrew Ng's Baidu
 | 7 | `2021.51` | [ERNIE 3.0](/milestones/ernie3-2021.md) | [The Eleutherian Commons](/provinces/open-replication-commons.md) | Baidu (5 Jul 2021): knowledge-enhanced pre-training — a platform reply to GPT-3 |
 | 8 | `2024.72` | [Qwen2.5](/milestones/qwen25-2024.md) | [The Open-Weights Commons](/provinces/open-weights-movement.md) | Alibaba's Qwen2.5 (19 Sep 2024) ships 0.5B–72B models on 18 T tokens |
 | 9 | `2025.32` | [Qwen3](/milestones/qwen3-2025.md) | [The Open-Weights Commons](/provinces/open-weights-movement.md) | Alibaba releases Qwen3 hybrid thinking family under Apache 2.0 (28 Apr 2025) |
+| 10 | `2026.88` | [Qwen4](/milestones/qwen4-2026.md) | [The Open-Weights Commons](/provinces/open-weights-movement.md) | Alibaba launches Qwen4-Max and open-weight Qwen4-35B-A3B hybrid-attention model (Nov–Dec 2026) |
 
 ## Directed Road Segments
 
@@ -62,3 +65,4 @@ Traces China's industrial and open-weights AI progression from Andrew Ng's Baidu
 - [Wu Dao 2.0](/milestones/wu-dao-2021.md) (`2021.41`) → [ERNIE 3.0](/milestones/ernie3-2021.md) (`2021.51`)
 - [ERNIE 3.0](/milestones/ernie3-2021.md) (`2021.51`) → [Qwen2.5](/milestones/qwen25-2024.md) (`2024.72`)
 - [Qwen2.5](/milestones/qwen25-2024.md) (`2024.72`) → [Qwen3](/milestones/qwen3-2025.md) (`2025.32`)
+- [Qwen3](/milestones/qwen3-2025.md) (`2025.32`) → [Qwen4](/milestones/qwen4-2026.md) (`2026.88`)

@@ -9,18 +9,18 @@ road_tier: spur
 stop_count: 6
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://www.anthropic.com/news/3-5-models-and-computer-use
   title: Anthropic, Introducing computer use, 22 Oct 2024 [15]
 - resource: https://agentskills.io
   title: Agent Skills Specification (agentskills.io) [97]
-- resource: https://github.com/google/agent-plugins
-  title: Agent Plugins Specification (github.com/google/agent-plugins) [97]
+- resource: https://github.com/agentplugins/agent-plugins-spec
+  title: Agent Plugins Specification (github.com/agentplugins/agent-plugins-spec) [97]
 ---
 
 # The Anthropic Claude Code & Cowork Agent Spur

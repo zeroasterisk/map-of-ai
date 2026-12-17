@@ -1,28 +1,28 @@
 ---
 type: AI Milestone
-title: OpenAI 6 (GPT-6)
-description: OpenAI launches OpenAI 6 (Jul 2026), unifying world modeling with multi-agent deliberation
+title: OpenAI GPT-6 (Astra)
+description: OpenAI previews GPT-6 Astra (3 Sep 2026); broader GPT-6 family rolls out Sep–Oct
 milestone_id: openai-6-2026
-milestone_year: 2026.54
+milestone_year: 2026.67
 lod: 3
 province_id: closed-frontier-labs
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
-- resource: https://en.wikipedia.org/wiki/OpenAI
-  title: 'Wikipedia: OpenAI [65]'
+- resource: https://en.wikipedia.org/wiki/GPT-6
+  title: 'Wikipedia: GPT-6'
 ---
 
-# OpenAI 6 (GPT-6) (2026.54)
+# OpenAI GPT-6 (Astra) (2026.67)
 
-**Milestone ID**: `openai-6-2026` · **Year**: `2026.54` · **Altitude LOD**: `3` · **Province**: [The Closed Frontier](/provinces/closed-frontier-labs.md) · [Back to Milestones Index](/milestones/index.md)
+**Milestone ID**: `openai-6-2026` · **Year**: `2026.67` · **Altitude LOD**: `3` · **Province**: [The Closed Frontier](/provinces/closed-frontier-labs.md) · [Back to Milestones Index](/milestones/index.md)
 
-> OpenAI launches OpenAI 6 (Jul 2026), unifying world modeling with multi-agent deliberation
+> OpenAI previews GPT-6 Astra (3 Sep 2026); broader GPT-6 family rolls out Sep–Oct
 
 ## Lineage Roads Serving This Milestone
 
@@ -34,8 +34,8 @@ sources:
 
 ## Downstream Successors (→ East)
 
-- *Eastern frontier terminus (latest milestone on this road).* 
+- → [GPT-6.2 Astra · Sol](/milestones/gpt62-astra-sol-2026.md) (`2026.88`) via [The OpenAI Post Road (Lab to GPT & Frontier Models)](/roads/via-openai.md)
 
 ## Primary Citations
 
-- [Wikipedia: OpenAI [65]](https://en.wikipedia.org/wiki/OpenAI)
+- [Wikipedia: GPT-6](https://en.wikipedia.org/wiki/GPT-6)

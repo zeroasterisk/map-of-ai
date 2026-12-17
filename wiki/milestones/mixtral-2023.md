@@ -8,11 +8,11 @@ lod: 3
 province_id: open-weights-movement
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/2401.04088
   title: Jiang et al., Mixtral of Experts, arXiv 2401.04088 [41]
@@ -28,15 +28,15 @@ sources:
 
 ## Lineage Roads Serving This Milestone
 
-- [The Mistral 7B & Mixtral European Open-Weights Spur](/roads/spur-mistral-open.md) (`spur`)
+- [The Mistral 7B, Mixtral & Mistral Large 4 European Open-Weights Spur](/roads/spur-mistral-open.md) (`spur`)
 
 ## Upstream Predecessors (← West)
 
-- ← [Mistral 7B](/milestones/mistral7b-2023.md) (`2023.74`) via [The Mistral 7B & Mixtral European Open-Weights Spur](/roads/spur-mistral-open.md)
+- ← [Mistral 7B](/milestones/mistral7b-2023.md) (`2023.74`) via [The Mistral 7B, Mixtral & Mistral Large 4 European Open-Weights Spur](/roads/spur-mistral-open.md)
 
 ## Downstream Successors (→ East)
 
-- *Eastern frontier terminus (latest milestone on this road).* 
+- → [Mistral Large 4](/milestones/mistral-large-4-2026.md) (`2026.79`) via [The Mistral 7B, Mixtral & Mistral Large 4 European Open-Weights Spur](/roads/spur-mistral-open.md)
 
 ## Primary Citations
 

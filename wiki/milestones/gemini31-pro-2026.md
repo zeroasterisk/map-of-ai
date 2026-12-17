@@ -8,11 +8,11 @@ lod: 3
 province_id: closed-frontier-labs
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://deepmind.google/blog/a-new-era-of-intelligence-with-gemini-3/
   title: Google DeepMind, Gemini 3.1 Pro, 19 Feb 2026 [115]
@@ -34,7 +34,7 @@ sources:
 
 ## Downstream Successors (→ East)
 
-- → [Gemini 4 Argon](/milestones/gemini4-argon-2026.md) (`2026.72`) via [The Attention, Transformer & Google Gemini High Road](/roads/via-transformer-gemini.md)
+- → [Gemini 4 Argon](/milestones/gemini4-argon-2026.md) (`2026.78`) via [The Attention, Transformer & Google Gemini High Road](/roads/via-transformer-gemini.md)
 
 ## Primary Citations
 

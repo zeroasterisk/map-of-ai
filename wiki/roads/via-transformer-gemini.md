@@ -5,40 +5,40 @@ description: 'Pure Google Brain / Google Research / Google DeepMind sequence-to-
   lineage: word2vec (2013), seq2seq (2014), GNMT (2016), Sparsely-Gated MoE (2017), Attention Is All You Need (2017), BERT
   (2018), T5 (2019), GShard (2020), Switch Transformer (2021), LaMDA (2021), Google FLAN (2021), PaLM (2022), Minerva (2022),
   PaLM 2 (2023), Gemini 1.0 (2023), Gemini 1.5 Pro (2024), Gemini 2.0 Flash (2024), Gemini 2.5 Pro (2025), Gemini 3.0 (2025),
-  Gemini 3.1 Pro (2026), and Gemini 4 Argon (2026).'
+  Gemini 3.1 Pro (2026), and Gemini 4 Argon, Carbon, Hydrogen, and Neon (Oct–Nov 2026).'
 road_id: via-transformer-gemini
 road_tier: trunk
-stop_count: 21
+stop_count: 24
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/1301.3781
   title: Mikolov et al., word2vec [22]
-- resource: https://arxiv.org/abs/2109.01652
-  title: Wei et al., FLAN, arXiv 2109.01652 [91]
-- resource: https://arxiv.org/abs/2110.08207
-  title: Sanh et al., T0, arXiv 2110.08207 [92]
-- resource: https://deepmind.google/technologies/gemini/
-  title: Google DeepMind, Gemini 4 Argon, Sep 2026 [115]
+- resource: https://arxiv.org/abs/2206.14858
+  title: Lewkowycz et al., Minerva, arXiv 2206.14858 [79]
+- resource: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
+  title: Google, Introducing Gemini 4 Neon, 18 Nov 2026
+- resource: https://deepmind.google/models/model-cards/gemini-4-neon/
+  title: Google DeepMind, Gemini 4 Neon Model Card
 ---
 
 # The Attention, Transformer & Google Gemini High Road
 
-**Road ID**: `via-transformer-gemini` · **Hierarchy Class**: `trunk` · **Stops**: `21` · [Back to Roads Index](/roads/index.md)
+**Road ID**: `via-transformer-gemini` · **Hierarchy Class**: `trunk` · **Stops**: `24` · [Back to Roads Index](/roads/index.md)
 
 ## Historical & Architectural Rationale
 
-Pure Google Brain / Google Research / Google DeepMind sequence-to-sequence, Transformer, MoE, and Gemini flagship lineage: word2vec (2013), seq2seq (2014), GNMT (2016), Sparsely-Gated MoE (2017), Attention Is All You Need (2017), BERT (2018), T5 (2019), GShard (2020), Switch Transformer (2021), LaMDA (2021), Google FLAN (2021), PaLM (2022), Minerva (2022), PaLM 2 (2023), Gemini 1.0 (2023), Gemini 1.5 Pro (2024), Gemini 2.0 Flash (2024), Gemini 2.5 Pro (2025), Gemini 3.0 (2025), Gemini 3.1 Pro (2026), and Gemini 4 Argon (2026).
+Pure Google Brain / Google Research / Google DeepMind sequence-to-sequence, Transformer, MoE, and Gemini flagship lineage: word2vec (2013), seq2seq (2014), GNMT (2016), Sparsely-Gated MoE (2017), Attention Is All You Need (2017), BERT (2018), T5 (2019), GShard (2020), Switch Transformer (2021), LaMDA (2021), Google FLAN (2021), PaLM (2022), Minerva (2022), PaLM 2 (2023), Gemini 1.0 (2023), Gemini 1.5 Pro (2024), Gemini 2.0 Flash (2024), Gemini 2.5 Pro (2025), Gemini 3.0 (2025), Gemini 3.1 Pro (2026), and Gemini 4 Argon, Carbon, Hydrogen, and Neon (Oct–Nov 2026).
 
 ## 3-Test Knowledge Graph Audit
 
 - **Lawyer Test**: 100% Google / Google DeepMind architectural and flagship model lineage; unbundles `flan-t0-2021` to `Google FLAN` and removes all nearest-neighbor links from `gpt4o-mini` or `grok4` into Gemini.
-- **Reddit Test**: Shows the complete internal evolution from Google Brain's `word2vec -> seq2seq -> Transformer -> BERT -> T5 -> Switch -> PaLM` directly into `Gemini 1.0 -> 1.5 -> 2.0 -> 2.5 -> 3.0 -> 3.1 -> 4 Argon`.
+- **Reddit Test**: Shows the complete internal evolution from Google Brain's `word2vec -> seq2seq -> Transformer -> BERT -> T5 -> Switch -> PaLM` directly into `Gemini 1.0 -> 1.5 -> 2.0 -> 2.5 -> 3.0 -> 3.1 -> 4 Argon -> Carbon -> Hydrogen -> Neon`.
 - **Individuals Involved Test**: Credits Google Brain and Google DeepMind researchers continuously without interleaving competitor models.
 
 ## Ordered Milestone Stops (West → East)
@@ -65,7 +65,10 @@ Pure Google Brain / Google Research / Google DeepMind sequence-to-sequence, Tran
 | 18 | `2025.23` | [Gemini 2.5 Pro](/milestones/gemini25-2025.md) | [Reasoning Ridge](/provinces/reasoning-test-time-compute.md) | Gemini 2.5 Pro "thinking" model (25 Mar 2025): Google takes the reasoning lead |
 | 19 | `2025.88` | [Gemini 3.0](/milestones/gemini3-2025.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Google DeepMind launches Gemini 3.0 (18 Nov 2025) across Search, Cloud, and Workspace |
 | 20 | `2026.14` | [Gemini 3.1 Pro](/milestones/gemini31-pro-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Google releases Gemini 3.1 Pro (19 Feb 2026) advancing multimodal coding and tool use |
-| 21 | `2026.72` | [Gemini 4 Argon](/milestones/gemini4-argon-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Google DeepMind ships Gemini 4 Argon (Sep 2026): first-principles engineering, visuals, and agents |
+| 21 | `2026.78` | [Gemini 4 Argon](/milestones/gemini4-argon-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Gemini 4 Argon (preview 30 Sep, GA 13 Oct 2026): 1M unified context |
+| 22 | `2026.86` | [Gemini 4 Carbon](/milestones/gemini4-carbon-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Google DeepMind launches Gemini 4 Carbon (10 Nov 2026) across the Gemini 4 lineup |
+| 23 | `2026.87` | [Gemini 4 Hydrogen](/milestones/gemini4-hydrogen-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Google launches Gemini 4 Hydrogen (12 Nov 2026) for fast, low-cost developer workloads |
+| 24 | `2026.88` | [Gemini 4 Neon](/milestones/gemini4-neon-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Google DeepMind launches Gemini 4 Neon (18 Nov 2026) expanding the Gemini 4 family |
 
 ## Directed Road Segments
 
@@ -88,4 +91,7 @@ Pure Google Brain / Google Research / Google DeepMind sequence-to-sequence, Tran
 - [Gemini 2.0 Flash](/milestones/gemini20-flash-2024.md) (`2024.94`) → [Gemini 2.5 Pro](/milestones/gemini25-2025.md) (`2025.23`)
 - [Gemini 2.5 Pro](/milestones/gemini25-2025.md) (`2025.23`) → [Gemini 3.0](/milestones/gemini3-2025.md) (`2025.88`)
 - [Gemini 3.0](/milestones/gemini3-2025.md) (`2025.88`) → [Gemini 3.1 Pro](/milestones/gemini31-pro-2026.md) (`2026.14`)
-- [Gemini 3.1 Pro](/milestones/gemini31-pro-2026.md) (`2026.14`) → [Gemini 4 Argon](/milestones/gemini4-argon-2026.md) (`2026.72`)
+- [Gemini 3.1 Pro](/milestones/gemini31-pro-2026.md) (`2026.14`) → [Gemini 4 Argon](/milestones/gemini4-argon-2026.md) (`2026.78`)
+- [Gemini 4 Argon](/milestones/gemini4-argon-2026.md) (`2026.78`) → [Gemini 4 Carbon](/milestones/gemini4-carbon-2026.md) (`2026.86`)
+- [Gemini 4 Carbon](/milestones/gemini4-carbon-2026.md) (`2026.86`) → [Gemini 4 Hydrogen](/milestones/gemini4-hydrogen-2026.md) (`2026.87`)
+- [Gemini 4 Hydrogen](/milestones/gemini4-hydrogen-2026.md) (`2026.87`) → [Gemini 4 Neon](/milestones/gemini4-neon-2026.md) (`2026.88`)

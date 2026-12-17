@@ -8,11 +8,11 @@ lod: 3
 province_id: open-weights-movement
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/2302.13971
   title: Touvron et al., LLaMA, arXiv 2302.13971 [28]
@@ -32,7 +32,7 @@ sources:
 
 - [The Meta FAIR, PyTorch & Llama Open-Weights Highway](/roads/via-fair-openweights.md) (`trunk`)
 - [The Local Llama, llama.cpp, LLaVA & QLoRA Community Spur](/roads/spur-llama-community.md) (`spur`)
-- [The Mistral 7B & Mixtral European Open-Weights Spur](/roads/spur-mistral-open.md) (`spur`)
+- [The Mistral 7B, Mixtral & Mistral Large 4 European Open-Weights Spur](/roads/spur-mistral-open.md) (`spur`)
 
 ## Upstream Predecessors (← West)
 
@@ -42,7 +42,7 @@ sources:
 
 - → [Llama 2](/milestones/llama2-2023.md) (`2023.55`) via [The Meta FAIR, PyTorch & Llama Open-Weights Highway](/roads/via-fair-openweights.md)
 - → [llama.cpp · Alpaca · Vicuna](/milestones/llamacpp-alpaca-2023.md) (`2023.22`) via [The Local Llama, llama.cpp, LLaVA & QLoRA Community Spur](/roads/spur-llama-community.md)
-- → [Mistral 7B](/milestones/mistral7b-2023.md) (`2023.74`) via [The Mistral 7B & Mixtral European Open-Weights Spur](/roads/spur-mistral-open.md)
+- → [Mistral 7B](/milestones/mistral7b-2023.md) (`2023.74`) via [The Mistral 7B, Mixtral & Mistral Large 4 European Open-Weights Spur](/roads/spur-mistral-open.md)
 
 ## Primary Citations
 

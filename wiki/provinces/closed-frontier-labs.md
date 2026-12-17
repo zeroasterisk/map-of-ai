@@ -9,11 +9,11 @@ time_range:
 - 2026
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://en.wikipedia.org/wiki/ChatGPT
   title: 'Wikipedia: ChatGPT [1]'
@@ -34,7 +34,9 @@ sources:
 - [The Google Gemma & Decision Gemma Open-Weights Road](/roads/branch-google-gemma.md) (`branch`)
 - [The Hopfield–Hinton Physics Nobel Lineage Road](/roads/branch-hinton-nobel.md) (`branch`)
 - [The OpenAI o1, o3 & Test-Time Reasoning Branch](/roads/branch-openai-reasoning.md) (`branch`)
+- [The Anthropic Formal Mathematics in Lean Spur](/roads/spur-anthropic-formal-math.md) (`spur`)
 - [The Google ADK, Gemini CLI & A2UI Agent Spur](/roads/spur-google-agents.md) (`spur`)
+- [The Meta Llama-to-Muse Frontier Spur](/roads/spur-meta-muse.md) (`spur`)
 - [The Microsoft OpenAI Partnership, Bing Chat & Phi Spur](/roads/spur-microsoft-copilot-phi.md) (`spur`)
 - [The OpenAI Assistants & Operator Agent Spur](/roads/spur-openai-agents.md) (`spur`)
 - [The OpenAI Governance Crisis & SSI Departure Spur](/roads/spur-openai-board-ssi.md) (`spur`)
@@ -80,7 +82,15 @@ sources:
 - `2025.92` — [GPT-5.1 · 5.2](/milestones/gpt51-52-2025.md): OpenAI shifts to rapid point releases: GPT-5.1 (12 Nov) and GPT-5.2 (11 Dec 2025)
 - `2026.11` — [Claude Opus 4.6](/milestones/claude-opus-46-2026.md): Anthropic ships Claude Opus 4.6 (Feb 2026) with long-context repo verification
 - `2026.14` — [Gemini 3.1 Pro](/milestones/gemini31-pro-2026.md): Google releases Gemini 3.1 Pro (19 Feb 2026) advancing multimodal coding and tool use
-- `2026.44` — [Anthropic Fable 5.1](/milestones/anthropic-fable-51-2026.md): Anthropic launches Fable 5.1 (Jun 2026) for fast synthesis and steerable reasoning
-- `2026.54` — [OpenAI 6 (GPT-6)](/milestones/openai-6-2026.md): OpenAI launches OpenAI 6 (Jul 2026), unifying world modeling with multi-agent deliberation
-- `2026.64` — [Claude Opus 5.5](/milestones/claude-opus-55-2026.md): Anthropic releases Claude Opus 5.5 (Aug 2026) for autonomous multi-repo software engineering
-- `2026.72` — [Gemini 4 Argon](/milestones/gemini4-argon-2026.md): Google DeepMind ships Gemini 4 Argon (Sep 2026): first-principles engineering, visuals, and agents
+- `2026.67` — [Fable 5.1 · Mythos 5.1](/milestones/anthropic-fable-51-2026.md): Anthropic launches Fable 5.1 and Mythos 5.1 (1 Sep 2026) across two safeguard tiers
+- `2026.67` — [OpenAI GPT-6 (Astra)](/milestones/openai-6-2026.md): OpenAI previews GPT-6 Astra (3 Sep 2026); broader GPT-6 family rolls out Sep–Oct
+- `2026.73` — [Claude Opus 5.5](/milestones/claude-opus-55-2026.md): Anthropic releases Claude Opus 5.5 (22 Sep 2026) for autonomous multi-repo software engineering
+- `2026.78` — [Gemini 4 Argon](/milestones/gemini4-argon-2026.md): Gemini 4 Argon (preview 30 Sep, GA 13 Oct 2026): 1M unified context
+- `2026.78` — [Meta Muse Wonder](/milestones/meta-muse-wonder-2026.md): Meta introduces its Muse Wonder multimodal frontier model family (12 Oct 2026)
+- `2026.86` — [Fable 5.2 · Mythos 5.2](/milestones/claude-fable-52-2026.md): Anthropic ships Fable 5.2 and Mythos 5.2 (9 Nov 2026) across two tiers
+- `2026.86` — [Gemini 4 Carbon](/milestones/gemini4-carbon-2026.md): Google DeepMind launches Gemini 4 Carbon (10 Nov 2026) across the Gemini 4 lineup
+- `2026.87` — [Gemini 4 Hydrogen](/milestones/gemini4-hydrogen-2026.md): Google launches Gemini 4 Hydrogen (12 Nov 2026) for fast, low-cost developer workloads
+- `2026.88` — [Gemini 4 Neon](/milestones/gemini4-neon-2026.md): Google DeepMind launches Gemini 4 Neon (18 Nov 2026) expanding the Gemini 4 family
+- `2026.88` — [GPT-6.2 Astra · Sol](/milestones/gpt62-astra-sol-2026.md): OpenAI introduces GPT-6.2 Astra and Sol (17 Nov 2026) advancing reasoning and coding
+- `2026.89` — [Anthropic IPO (Nasdaq)](/milestones/anthropic-ipo-2026.md): Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B in combined proceeds
+- `2026.95` — [GPT-6.3 Astra](/milestones/gpt63-astra-2026.md): OpenAI releases GPT-6.3 Astra (11 Dec 2026) for complex reasoning and software tasks

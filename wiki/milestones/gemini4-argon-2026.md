@@ -1,28 +1,30 @@
 ---
 type: AI Milestone
 title: Gemini 4 Argon
-description: 'Google DeepMind ships Gemini 4 Argon (Sep 2026): first-principles engineering, visuals, and agents'
+description: 'Gemini 4 Argon (preview 30 Sep, GA 13 Oct 2026): 1M unified context'
 milestone_id: gemini4-argon-2026
-milestone_year: 2026.72
+milestone_year: 2026.78
 lod: 3
 province_id: closed-frontier-labs
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
-- resource: https://deepmind.google/technologies/gemini/
-  title: Google DeepMind, Gemini 4 Argon, Sep 2026 [115]
+- resource: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
+  title: Google, Introducing Gemini 4 Argon, 30 Sep 2026
+- resource: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/
+  title: Google, Gemini 4 Argon GA, 13 Oct 2026
 ---
 
-# Gemini 4 Argon (2026.72)
+# Gemini 4 Argon (2026.78)
 
-**Milestone ID**: `gemini4-argon-2026` · **Year**: `2026.72` · **Altitude LOD**: `3` · **Province**: [The Closed Frontier](/provinces/closed-frontier-labs.md) · [Back to Milestones Index](/milestones/index.md)
+**Milestone ID**: `gemini4-argon-2026` · **Year**: `2026.78` · **Altitude LOD**: `3` · **Province**: [The Closed Frontier](/provinces/closed-frontier-labs.md) · [Back to Milestones Index](/milestones/index.md)
 
-> Google DeepMind ships Gemini 4 Argon (Sep 2026): first-principles engineering, visuals, and agents
+> Gemini 4 Argon (preview 30 Sep, GA 13 Oct 2026): 1M unified context
 
 ## Lineage Roads Serving This Milestone
 
@@ -34,8 +36,9 @@ sources:
 
 ## Downstream Successors (→ East)
 
-- *Eastern frontier terminus (latest milestone on this road).* 
+- → [Gemini 4 Carbon](/milestones/gemini4-carbon-2026.md) (`2026.86`) via [The Attention, Transformer & Google Gemini High Road](/roads/via-transformer-gemini.md)
 
 ## Primary Citations
 
-- [Google DeepMind, Gemini 4 Argon, Sep 2026 [115]](https://deepmind.google/technologies/gemini/)
+- [Google, Introducing Gemini 4 Argon, 30 Sep 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/)
+- [Google, Gemini 4 Argon GA, 13 Oct 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/)

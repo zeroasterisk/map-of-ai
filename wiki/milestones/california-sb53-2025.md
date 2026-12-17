@@ -8,11 +8,11 @@ lod: 3
 province_id: policy-governance-coast
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://en.wikipedia.org/wiki/Regulation_of_artificial_intelligence_in_the_United_States
   title: 'Wikipedia: California SB 53 Transparency in Frontier AI Act [105]'
@@ -34,7 +34,7 @@ sources:
 
 ## Downstream Successors (→ East)
 
-- *Eastern frontier terminus (latest milestone on this road).* 
+- → [EU AI Act (Art. 50)](/milestones/eu-ai-act-2026.md) (`2026.59`) via [The International AI Governance, Safety Institutes & Legislation Post Road](/roads/branch-policy-governance.md)
 
 ## Primary Citations
 

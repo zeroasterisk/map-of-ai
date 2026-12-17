@@ -9,11 +9,11 @@ time_range:
 - 2026
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/2302.13971
   title: Touvron et al., LLaMA, arXiv 2302.13971 [28]
@@ -44,8 +44,10 @@ sources:
 - [The Hugging Face, EleutherAI, BigScience & AI2 Open Commons Spur](/roads/spur-eleuther-bigscience.md) (`spur`)
 - [The Local Llama, llama.cpp, LLaVA & QLoRA Community Spur](/roads/spur-llama-community.md) (`spur`)
 - [The Mamba Selective State-Space Sequence Model Spur](/roads/spur-mamba-ssm.md) (`spur`)
+- [The Meta Llama-to-Muse Frontier Spur](/roads/spur-meta-muse.md) (`spur`)
 - [The Microsoft OpenAI Partnership, Bing Chat & Phi Spur](/roads/spur-microsoft-copilot-phi.md) (`spur`)
-- [The Mistral 7B & Mixtral European Open-Weights Spur](/roads/spur-mistral-open.md) (`spur`)
+- [The Mistral 7B, Mixtral & Mistral Large 4 European Open-Weights Spur](/roads/spur-mistral-open.md) (`spur`)
+- [The Moonshot AI Kimi Open-Weight MoE Spur](/roads/spur-moonshot-kimi.md) (`spur`)
 - [The OpenAI Open-Weights Releases Spur (GPT-2, Whisper & gpt-oss)](/roads/spur-openai-open-weights.md) (`spur`)
 - [The Meta FAIR, PyTorch & Llama Open-Weights Highway](/roads/via-fair-openweights.md) (`trunk`)
 
@@ -77,3 +79,7 @@ sources:
 - `2025.6` — [gpt-oss-120b](/milestones/gpt-oss-2025.md): OpenAI's gpt-oss-120b / 20b under Apache 2.0 (5 Aug 2025): first open weights since GPT-2
 - `2026.25` — [Gemma 4](/milestones/gemma4-2026.md): Gemma 4 under Apache 2.0 (2 Apr 2026) leads byte-for-byte open model benchmarks
 - `2026.31` — [dgem (Decision Gemma)](/milestones/dgem-2026.md): Google Cloud open-sources dgem: calibrated Gemma model for structured micro-decisions
+- `2026.79` — [Mistral Large 4](/milestones/mistral-large-4-2026.md): Mistral releases Mistral Large 4 (Oct 2026): open-weight 1T MoE, 52B active parameters
+- `2026.8` — [DeepSeek-V4.1-Flash](/milestones/deepseek-v41-flash-2026.md): DeepSeek releases DeepSeek-V4.1-Flash (Oct–Dec 2026): 763B-parameter open-weight multimodal MoE model
+- `2026.81` — [Kimi K3.1 Pro](/milestones/kimi-k31-pro-2026.md): Moonshot releases Kimi K3.1 Pro (23 Oct 2026): 2.8T-parameter multimodal open-weight model
+- `2026.88` — [Qwen4](/milestones/qwen4-2026.md): Alibaba launches Qwen4-Max and open-weight Qwen4-35B-A3B hybrid-attention model (Nov–Dec 2026)

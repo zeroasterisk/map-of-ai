@@ -4,41 +4,42 @@ title: The Scaling Laws, Constitutional AI & Anthropic Claude Ridge Road
 description: Traces Dario Amodei, Jared Kaplan, and the Anthropic founding team's work on neural scaling laws (Jan 2020) directly
   to the founding of Anthropic (Jan 2021), Constitutional AI (2022), Claude 2 (2023), Responsible Scaling Policy (2023), Claude
   2.1 (2023), Claude 3 (2024), Claude 3.5 Sonnet (2024), Computer Use (2024), Claude 3.7 Sonnet (2025), Claude 4 (2025), Sonnet/Opus
-  4.5 (2025), Claude Opus 4.6 (2026), Anthropic Fable 5.1 (2026), and Claude Opus 5.5 (2026).
+  4.5 (2025), Claude Opus 4.6 (2026), Fable 5.1 & Mythos 5.1 (Sep 2026), Claude Opus 5.5 (Sep 2026), Fable 5.2 & Mythos 5.2
+  (Nov 2026), and Anthropic's Nasdaq IPO (Nov 2026).
 road_id: via-anthropic-alignment
 road_tier: trunk
-stop_count: 15
+stop_count: 17
 status: active
 generated:
-  by: gemini-4-argon/1.0
-  at: '2026-10-08T20:15:00Z'
+  by: map-of-ai-compiler/1.1
+  at: '2026-12-17T18:00:00Z'
 verified:
 - by: human:zeroasterisk
-  at: '2026-10-08T20:15:00Z'
+  at: '2026-12-17T18:00:00Z'
 sources:
 - resource: https://arxiv.org/abs/2001.08361
   title: Kaplan et al., Scaling Laws, arXiv 2001.08361 [9]
 - resource: https://en.wikipedia.org/wiki/Neural_scaling_law
   title: 'Wikipedia: Neural scaling law [10]'
-- resource: https://www.anthropic.com/news/claude-3-5-sonnet
-  title: Anthropic, Claude 3.5 Sonnet, Jun 2024 [102]
-- resource: https://www.anthropic.com/news
-  title: Anthropic Newsroom, Claude Opus 5.5, Aug 2026 [113]
+- resource: https://www.anthropic.com/news/3-5-models-and-computer-use
+  title: Anthropic, Introducing computer use, 22 Oct 2024 [15]
+- resource: https://www.anthropic.com/news/ipo-close
+  title: Anthropic, Closing of Initial Public Offering, Nov 2026
 ---
 
 # The Scaling Laws, Constitutional AI & Anthropic Claude Ridge Road
 
-**Road ID**: `via-anthropic-alignment` · **Hierarchy Class**: `trunk` · **Stops**: `15` · [Back to Roads Index](/roads/index.md)
+**Road ID**: `via-anthropic-alignment` · **Hierarchy Class**: `trunk` · **Stops**: `17` · [Back to Roads Index](/roads/index.md)
 
 ## Historical & Architectural Rationale
 
-Traces Dario Amodei, Jared Kaplan, and the Anthropic founding team's work on neural scaling laws (Jan 2020) directly to the founding of Anthropic (Jan 2021), Constitutional AI (2022), Claude 2 (2023), Responsible Scaling Policy (2023), Claude 2.1 (2023), Claude 3 (2024), Claude 3.5 Sonnet (2024), Computer Use (2024), Claude 3.7 Sonnet (2025), Claude 4 (2025), Sonnet/Opus 4.5 (2025), Claude Opus 4.6 (2026), Anthropic Fable 5.1 (2026), and Claude Opus 5.5 (2026).
+Traces Dario Amodei, Jared Kaplan, and the Anthropic founding team's work on neural scaling laws (Jan 2020) directly to the founding of Anthropic (Jan 2021), Constitutional AI (2022), Claude 2 (2023), Responsible Scaling Policy (2023), Claude 2.1 (2023), Claude 3 (2024), Claude 3.5 Sonnet (2024), Computer Use (2024), Claude 3.7 Sonnet (2025), Claude 4 (2025), Sonnet/Opus 4.5 (2025), Claude Opus 4.6 (2026), Fable 5.1 & Mythos 5.1 (Sep 2026), Claude Opus 5.5 (Sep 2026), Fable 5.2 & Mythos 5.2 (Nov 2026), and Anthropic's Nasdaq IPO (Nov 2026).
 
 ## 3-Test Knowledge Graph Audit
 
 - **Lawyer Test**: Removes OpenAI's `human-preferences-2017` and `instructgpt-2022` from the Anthropic trunk and eliminates the false nearest-neighbor spur `gebru-exit-2020 -> anthropic-2021`.
 - **Reddit Test**: Removes xAI Grok (`grok-2023 -> claude21-2023`, `claude35-2024 -> grok2-2024`) and Geoffrey Hinton (`constitutional-ai-2022 -> hinton-leaves-2023`) from Anthropic's model line.
-- **Individuals Involved Test**: Dario and Daniela Amodei, Jared Kaplan, and Chris Olah's work at Anthropic is traced cleanly from Scaling Laws (2020) and Anthropic's founding (2021) through the Claude family.
+- **Individuals Involved Test**: Dario and Daniela Amodei, Jared Kaplan, and Chris Olah's work at Anthropic is traced cleanly from Scaling Laws (2020) and Anthropic's founding (2021) through the Claude family and public listing.
 
 ## Ordered Milestone Stops (West → East)
 
@@ -57,8 +58,10 @@ Traces Dario Amodei, Jared Kaplan, and the Anthropic founding team's work on neu
 | 11 | `2025.39` | [Claude 4 Opus & Sonnet](/milestones/claude4-2025.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic launches Claude Opus 4 and Sonnet 4 (22 May 2025) for sustained agent loops |
 | 12 | `2025.82` | [Sonnet 4.5 · Opus 4.5](/milestones/anthropic-late-2025.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic ships Claude Sonnet 4.5 (29 Sep) and Opus 4.5 (24 Nov 2025) |
 | 13 | `2026.11` | [Claude Opus 4.6](/milestones/claude-opus-46-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic ships Claude Opus 4.6 (Feb 2026) with long-context repo verification |
-| 14 | `2026.44` | [Anthropic Fable 5.1](/milestones/anthropic-fable-51-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic launches Fable 5.1 (Jun 2026) for fast synthesis and steerable reasoning |
-| 15 | `2026.64` | [Claude Opus 5.5](/milestones/claude-opus-55-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic releases Claude Opus 5.5 (Aug 2026) for autonomous multi-repo software engineering |
+| 14 | `2026.67` | [Fable 5.1 · Mythos 5.1](/milestones/anthropic-fable-51-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic launches Fable 5.1 and Mythos 5.1 (1 Sep 2026) across two safeguard tiers |
+| 15 | `2026.73` | [Claude Opus 5.5](/milestones/claude-opus-55-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic releases Claude Opus 5.5 (22 Sep 2026) for autonomous multi-repo software engineering |
+| 16 | `2026.86` | [Fable 5.2 · Mythos 5.2](/milestones/claude-fable-52-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic ships Fable 5.2 and Mythos 5.2 (9 Nov 2026) across two tiers |
+| 17 | `2026.89` | [Anthropic IPO (Nasdaq)](/milestones/anthropic-ipo-2026.md) | [The Closed Frontier](/provinces/closed-frontier-labs.md) | Anthropic PBC lists on Nasdaq (ANT, Nov 2026): $119.5B in combined proceeds |
 
 ## Directed Road Segments
 
@@ -74,5 +77,7 @@ Traces Dario Amodei, Jared Kaplan, and the Anthropic founding team's work on neu
 - [Claude 3.7 Sonnet](/milestones/claude37-sonnet-2025.md) (`2025.15`) → [Claude 4 Opus & Sonnet](/milestones/claude4-2025.md) (`2025.39`)
 - [Claude 4 Opus & Sonnet](/milestones/claude4-2025.md) (`2025.39`) → [Sonnet 4.5 · Opus 4.5](/milestones/anthropic-late-2025.md) (`2025.82`)
 - [Sonnet 4.5 · Opus 4.5](/milestones/anthropic-late-2025.md) (`2025.82`) → [Claude Opus 4.6](/milestones/claude-opus-46-2026.md) (`2026.11`)
-- [Claude Opus 4.6](/milestones/claude-opus-46-2026.md) (`2026.11`) → [Anthropic Fable 5.1](/milestones/anthropic-fable-51-2026.md) (`2026.44`)
-- [Anthropic Fable 5.1](/milestones/anthropic-fable-51-2026.md) (`2026.44`) → [Claude Opus 5.5](/milestones/claude-opus-55-2026.md) (`2026.64`)
+- [Claude Opus 4.6](/milestones/claude-opus-46-2026.md) (`2026.11`) → [Fable 5.1 · Mythos 5.1](/milestones/anthropic-fable-51-2026.md) (`2026.67`)
+- [Fable 5.1 · Mythos 5.1](/milestones/anthropic-fable-51-2026.md) (`2026.67`) → [Claude Opus 5.5](/milestones/claude-opus-55-2026.md) (`2026.73`)
+- [Claude Opus 5.5](/milestones/claude-opus-55-2026.md) (`2026.73`) → [Fable 5.2 · Mythos 5.2](/milestones/claude-fable-52-2026.md) (`2026.86`)
+- [Fable 5.2 · Mythos 5.2](/milestones/claude-fable-52-2026.md) (`2026.86`) → [Anthropic IPO (Nasdaq)](/milestones/anthropic-ipo-2026.md) (`2026.89`)
